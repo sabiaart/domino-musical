@@ -1,17 +1,18 @@
 import { useState } from 'react';
+import Historia from './Historia.jsx';
 
 export default function Menu({ initialName, onStartSingle, onGoMultiplayer }) {
   const [name, setName] = useState(initialName || '');
+  const [historia, setHistoria] = useState(false);
 
   const trimmed = name.trim();
 
   return (
     <div className="menu">
-      <h1 className="logo">
-        <span className="logo-tile" aria-hidden="true">🎵</span> Dominó Musical
-      </h1>
+      <h1 className="logo">Dominó Musical</h1>
+      <p className="subtitulo">Solfejo Dominó</p>
       <p className="menu-hint">
-        As peças usam as 7 notas — Dó, Ré, Mi, Fá, Sol, Lá, Si — e nota encaixa com nota igual.
+        As peças usam as 7 notas: Dó, Ré, Mi, Fá, Sol, Lá, Si.
       </p>
 
       <label className="field">
@@ -51,6 +52,11 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer }) {
       </section>
 
       {!trimmed && <p className="menu-hint">Digite seu nome para começar.</p>}
+
+      <button type="button" className="btn ghost historia-botao" onClick={() => setHistoria(true)}>
+        📜 História do jogo
+      </button>
+      {historia && <Historia onClose={() => setHistoria(false)} />}
     </div>
   );
 }

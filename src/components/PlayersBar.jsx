@@ -16,7 +16,7 @@ export default function PlayersBar({ players, myIndex, currentPlayer, phase }) {
             </div>
             <div className="opponent-tiles" aria-label={`${p.tileCount} peças`}>
               {Array.from({ length: Math.min(p.tileCount, 14) }, (_, k) => (
-                <Tile key={k} back unit={16} />
+                <Tile key={k} back />
               ))}
               <span className="tile-count">{p.tileCount}</span>
             </div>

@@ -238,7 +238,8 @@ const VOZES = {
     corda: 'harpa',
     abafa: 0.12,
     sala: 0.28,
-    nivel: 1,
+    // Um pouco mais alta que os outros (pedido do Pedro).
+    nivel: 1.3,
   },
   // Órgão de tubos: registros somados (16', 8', 4', 2 2/3', 2' e um fio de
   // mistura), cada um um tico fora do outro, como tubos de verdade; o vento dá
