@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Board from './Board.jsx';
 import Hand from './Hand.jsx';
 import Tile from './Tile.jsx';
@@ -126,6 +126,12 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onNewMatch, o
   const [area, setArea] = useState({ largura: 0, altura: 0 });
   // Giro da mesa, em graus no sentido do relógio (botões ⟲ ⟳).
   const [giro, setGiro] = useState(0);
+  // Cada partida nova começa sem giro: a peça que abre o jogo (sempre uma
+  // carroça) fica em pé (pedido do Pedro). Antes o giro passava de uma partida
+  // para a outra e ela podia nascer deitada.
+  useEffect(() => {
+    setGiro(0);
+  }, [view.seed]);
   const girar = (graus) => setGiro((g) => (g + graus + 360) % 360);
   const [pendingOrient, setPendingOrient] = useState(null); // { tileId, side, options }
   const tryPlay = useCallback(

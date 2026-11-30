@@ -28,7 +28,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   cadeia é montada sempre na mesa sem giro e o desenho pronto é girado e
   centralizado (`girarRect` no Board; remontar a cadeia na área de lado às vezes
   a partia; símbolos ⟲ ⟳ um pouco maiores que os dos outros botões); as letras ficam de pé e Horizontal/Vertical seguem a
-  tela. O giro não fica salvo.
+  tela. O giro não fica salvo e volta a zero a cada partida nova, para a peça que abre o jogo (sempre uma carroça) nascer em pé (pedido do Pedro).
 - Botão "Como praticar" no menu, depois de "História do jogo" (sem símbolo, pedido do Pedro) abre os passos de treino (`Praticar.jsx`): jogar sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos; texto combinado com o Pedro.
 - Botão "📜 História do jogo" no menu abre um painel (`Historia.jsx`) com a origem do dominó, a das notas (Guido d'Arezzo) e curiosidades (pedido do Pedro).
 - Menu com o título "Dominó Musical" centralizado, sem o símbolo de colcheias, e o subtítulo "Solfejo Dominó" abaixo (pedido do Pedro).
