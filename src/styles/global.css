@@ -181,9 +181,12 @@ button {
 }
 
 /* História do jogo: painel por cima do menu, com rolagem própria. */
-.historia-botao {
-  display: block;
-  margin: 10px auto 0;
+.menu-extras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .historia-fundo {
@@ -231,7 +234,8 @@ button {
   opacity: 0.92;
 }
 
-.historia ul {
+.historia ul,
+.historia ol {
   padding-left: 20px;
   margin: 0 0 12px;
 }

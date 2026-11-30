@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import Historia from './Historia.jsx';
+import Praticar from './Praticar.jsx';
 
 export default function Menu({ initialName, onStartSingle, onGoMultiplayer }) {
   const [name, setName] = useState(initialName || '');
   const [historia, setHistoria] = useState(false);
+  const [praticar, setPraticar] = useState(false);
 
   const trimmed = name.trim();
 
@@ -53,9 +55,15 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer }) {
 
       {!trimmed && <p className="menu-hint">Digite seu nome para começar.</p>}
 
-      <button type="button" className="btn ghost historia-botao" onClick={() => setHistoria(true)}>
-        📜 História do jogo
-      </button>
+      <div className="menu-extras">
+        <button type="button" className="btn ghost" onClick={() => setHistoria(true)}>
+          📜 História do jogo
+        </button>
+        <button type="button" className="btn ghost" onClick={() => setPraticar(true)}>
+          Como praticar
+        </button>
+      </div>
+      {praticar && <Praticar onClose={() => setPraticar(false)} />}
       {historia && <Historia onClose={() => setHistoria(false)} />}
     </div>
   );
