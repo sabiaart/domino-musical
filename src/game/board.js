@@ -1,7 +1,7 @@
 // Mesa: cadeia de peças orientadas, da ponta esquerda à direita.
 // Cada item colocado: { tile, left, right, orient? } — left/right são os
 // valores voltados para cada direção da cadeia; `orient` ('horizontal' |
-// 'vertical') é a posição que o jogador escolheu para a peça na mesa (só em
+// 'vertical' | 'up' | 'down') é a posição que o jogador escolheu (só em
 // peças de notas diferentes; sem ela, o desenho decide sozinho).
 
 import { isDouble } from './tiles.js';
@@ -25,7 +25,8 @@ export function canPlay(tile, ends) {
   return playableSides(tile, ends).length > 0;
 }
 
-export const ORIENTS = ['horizontal', 'vertical'];
+// 'up' e 'down' são o vertical com o sentido escolhido pelo jogador.
+export const ORIENTS = ['horizontal', 'vertical', 'up', 'down'];
 
 // Coloca a peça na ponta indicada, orientando-a automaticamente.
 // Retorna uma nova mesa; lança erro se o encaixe for inválido.

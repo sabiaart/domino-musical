@@ -75,6 +75,10 @@ function inverteMetades(giro, vertical) {
 // posição): as peças nunca entram nela, então a escolha não tapa nenhuma.
 const FAIXA_ESCOLHA_PX = 46;
 
+// Zoom da mesa pelos botões − e + (pedido do Pedro). Ampliada, a mesa pode
+// ser arrastada com o dedo ou o mouse.
+const ZOOMS = [1, 1.3, 1.7, 2.2];
+
 // Silêncio antes da repetição pela tecla R.
 const SILENCIO_ANTES_DA_REPETICAO_MS = 1000;
 
@@ -109,6 +113,37 @@ export default function Board({
   onGirar,
 }) {
   const areaRef = useRef(null);
+  const [nivelZoom, setNivelZoom] = useState(0);
+  const [arrasto, setArrasto] = useState({ x: 0, y: 0 });
+  const ampliacao = ZOOMS[nivelZoom];
+  const mudarZoom = (passoZoom) => {
+    const novo = Math.min(ZOOMS.length - 1, Math.max(0, nivelZoom + passoZoom));
+    setNivelZoom(novo);
+    if (novo === 0) setArrasto({ x: 0, y: 0 });
+  };
+  const arrastarMesa = (e) => {
+    if (ampliacao === 1 || e.target.closest('button')) return;
+    const el = areaRef.current;
+    const x0 = e.clientX - arrasto.x;
+    const y0 = e.clientY - arrasto.y;
+    const maxX = (el.clientWidth * (ampliacao - 1)) / 2;
+    const maxY = (el.clientHeight * (ampliacao - 1)) / 2;
+    const mover = (ev) =>
+      setArrasto({ x: clamp(ev.clientX - x0, -maxX, maxX), y: clamp(ev.clientY - y0, -maxY, maxY) });
+    const soltar = () => {
+      window.removeEventListener('pointermove', mover);
+      window.removeEventListener('pointerup', soltar);
+      window.removeEventListener('pointercancel', soltar);
+    };
+    window.addEventListener('pointermove', mover);
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+  };
+  // Partida nova: mesa sem ampliação.
+  useEffect(() => {
+    setNivelZoom(0);
+    setArrasto({ x: 0, y: 0 });
+  }, [seed]);
   const [area, setArea] = useState({ largura: 0, altura: 0 });
 
   useLayoutEffect(() => {
@@ -140,6 +175,12 @@ export default function Board({
     const prev = prevIdsRef.current;
     const ids = new Set(board.map((p) => p.tile.id));
     prevIdsRef.current = ids;
+
+    // Jogada desfeita: nada soa, e a cadeia que estava tocando para.
+    if (prev && ids.size < prev.size) {
+      pararCadeia();
+      return;
+    }
 
     // Início de jogo: a mesa recomeça com a peça inicial, que também soa.
     if (board.length === 1 && (prev === null || prev.size !== 1)) {
@@ -383,7 +424,29 @@ export default function Board({
           </button>
         </div>
       )}
-      <div className="board-scroll" ref={areaRef}>
+      {board.length > 0 && (
+        <div className="chain-transport zoom-mesa" role="group" aria-label="Zoom da mesa">
+          <button type="button" onClick={() => mudarZoom(-1)} disabled={nivelZoom === 0} aria-label="Diminuir o zoom" title="Diminuir o zoom">
+            −
+          </button>
+          <button type="button" onClick={() => mudarZoom(1)} disabled={nivelZoom === ZOOMS.length - 1} aria-label="Aumentar o zoom" title="Aumentar o zoom">
+            +
+          </button>
+        </div>
+      )}
+      <div
+        className={`board-scroll ${ampliacao > 1 ? 'ampliada' : ''}`}
+        ref={areaRef}
+        onPointerDown={arrastarMesa}
+      >
+        <div
+          className="board-lente"
+          style={
+            ampliacao > 1
+              ? { transform: `translate(${arrasto.x}px, ${arrasto.y}px) scale(${ampliacao})` }
+              : undefined
+          }
+        >
         <div
           className="board"
           style={
@@ -453,6 +516,7 @@ export default function Board({
                   {side === 'left' ? '◀' : '▶'}
                 </div>
               ))}
+        </div>
         </div>
       </div>
     </div>

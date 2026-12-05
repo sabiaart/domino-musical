@@ -8,13 +8,15 @@ import { useMultiplayer } from './hooks/useMultiplayer.js';
 const NAME_KEY = 'domino.playerName';
 
 function SinglePlayer({ playerName, onExit }) {
-  const { view, actions } = useSinglePlayerGame(playerName);
+  const { view, actions, canUndo } = useSinglePlayerGame(playerName);
   return (
     <GameScreen
       view={view}
       onPlay={actions.play}
       onDraw={actions.draw}
       onPass={actions.pass}
+      onUndo={actions.undo}
+      canUndo={canUndo}
       onNewMatch={actions.newMatch}
       onExit={onExit}
     />

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createMatch, reduce, PHASES } from '../game/engine.js';
 import { getEnds } from '../game/board.js';
 import { getPlayableTiles, mustDraw, mustPass } from '../game/rules.js';
@@ -16,7 +16,21 @@ export function useSinglePlayerGame(playerName) {
     reduce(createMatch([playerName || 'Você', 'Computador']), { type: 'START_GAME' })
   );
 
+  // Voltar a jogada: guarda a partida como estava antes de cada peça sua.
+  const historico = useRef([]);
+  const atual = useRef(state);
+  atual.current = state;
+
   const dispatch = useCallback((action) => {
+    if (action.type === 'PLAY_TILE') {
+      const antes = atual.current;
+      try {
+        reduce(antes, action); // só guarda jogada válida
+        historico.current.push(antes);
+      } catch {
+        return;
+      }
+    }
     setState((prev) => {
       try {
         return reduce(prev, action);
@@ -85,11 +99,17 @@ export function useSinglePlayerGame(playerName) {
         dispatch({ type: 'PLAY_TILE', player: 0, tileId, side, orient }),
       draw: () => dispatch({ type: 'DRAW_TILE', player: 0 }),
       pass: () => dispatch({ type: 'PASS', player: 0 }),
-      newMatch: () =>
-        setState(reduce(createMatch([playerName || 'Você', 'Computador']), { type: 'START_GAME' })),
+      undo: () => {
+        const antes = historico.current.pop();
+        if (antes) setState(antes);
+      },
+      newMatch: () => {
+        historico.current = [];
+        setState(reduce(createMatch([playerName || 'Você', 'Computador']), { type: 'START_GAME' }));
+      },
     }),
     [dispatch, playerName]
   );
 
-  return { view, actions };
+  return { view, actions, canUndo: historico.current.length > 0 };
 }

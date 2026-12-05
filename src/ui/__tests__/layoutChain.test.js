@@ -359,19 +359,37 @@ describe('posição escolhida pelo jogador', () => {
     }
   });
 
-  it('orientacoesPossiveis: com espaço, as duas; carroça, nenhuma', () => {
-    const board = placeTile(base, makeTile(3, 5), 'right', 'horizontal');
-    expect(orientacoesPossiveis(board, makeTile(5, 1), 'right', 900, 400, 1)).toEqual([
-      'horizontal',
-      'vertical',
-    ]);
-    expect(orientacoesPossiveis(board, makeTile(5, 5), 'right', 900, 400, 1)).toEqual([]);
+  it('as duas primeiras peças de cada lado não têm escolha', () => {
+    const um = placeTile(base, makeTile(3, 5), 'right');
+    for (let s = 1; s <= 8; s++) {
+      expect(orientacoesPossiveis(base, makeTile(3, 5), 'right', 900, 400, s)).toEqual([]);
+      expect(orientacoesPossiveis(um, makeTile(5, 1), 'right', 900, 400, s)).toEqual([]);
+    }
   });
 
-  it('logo depois de uma carroça a peça só pode seguir reto', () => {
-    // A carroça entrega a cadeia pelo lado longo: virar ali seria encaixe inválido.
-    const opcoes = orientacoesPossiveis(base, makeTile(3, 5), 'right', 900, 400, 1);
-    expect(opcoes).toEqual(['horizontal']);
+  it('da terceira em diante: horizontal, para cima e para baixo', () => {
+    let board = placeTile(base, makeTile(3, 5), 'right');
+    board = placeTile(board, makeTile(5, 1), 'right');
+    // Semente em que a carroça de abertura fica em pé (cadeia na horizontal).
+    const todas = [];
+    for (let s = 1; s <= 12; s++) {
+      todas.push(orientacoesPossiveis(board, makeTile(1, 2), 'right', 900, 600, s));
+    }
+    expect(todas).toContainEqual(['horizontal', 'up', 'down']);
+    expect(orientacoesPossiveis(board, makeTile(1, 1), 'right', 900, 600, 1)).toEqual([]);
+  });
+
+  it('para cima sobe e para baixo desce', () => {
+    let board = placeTile(base, makeTile(3, 5), 'right');
+    board = placeTile(board, makeTile(5, 1), 'right');
+    let semente = 1;
+    while (orientacoesPossiveis(board, makeTile(1, 2), 'right', 900, 600, semente).length < 3) {
+      semente += 1;
+    }
+    for (const orient of ['up', 'down']) {
+      const b = placeTile(board, makeTile(1, 2), 'right', orient);
+      expect(layoutChain(b, 900, unidadeParaLargura(900), semente, 600).cells[3].dir).toBe(orient);
+    }
   });
 });
 

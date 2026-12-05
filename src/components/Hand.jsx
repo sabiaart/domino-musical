@@ -18,9 +18,10 @@ export default function Hand({
   pendingOrient,
   onChooseOrient,
   onCancelOrient,
-  mesaDeLado = false,
+  giro = 0,
 }) {
   const [choosing, setChoosing] = useState(null); // tileId aguardando escolha de ponta
+  const [sentidoDe, setSentidoDe] = useState(null); // pedido que já escolheu "vertical"
 
   function handleDoubleClick(tile) {
     const sides = playable[tile.id];
@@ -44,6 +45,62 @@ export default function Hand({
     onPlay(tileId, side);
   }
 
+  // Posição da peça: Horizontal ou Vertical e, no vertical, para que lado.
+  // Com a mesa girada, os nomes seguem o que se vê na tela.
+  function escolhaDePosicao() {
+    const { options } = pendingOrient;
+    const deLado = giro === 90 || giro === 270;
+    const verticais = options.filter((o) => o !== 'horizontal');
+    const temHorizontal = options.includes('horizontal');
+    const abrirSentido =
+      verticais.length > 1 && (!temHorizontal || sentidoDe === pendingOrient);
+    const nomeEixo = (emPeNaCadeia) =>
+      emPeNaCadeia !== deLado ? (
+        <><span className="sinal">▮</span> Vertical</>
+      ) : (
+        <><span className="sinal">▬</span> Horizontal</>
+      );
+    const VOLTA = ['up', 'right', 'down', 'left'];
+    const NOMES = {
+      up: ['▲', 'Para cima'],
+      down: ['▼', 'Para baixo'],
+      left: ['◀', 'Para a esquerda'],
+      right: ['▶', 'Para a direita'],
+    };
+    return (
+      <div className="side-chooser" role="group" aria-label="Escolha a posição">
+        {abrirSentido ? (
+          verticais.map((o) => {
+            const [sinal, nome] = NOMES[VOLTA[(VOLTA.indexOf(o) + giro / 90) % 4]];
+            return (
+              <button key={o} type="button" onClick={() => onChooseOrient(o)}>
+                <span className="sinal">{sinal}</span> {nome}
+              </button>
+            );
+          })
+        ) : (
+          <>
+            {temHorizontal && (
+              <button type="button" onClick={() => onChooseOrient('horizontal')}>
+                {nomeEixo(false)}
+              </button>
+            )}
+            {verticais.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  verticais.length > 1 ? setSentidoDe(pendingOrient) : onChooseOrient(verticais[0])
+                }
+              >
+                {nomeEixo(true)}
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    );
+  }
+
   const hasPlayable = myTurn && Object.keys(playable).length > 0;
 
   // As escolhas (ponta, posição) aparecem embaixo da mesa, no meio, numa faixa
@@ -61,24 +118,7 @@ export default function Hand({
           const isPlayable = myTurn && sides.length > 0;
           return (
             <div key={tile.id} className={`hand-slot ${draggingId === tile.id ? 'dragging' : ''}`}>
-              {pendingOrient?.tileId === tile.id && noAviso(
-                <div className="side-chooser" role="group" aria-label="Escolha a posição">
-                  {/* Com a mesa girada de lado, o que é deitado na cadeia aparece em pé na tela. */}
-                  {['horizontal', 'vertical']
-                    .filter((o) => pendingOrient.options.includes(o))
-                    .map((o) => ({ o, naTela: mesaDeLado ? (o === 'horizontal' ? 'vertical' : 'horizontal') : o }))
-                    .sort((x, y) => (x.naTela === 'horizontal' ? 0 : 1) - (y.naTela === 'horizontal' ? 0 : 1))
-                    .map(({ o, naTela }) => (
-                      <button key={o} type="button" onClick={() => onChooseOrient(o)}>
-                        {naTela === 'horizontal' ? (
-                          <><span className="sinal">▬</span> Horizontal</>
-                        ) : (
-                          <><span className="sinal">▮</span> Vertical</>
-                        )}
-                      </button>
-                    ))}
-                </div>
-              )}
+              {pendingOrient?.tileId === tile.id && noAviso(escolhaDePosicao())}
               {choosing === tile.id && noAviso(
                 <div className="side-chooser" role="group" aria-label="Escolha a ponta">
                   <button type="button" onClick={() => chooseSide(tile.id, 'left')}>
@@ -111,11 +151,9 @@ export default function Hand({
         })}
         {hand.length === 0 && <p className="hand-empty">Bati! 🎉</p>}
       </div>
-      {hasPlayable && (
-        <p className="hand-hint">
-          Arraste a peça até a ponta da mesa ou dê dois cliques para jogar.
-        </p>
-      )}
+      <p className="hand-hint" style={{ visibility: hasPlayable ? 'visible' : 'hidden' }}>
+        Arraste a peça até a ponta da mesa ou dê dois cliques para jogar.
+      </p>
     </div>
   );
 }

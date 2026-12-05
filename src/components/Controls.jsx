@@ -31,6 +31,8 @@ export default function Controls({
   canPass,
   onDraw,
   onPass,
+  onUndo,
+  canUndo,
   onExit,
   soundOn,
   onToggleSound,
@@ -58,6 +60,17 @@ export default function Controls({
       <button type="button" className="btn warning" onClick={onPass} disabled={!canPass}>
         Passar a vez
       </button>
+      {onUndo && (
+        <button
+          type="button"
+          className="btn warning voltar-jogada"
+          onClick={onUndo}
+          disabled={!canUndo}
+          title="Desfaz a sua última jogada (e a resposta do computador)"
+        >
+          ↶ Voltar jogada
+        </button>
+      )}
       <button
         type="button"
         className={`sound-toggle ${somAberto ? 'selected' : ''}`}

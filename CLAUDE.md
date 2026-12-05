@@ -51,6 +51,27 @@ de trabalho e as decisões que não dá para deduzir do código.
   ocupa o lugar da mão, sem tirar altura da mesa. Os ajustes de som ficam atrás
   do botão "Som", num painel por cima, pelo mesmo motivo (pedido do Pedro).
 
+- A carroça de abertura sorteia, pelo jogo, se fica em pé (cadeia sai para os
+  lados) ou deitada (cadeia sai para cima e para baixo) (pedido do Pedro).
+- Horizontal/Vertical: a posição vale se ainda guarda lugar para uma carroça
+  adiante; antes exigia reserva maior e a opção sumia no começo do jogo.
+- Zoom da mesa nos botões − e + (canto inferior direito), até 2,2x, arrastando
+  a mesa ampliada; volta ao normal a cada partida. A mesa não tem barra de
+  rolagem (pedido do Pedro).
+- Círculo dourado discreto em volta de cada nome de nota; mão do jogador com
+  peças um pouco menores e mais afastadas; Comprar e Passar menores; a frase
+  "Arraste a peça…" aparece também no celular, com o lugar sempre reservado
+  para a mesa não mudar de altura (pedidos do Pedro).
+- Celular em pé: o Sair fica à esquerda da legenda "Monte" (pedido do Pedro).
+
+- Escolha de posição só a partir da terceira peça de cada lado da carroça de
+  abertura (as duas primeiras seguem reto). Escolhendo Vertical, pergunta "Para
+  cima / Para baixo" quando os dois sentidos servem; ponta que já corre na
+  vertical só tem o próprio sentido (`orient` up/down em `board.js`, que o
+  servidor multiplayer também usa). Pedido do Pedro.
+- "↶ Voltar jogada" (só contra o computador): desfaz a última peça sua e o que
+  veio depois; dá para voltar várias (pedido do Pedro).
+
 ## Decisões de som
 
 - Extensão: Sol 1 a Dó 5 **na numeração do Pedro, em que o Dó central é o Dó 3**
@@ -103,7 +124,7 @@ de trabalho e as decisões que não dá para deduzir do código.
 
 - Deitado: layout próprio, com 48 px livres nas laterais e sem margem embaixo
   (pedido do Pedro). O Android foi aprovado.
-- Para sobrar mesa (pedido do Pedro): sem a frase de instrução embaixo da mão,
+- Para sobrar mesa (pedido do Pedro):
   cabeçalho em pé numa linha só (o placar mostra só o monte), e o Sair fica
   pequeno no canto de cima à direita, fora da fila dos botões, 20 px abaixo da
   borda (pedido do Pedro).

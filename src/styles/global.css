@@ -687,7 +687,7 @@ input[type='text']:focus {
 
 .board-scroll {
   flex: 1;
-  overflow-y: auto;
+  overflow: hidden; /* sem barra de rolagem: a mesa encolhe para caber */
   margin: 4px 12px;
   border-radius: 14px;
   background:
@@ -1202,7 +1202,8 @@ input[type='text']:focus {
   }
 
   .hand-hint {
-    display: none;
+    font-size: 0.68rem;
+    line-height: 1.2;
   }
 
   .controls .btn.ghost {
@@ -1457,7 +1458,8 @@ input[type='text']:focus {
   }
 
   .hand-hint {
-    display: none;
+    font-size: 0.68rem;
+    line-height: 1.2;
   }
 
   .controls {
@@ -1586,5 +1588,125 @@ input[type='text']:focus {
   .logo {
     font-size: 1.8rem;
     margin: 6px 0;
+  }
+}
+
+/* ---------- Ajustes pedidos pelo Pedro ---------- */
+
+/* Lente do zoom da mesa. */
+.board-lente {
+  height: 100%;
+  transform-origin: 50% 50%;
+}
+
+.board-scroll.ampliada {
+  cursor: grab;
+  touch-action: none;
+}
+
+/* Botões − e + no canto inferior direito, na faixa onde as peças não entram. */
+.chain-transport.zoom-mesa {
+  top: auto;
+  bottom: 14px;
+  left: auto;
+  right: 26px;
+}
+
+.chain-transport.zoom-mesa button {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Círculo dourado discreto em volta de cada nota. */
+.tile .note-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--unit) * 0.84);
+  height: calc(var(--unit) * 0.84);
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 214, 102, 0.8);
+  box-sizing: border-box;
+}
+
+/* Mão do jogador: peças um pouco menores e mais afastadas. */
+.hand {
+  gap: 14px;
+}
+
+.hand .tile {
+  --unit: clamp(27px, 7.4vw, 39px);
+}
+
+/* Comprar e passar menores. */
+.controls .btn.primary,
+.controls .btn.warning {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+/* A mão rola de lado quando não cabe (celular deitado), sem barra à vista. */
+.hand {
+  scrollbar-width: none;
+}
+
+.hand::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .chain-transport.zoom-mesa {
+    bottom: 12px;
+    right: 14px;
+  }
+
+  .chain-transport.zoom-mesa button {
+    font-size: 16px;
+  }
+
+  .hand {
+    gap: 11px;
+  }
+
+  .controls .btn.primary,
+  .controls .btn.warning {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  /* Sair à esquerda da legenda "Monte", que fica no canto. */
+  .game-header {
+    padding-right: 8px;
+  }
+
+  .players-bar {
+    margin-right: 62px;
+  }
+
+  .game-header .scoreboard {
+    box-sizing: border-box;
+    width: 68px;
+    flex: none;
+    justify-content: center;
+  }
+
+  .controls .btn.ghost {
+    right: 82px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .chain-transport.zoom-mesa {
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .hand {
+    gap: 9px;
+  }
+
+  .hand .tile {
+    --unit: clamp(24px, 3.3vw, 29px);
   }
 }
