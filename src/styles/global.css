@@ -1757,3 +1757,17 @@ input[type='text']:focus {
   background: #b5643f;
   color: #fff3e9;
 }
+
+/* Escolhas da jogada com letras do mesmo tamanho de Comprar e Passar (pedido
+   do Pedro). */
+.side-chooser button {
+  font-size: 0.82rem;
+  padding: 6px 5px;
+}
+
+@media (max-width: 640px) {
+  .side-chooser button {
+    font-size: 0.78rem;
+    padding: 6px 4px;
+  }
+}

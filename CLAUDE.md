@@ -135,7 +135,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   cabeçalho em pé numa linha só (o placar mostra só o monte), e o Sair fica
   pequeno no canto de cima à direita, fora da fila dos botões, 20 px abaixo da
   borda (pedido do Pedro).
-- Escolha Esquerda/Direita e Horizontal/Vertical: botões médios (letras de ~1 rem, aumentadas a pedido do Pedro) embaixo da
+- Escolha Esquerda/Direita e Horizontal/Vertical: botões com letras do tamanho de Comprar e Passar (pedido do Pedro) embaixo da
   mesa, no meio (portal em `#escolha-jogada`, no Board), numa faixa de 46 px
   que a cadeia nunca ocupa (`FAIXA_ESCOLHA_PX`), para não tapar peça nenhuma.
   Pedido do Pedro; já estiveram no meio da mesa, acima da peça da mão, ao lado
