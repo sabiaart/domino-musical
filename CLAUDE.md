@@ -58,7 +58,8 @@ de trabalho e as decisões que não dá para deduzir do código.
 - Zoom da mesa nos botões − e + (canto inferior direito), até 2,2x, arrastando
   a mesa ampliada; volta ao normal a cada partida. A mesa não tem barra de
   rolagem (pedido do Pedro).
-- Círculo dourado discreto em volta de cada nome de nota; mão do jogador com
+- Círculo prateado discreto em volta de cada nome de nota (já foi dourado);
+  botão Voltar em cor de terra, terracota (já foi rosa); mão do jogador com
   peças um pouco menores e mais afastadas; Comprar e Passar menores; a frase
   "Arraste a peça…" aparece também no celular, com o lugar sempre reservado
   para a mesa não mudar de altura (pedidos do Pedro).
@@ -71,9 +72,10 @@ de trabalho e as decisões que não dá para deduzir do código.
   (com um sentido só, não pergunta). Ícones "<" e ">", virados para cima e para
   baixo. Botões "Comprar" e "Passar" (curtos). `orient` 'left'/'right'/'up'/
   'down' em `board.js` também vale no servidor multiplayer. Pedido do Pedro.
-  Escolher entre Cima e Baixo só vale nas primeiras peças (até a quinta); depois
-  a ponta vira sempre para o seu lado. O Pedro preferiu manter o limite de
-  menos de 2% de cadeias partidas na simulação a ter mais opções.
+  Cima/Baixo vale a partida toda quando a ponta corre na horizontal (pedido do
+  Pedro, aceitando ~4% de cadeias partidas na simulação; antes era só nas
+  primeiras peças, com menos de 2%). Ponta que já sobe ou desce só segue no
+  próprio sentido.
 - "↶ Voltar" (voltar jogada; só contra o computador): desfaz a última peça sua e o que
   veio depois; dá para voltar várias (pedido do Pedro).
 

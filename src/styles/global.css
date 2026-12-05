@@ -1617,7 +1617,7 @@ input[type='text']:focus {
   line-height: 1;
 }
 
-/* Círculo dourado discreto em volta de cada nota. */
+/* Círculo prateado discreto em volta de cada nota. */
 .tile .note-name {
   display: flex;
   align-items: center;
@@ -1626,7 +1626,7 @@ input[type='text']:focus {
   height: calc(var(--unit) * 0.84);
   flex: none;
   border-radius: 50%;
-  border: 1px solid rgba(255, 214, 102, 0.8);
+  border: 1px solid rgba(220, 226, 232, 0.9);
   box-sizing: border-box;
 }
 
@@ -1750,4 +1750,10 @@ input[type='text']:focus {
 .side-chooser .sinal.virado {
   display: inline-block;
   transform: rotate(90deg);
+}
+
+/* Voltar: cor de terra (terracota), para não se confundir com os outros botões. */
+.controls .btn.warning.voltar-jogada {
+  background: #b5643f;
+  color: #fff3e9;
 }

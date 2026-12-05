@@ -422,9 +422,9 @@ export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisp
     let grupos = null;
     if (placed.orient && !carroca) {
       const sentidoPedido = ['up', 'down', 'left', 'right'].includes(placed.orient);
-      // Virar para o lado contrário ao da ponta só nas primeiras peças: depois
-      // disso a cadeia se enrolava sobre si mesma e se partia.
-      const livre = sentidoPedido && ehHorizontal(dirAtual) && ocupados.length <= 4;
+      // Com a ponta na horizontal, o jogador escolhe subir ou descer a partida
+      // toda (pedido do Pedro), mesmo que isso parta a cadeia um pouco mais.
+      const livre = sentidoPedido && ehHorizontal(dirAtual);
       const lados = livre ? PERPENDICULARES[dirAtual] : perp;
       const todas = podeVirar ? [dirAtual, ...lados] : [dirAtual];
       const atende = (d) =>

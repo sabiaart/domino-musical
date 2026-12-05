@@ -166,7 +166,7 @@ describe('layoutChain', () => {
     const limites = [
       [380, 260, 0.3],
       [700, 360, 0.2],
-      [1100, 420, 0.02],
+      [1100, 420, 0.05], // Cima/Baixo livre a partida toda custa um pouco (pedido do Pedro)
     ];
     for (const [largura, alturaVisivel, maximo] of limites) {
       let comQuebra = 0;
@@ -459,7 +459,7 @@ describe('escolhas do jogador no celular', () => {
     const limites = [
       [340, 320, 0.15],
       [490, 330, 0.1],
-      [1100, 420, 0.02],
+      [1100, 420, 0.05], // Cima/Baixo livre a partida toda custa um pouco (pedido do Pedro)
     ];
     for (const [largura, altura, maximo] of limites) {
       const u = unidadeParaLargura(largura);
@@ -501,6 +501,7 @@ describe('escolhas do jogador no celular', () => {
         }
         if (layoutChain(board, largura, u, s, altura).quebras > 0) quebras++;
       }
+      expect(quebras / total, `${largura}px: quebras`).toBeLessThan(maximo);
       expect(comEscolha / pecas, `${largura}px: escolha`).toBeGreaterThan(0.4);
     }
   });
