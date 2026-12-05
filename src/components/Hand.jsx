@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Tile from './Tile.jsx';
 
@@ -21,7 +21,12 @@ export default function Hand({
   giro = 0,
 }) {
   const [choosing, setChoosing] = useState(null); // tileId aguardando escolha de ponta
-  const [sentidoDe, setSentidoDe] = useState(null); // pedido que já escolheu "vertical"
+  const [sentidoDe, setSentidoDe] = useState(null); // etapa "para que lado" aberta
+  const pedidoRef = useRef({ pedido: null, n: 0 });
+  if (pedidoRef.current.pedido !== pendingOrient) {
+    pedidoRef.current = { pedido: pendingOrient, n: pedidoRef.current.n + 1 };
+  }
+  const chave = pedidoRef.current.n;
 
   function handleDoubleClick(tile) {
     const sides = playable[tile.id];
@@ -45,58 +50,53 @@ export default function Hand({
     onPlay(tileId, side);
   }
 
-  // Posição da peça: Horizontal ou Vertical e, no vertical, para que lado.
-  // Com a mesa girada, os nomes seguem o que se vê na tela.
+  // Posição da peça: Horizontal ou Vertical e, se der para os dois lados, para
+  // qual (com um sentido só, não pergunta). Com a mesa girada, os nomes seguem
+  // o que se vê na tela. Ícones "<" e ">", virados para cima e para baixo em
+  // Cima e Baixo (pedido do Pedro).
   function escolhaDePosicao() {
-    const { options } = pendingOrient;
-    const deLado = giro === 90 || giro === 270;
-    const verticais = options.filter((o) => o !== 'horizontal');
-    const temHorizontal = options.includes('horizontal');
-    const abrirSentido =
-      verticais.length > 1 && (!temHorizontal || sentidoDe === pendingOrient);
-    const nomeEixo = (emPeNaCadeia) =>
-      emPeNaCadeia !== deLado ? (
-        <><span className="sinal">▮</span> Vertical</>
-      ) : (
-        <><span className="sinal">▬</span> Horizontal</>
-      );
     const VOLTA = ['up', 'right', 'down', 'left'];
-    const NOMES = {
-      up: ['▲', 'Para cima'],
-      down: ['▼', 'Para baixo'],
-      left: ['◀', 'Para a esquerda'],
-      right: ['▶', 'Para a direita'],
+    const NOMES = { up: 'Cima', down: 'Baixo', left: 'Esquerda', right: 'Direita' };
+    const SEGUNDO = { down: true, right: true };
+    const itens = pendingOrient.options.map((o) => ({
+      o,
+      tela: VOLTA[(VOLTA.indexOf(o) + giro / 90) % 4],
+    }));
+    const grupos = [
+      { nome: 'Horizontal', itens: itens.filter((x) => x.tela === 'left' || x.tela === 'right') },
+      { nome: 'Vertical', itens: itens.filter((x) => x.tela === 'up' || x.tela === 'down') },
+    ].filter((g) => g.itens.length > 0);
+    const aberto =
+      grupos.length === 1 ? grupos[0] : grupos.find((g) => sentidoDe === `${chave}:${g.nome}`);
+    const rotulo = (nome, segundo, virado = false) => {
+      const sinal = (
+        <span className={`sinal ${virado ? 'virado' : ''}`}>{segundo ? '>' : '<'}</span>
+      );
+      return segundo ? <>{nome} {sinal}</> : <>{sinal} {nome}</>;
     };
     return (
       <div className="side-chooser" role="group" aria-label="Escolha a posição">
-        {abrirSentido ? (
-          verticais.map((o) => {
-            const [sinal, nome] = NOMES[VOLTA[(VOLTA.indexOf(o) + giro / 90) % 4]];
-            return (
-              <button key={o} type="button" onClick={() => onChooseOrient(o)}>
-                <span className="sinal">{sinal}</span> {nome}
-              </button>
-            );
-          })
-        ) : (
-          <>
-            {temHorizontal && (
-              <button type="button" onClick={() => onChooseOrient('horizontal')}>
-                {nomeEixo(false)}
-              </button>
-            )}
-            {verticais.length > 0 && (
+        {aberto
+          ? [...aberto.itens]
+              .sort((a, b) => Number(!!SEGUNDO[a.tela]) - Number(!!SEGUNDO[b.tela]))
+              .map(({ o, tela }) => (
+                <button key={o} type="button" onClick={() => onChooseOrient(o)}>
+                  {rotulo(NOMES[tela], !!SEGUNDO[tela], tela === 'up' || tela === 'down')}
+                </button>
+              ))
+          : grupos.map((g, k) => (
               <button
+                key={g.nome}
                 type="button"
                 onClick={() =>
-                  verticais.length > 1 ? setSentidoDe(pendingOrient) : onChooseOrient(verticais[0])
+                  g.itens.length === 1
+                    ? onChooseOrient(g.itens[0].o)
+                    : setSentidoDe(`${chave}:${g.nome}`)
                 }
               >
-                {nomeEixo(true)}
+                {rotulo(g.nome, k === 1)}
               </button>
-            )}
-          </>
-        )}
+            ))}
       </div>
     );
   }
@@ -122,10 +122,10 @@ export default function Hand({
               {choosing === tile.id && noAviso(
                 <div className="side-chooser" role="group" aria-label="Escolha a ponta">
                   <button type="button" onClick={() => chooseSide(tile.id, 'left')}>
-                    <span className="sinal">◀</span> Esquerda
+                    <span className="sinal">&lt;</span> Esquerda
                   </button>
                   <button type="button" onClick={() => chooseSide(tile.id, 'right')}>
-                    Direita <span className="sinal">▶</span>
+                    Direita <span className="sinal">&gt;</span>
                   </button>
                 </div>
               )}

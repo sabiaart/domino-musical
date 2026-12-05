@@ -929,7 +929,7 @@ input[type='text']:focus {
 }
 
 .side-chooser .sinal {
-  font-size: 0.7em;
+  font-weight: 800;
 }
 
 .side-chooser button:hover {
@@ -1709,4 +1709,45 @@ input[type='text']:focus {
   .hand .tile {
     --unit: clamp(24px, 3.3vw, 29px);
   }
+}
+
+/* Celular em pé: Sair e Monte com a mesma altura e largura, na mesma linha
+   (pedido do Pedro). */
+@media (max-width: 640px) {
+  .game-header {
+    align-items: flex-start;
+  }
+
+  .game-header .scoreboard,
+  .controls .btn.ghost {
+    box-sizing: border-box;
+    width: 70px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+  }
+
+  .game-header .scoreboard {
+    margin-top: 14px;
+    align-items: center;
+  }
+
+  .scoreboard-meta {
+    width: 100%;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .controls .btn.ghost {
+    top: calc(env(safe-area-inset-top) + 18px);
+    right: 84px;
+  }
+}
+
+/* Ícones de Cima e Baixo: o "<" e o ">" viram para apontar para o lado certo. */
+.side-chooser .sinal.virado {
+  display: inline-block;
+  transform: rotate(90deg);
 }

@@ -55,10 +55,10 @@ export default function Controls({
   return (
     <div className="controls">
       <button type="button" className="btn primary" onClick={onDraw} disabled={!canDraw}>
-        Comprar peça
+        Comprar
       </button>
       <button type="button" className="btn warning" onClick={onPass} disabled={!canPass}>
-        Passar a vez
+        Passar
       </button>
       {onUndo && (
         <button
@@ -68,7 +68,7 @@ export default function Controls({
           disabled={!canUndo}
           title="Desfaz a sua última jogada (e a resposta do computador)"
         >
-          ↶ Voltar jogada
+          ↶ Voltar
         </button>
       )}
       <button

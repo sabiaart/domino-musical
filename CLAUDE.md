@@ -51,8 +51,8 @@ de trabalho e as decisões que não dá para deduzir do código.
   ocupa o lugar da mão, sem tirar altura da mesa. Os ajustes de som ficam atrás
   do botão "Som", num painel por cima, pelo mesmo motivo (pedido do Pedro).
 
-- A carroça de abertura sorteia, pelo jogo, se fica em pé (cadeia sai para os
-  lados) ou deitada (cadeia sai para cima e para baixo) (pedido do Pedro).
+- A carroça de abertura nasce sempre em pé (pedido do Pedro; já foi sorteada
+  entre em pé e deitada).
 - Horizontal/Vertical: a posição vale se ainda guarda lugar para uma carroça
   adiante; antes exigia reserva maior e a opção sumia no começo do jogo.
 - Zoom da mesa nos botões − e + (canto inferior direito), até 2,2x, arrastando
@@ -62,14 +62,19 @@ de trabalho e as decisões que não dá para deduzir do código.
   peças um pouco menores e mais afastadas; Comprar e Passar menores; a frase
   "Arraste a peça…" aparece também no celular, com o lugar sempre reservado
   para a mesa não mudar de altura (pedidos do Pedro).
-- Celular em pé: o Sair fica à esquerda da legenda "Monte" (pedido do Pedro).
+- Celular em pé: o Sair fica à esquerda da legenda "Monte", com a mesma
+  altura e largura (pedido do Pedro).
 
-- Escolha de posição só a partir da terceira peça de cada lado da carroça de
-  abertura (as duas primeiras seguem reto). Escolhendo Vertical, pergunta "Para
-  cima / Para baixo" quando os dois sentidos servem; ponta que já corre na
-  vertical só tem o próprio sentido (`orient` up/down em `board.js`, que o
-  servidor multiplayer também usa). Pedido do Pedro.
-- "↶ Voltar jogada" (só contra o computador): desfaz a última peça sua e o que
+- Escolha de posição a partir da terceira peça da mesa, de qualquer lado (a
+  segunda segue reto; encostada na carroça não vira). Horizontal/Vertical e,
+  só quando os dois sentidos servem, "Esquerda / Direita" ou "Cima / Baixo"
+  (com um sentido só, não pergunta). Ícones "<" e ">", virados para cima e para
+  baixo. Botões "Comprar" e "Passar" (curtos). `orient` 'left'/'right'/'up'/
+  'down' em `board.js` também vale no servidor multiplayer. Pedido do Pedro.
+  Escolher entre Cima e Baixo só vale nas primeiras peças (até a quinta); depois
+  a ponta vira sempre para o seu lado. O Pedro preferiu manter o limite de
+  menos de 2% de cadeias partidas na simulação a ter mais opções.
+- "↶ Voltar" (voltar jogada; só contra o computador): desfaz a última peça sua e o que
   veio depois; dá para voltar várias (pedido do Pedro).
 
 ## Decisões de som

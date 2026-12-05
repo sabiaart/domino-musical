@@ -25,8 +25,8 @@ export function canPlay(tile, ends) {
   return playableSides(tile, ends).length > 0;
 }
 
-// 'up' e 'down' são o vertical com o sentido escolhido pelo jogador.
-export const ORIENTS = ['horizontal', 'vertical', 'up', 'down'];
+// 'up', 'down', 'left' e 'right' são a posição com o sentido escolhido.
+export const ORIENTS = ['horizontal', 'vertical', 'up', 'down', 'left', 'right'];
 
 // Coloca a peça na ponta indicada, orientando-a automaticamente.
 // Retorna uma nova mesa; lança erro se o encaixe for inválido.

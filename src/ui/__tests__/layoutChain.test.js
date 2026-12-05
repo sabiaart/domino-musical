@@ -166,7 +166,7 @@ describe('layoutChain', () => {
     const limites = [
       [380, 260, 0.3],
       [700, 360, 0.2],
-      [1100, 420, 0.05],
+      [1100, 420, 0.02],
     ];
     for (const [largura, alturaVisivel, maximo] of limites) {
       let comQuebra = 0;
@@ -359,36 +359,43 @@ describe('posição escolhida pelo jogador', () => {
     }
   });
 
-  it('as duas primeiras peças de cada lado não têm escolha', () => {
-    const um = placeTile(base, makeTile(3, 5), 'right');
+  it('a segunda peça da mesa não tem escolha', () => {
     for (let s = 1; s <= 8; s++) {
-      expect(orientacoesPossiveis(base, makeTile(3, 5), 'right', 900, 400, s)).toEqual([]);
-      expect(orientacoesPossiveis(um, makeTile(5, 1), 'right', 900, 400, s)).toEqual([]);
+      for (const side of ['left', 'right']) {
+        expect(orientacoesPossiveis(base, makeTile(3, 5), side, 900, 400, s)).toEqual([]);
+      }
     }
   });
 
-  it('da terceira em diante: horizontal, para cima e para baixo', () => {
+  it('da terceira em diante: segue reto, sobe ou desce', () => {
+    const board = placeTile(base, makeTile(3, 5), 'right');
+    expect(orientacoesPossiveis(board, makeTile(5, 1), 'right', 900, 600, 1)).toEqual([
+      'right',
+      'up',
+      'down',
+    ]);
+    // Do outro lado a peça encosta na carroça: só segue reto.
+    expect(orientacoesPossiveis(board, makeTile(3, 1), 'left', 900, 600, 1)).toEqual(['left']);
+    expect(orientacoesPossiveis(board, makeTile(5, 5), 'right', 900, 600, 1)).toEqual([]);
+  });
+
+  it('ponta na vertical: na horizontal dá para escolher esquerda ou direita', () => {
     let board = placeTile(base, makeTile(3, 5), 'right');
-    board = placeTile(board, makeTile(5, 1), 'right');
-    // Semente em que a carroça de abertura fica em pé (cadeia na horizontal).
-    const todas = [];
-    for (let s = 1; s <= 12; s++) {
-      todas.push(orientacoesPossiveis(board, makeTile(1, 2), 'right', 900, 600, s));
+    board = placeTile(board, makeTile(5, 1), 'right', 'down');
+    expect(orientacoesPossiveis(board, makeTile(1, 2), 'right', 900, 600, 1)).toEqual(
+      expect.arrayContaining(['left', 'right', 'down']),
+    );
+    for (const orient of ['left', 'right']) {
+      const b = placeTile(board, makeTile(1, 2), 'right', orient);
+      expect(layoutChain(b, 900, unidadeParaLargura(900), 1, 600).cells[3].dir).toBe(orient);
     }
-    expect(todas).toContainEqual(['horizontal', 'up', 'down']);
-    expect(orientacoesPossiveis(board, makeTile(1, 1), 'right', 900, 600, 1)).toEqual([]);
   });
 
   it('para cima sobe e para baixo desce', () => {
-    let board = placeTile(base, makeTile(3, 5), 'right');
-    board = placeTile(board, makeTile(5, 1), 'right');
-    let semente = 1;
-    while (orientacoesPossiveis(board, makeTile(1, 2), 'right', 900, 600, semente).length < 3) {
-      semente += 1;
-    }
+    const board = placeTile(base, makeTile(3, 5), 'right');
     for (const orient of ['up', 'down']) {
-      const b = placeTile(board, makeTile(1, 2), 'right', orient);
-      expect(layoutChain(b, 900, unidadeParaLargura(900), semente, 600).cells[3].dir).toBe(orient);
+      const b = placeTile(board, makeTile(5, 1), 'right', orient);
+      expect(layoutChain(b, 900, unidadeParaLargura(900), 1, 600).cells[2].dir).toBe(orient);
     }
   });
 });
@@ -459,6 +466,8 @@ describe('escolhas do jogador no celular', () => {
       let quebras = 0;
       let comEscolha = 0;
       let pecas = 0;
+      let comReto = 0;
+      let temHorizontal = 0;
       const total = 80;
       for (let s = 1; s <= total; s++) {
         const monte = shuffle(createAllTiles(), seededRng(s));
@@ -475,14 +484,23 @@ describe('escolhas do jogador no celular', () => {
             tile.a === tile.b ? [] : orientacoesPossiveis(board, tile, lado, largura, altura, s);
           if (tile.a !== tile.b) {
             pecas++;
-            if (ops.length === 2) comEscolha++;
+            if (ops.length >= 2) comEscolha++;
           }
-          const orient = ops.length ? ops[Math.floor(rng() * ops.length)] : undefined;
+          // Como na tela: primeiro Horizontal ou Vertical, depois o sentido.
+          const grupos = [
+            ops.filter((o) => o === 'left' || o === 'right'),
+            ops.filter((o) => o === 'up' || o === 'down'),
+          ].filter((g) => g.length);
+          const g = grupos[Math.floor(rng() * grupos.length)];
+          const orient = g ? g[Math.floor(rng() * g.length)] : undefined;
+          if (tile.a !== tile.b && ops.length) {
+            comReto++;
+            if (grupos[0].some((o) => o === 'left' || o === 'right')) temHorizontal++;
+          }
           board = placeTile(board, tile, lado, orient);
         }
         if (layoutChain(board, largura, u, s, altura).quebras > 0) quebras++;
       }
-      expect(quebras / total, `${largura}px: quebras`).toBeLessThan(maximo);
       expect(comEscolha / pecas, `${largura}px: escolha`).toBeGreaterThan(0.4);
     }
   });

@@ -29,7 +29,6 @@ import { placeTile } from '../game/board.js';
 const CHANCE_DE_VIRAR = 12; // % — correndo na horizontal
 const CHANCE_DE_VOLTAR = 70; // % — já descendo/subindo há um passo
 const MAX_PASSOS_VERTICAIS = 2;
-const PECAS_RETAS = 2; // por lado, a partir da peça de abertura
 const VET = { right: [1, 0], left: [-1, 0], down: [0, 1], up: [0, -1] };
 const PERPENDICULARES = {
   right: ['down', 'up'],
@@ -349,12 +348,7 @@ export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisp
 
     if (idx === ancora) {
       // Primeira peça: no centro, deitada (ou em pé, se foi escolhida assim).
-      // A carroça que abre o jogo sorteia (pelo jogo) se fica em pé, com a
-      // cadeia saindo para os lados, ou deitada, com a cadeia saindo para cima e
-      // para baixo (pedido do Pedro).
-      const deitada = carroca && hash32('abertura', semente) % 2 === 0;
-      const escolhido = placed.orient && placed.orient !== 'horizontal' && !carroca;
-      const emPe = deitada || escolhido;
+      const emPe = ['vertical', 'up', 'down'].includes(placed.orient) && !carroca;
       const dir = emPe ? sentidoVertical : 'right';
       const posto = colocar({ x: 0, y: 0 }, dir, dir, carroca, m, true);
       registrar(idx, { ...posto, dir }, false);
@@ -412,13 +406,7 @@ export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisp
     // Carroça nunca vira: a ligação com ela é sempre pelo meio, dos dois lados.
     const podeVirar = !ponta.faceLonga && !carroca;
     const chance = ponta.passosNaVertical > 0 ? CHANCE_DE_VOLTAR : CHANCE_DE_VIRAR;
-    // As duas primeiras peças de cada lado da abertura seguem reto; a partir da
-    // terceira a cadeia pode virar e o jogador escolhe (pedido do Pedro).
-    const postas = ponta.postas ?? 0;
-    ponta.postas = postas + 1;
-    const querVirar =
-      postas >= PECAS_RETAS &&
-      (ponta.passosNaVertical >= MAX_PASSOS_VERTICAIS || h32 % 100 < chance);
+    const querVirar = ponta.passosNaVertical >= MAX_PASSOS_VERTICAIS || h32 % 100 < chance;
     let candidatas = podeVirar
       ? querVirar
         ? [...perp, dirAtual]
@@ -433,9 +421,11 @@ export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisp
     // só depois as outras.
     let grupos = null;
     if (placed.orient && !carroca) {
-      const sentidoPedido = placed.orient === 'up' || placed.orient === 'down';
-      const lados =
-        sentidoPedido && ehHorizontal(dirAtual) ? [ponta.sentido, oposta(ponta.sentido)] : perp;
+      const sentidoPedido = ['up', 'down', 'left', 'right'].includes(placed.orient);
+      // Virar para o lado contrário ao da ponta só nas primeiras peças: depois
+      // disso a cadeia se enrolava sobre si mesma e se partia.
+      const livre = sentidoPedido && ehHorizontal(dirAtual) && ocupados.length <= 4;
+      const lados = livre ? PERPENDICULARES[dirAtual] : perp;
       const todas = podeVirar ? [dirAtual, ...lados] : [dirAtual];
       const atende = (d) =>
         sentidoPedido ? d === placed.orient : !ehHorizontal(d) === (placed.orient === 'vertical');
@@ -458,12 +448,17 @@ export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisp
     // encurralar a ponta (e a interface só oferece posições que valem).
     const ordemGrupos = grupos ?? [candidatas];
     let apertada = false;
-    // As reservas que ainda guardam lugar para uma carroça contam como um
-    // degrau só: dentro dele a posição escolhida tenta todas antes da
-    // alternativa (senão a opção Horizontal sumia no começo do jogo). Sem isso, virar
+    // As reservas mais longas contam como um degrau só: dentro dele a posição
+    // escolhida tenta todas antes da alternativa.
     // (que quase sempre tem mais espaço) ganharia sempre e o jogador quase
     // nunca teria escolha.
-    for (const degrau of [RESERVAS.slice(0, 3), ...RESERVAS.slice(3).map((r) => [r])]) {
+    // No começo da partida há folga de sobra: a posição escolhida pode contar
+    // com a reserva curta, senão o Horizontal sumia no celular.
+    const juntasNoDegrau = ocupados.length <= 8 ? RESERVAS.length : 2;
+    for (const degrau of [
+      RESERVAS.slice(0, juntasNoDegrau),
+      ...RESERVAS.slice(juntasNoDegrau).map((r) => [r]),
+    ]) {
       if (escolha) break;
       for (const grupo of ordemGrupos) {
         if (escolha) break;
@@ -471,7 +466,7 @@ export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisp
           if (escolha) break;
           for (const nivel of NIVEIS) {
             if (escolha) break;
-            apertada = reserva.length === 0 || nivel.folga === 0;
+            apertada = (reserva.length === 0 && ocupados.length > 8) || nivel.folga === 0;
             for (const cand of grupo) {
               const posto = colocar(ponta.saida, dirAtual, cand, carroca, m);
               if (!cabeNoQuadro(posto.rect, quadro, nivel.respeitarAltura)) continue;
@@ -533,7 +528,9 @@ export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisp
       // Board), e a cadeia não se parte (pedido do Pedro).
       for (const outros of [bloqueados, ocupados]) {
         if (escolha) break;
-        for (const cand of ordemGrupos.flat()) {
+        // Aqui vale qualquer saída legal, inclusive virar para o outro lado.
+        const saidas = podeVirar ? [dirAtual, ...PERPENDICULARES[dirAtual]] : [dirAtual];
+        for (const cand of new Set([...ordemGrupos.flat(), ...saidas])) {
           const posto = colocar(ponta.saida, dirAtual, cand, carroca, m);
           if (colide(posto.rect, outros)) continue;
           escolha = { ...posto, dir: cand };
@@ -587,8 +584,6 @@ export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisp
       ponta.passosNaVertical += 1;
     }
     ponta.dir = escolha.dir;
-    // Sentido escolhido pelo jogador passa a ser o desta ponta.
-    if (placed.orient === escolha.dir && !ehHorizontal(escolha.dir)) ponta.sentido = escolha.dir;
   }
 
   if (board.length === 0) {
@@ -625,17 +620,15 @@ export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisp
   };
 }
 
-// Posições ('horizontal' | 'up' | 'down') que uma peça de notas diferentes
+// Direções ('left' | 'right' | 'up' | 'down') que uma peça de notas diferentes
 // consegue ter de fato ao entrar na ponta `side`, dado o espaço da mesa.
 // Carroça não tem escolha: fica sempre atravessada.
 export function orientacoesPossiveis(board, tile, side, largura, altura, semente = 0) {
   if (tile.a === tile.b || largura <= 0) return [];
   const unit = unidadeParaLargura(largura);
-  // Antes da terceira peça de cada lado não há escolha: segue reto.
-  const abertura = ordemDeEntrada(board)[0] ?? 0;
-  const jaNoLado = side === 'left' ? abertura : board.length - 1 - abertura;
-  if (jaNoLado < PECAS_RETAS) return [];
-  return ['horizontal', 'up', 'down'].filter((orient) => {
+  // A segunda peça da mesa não tem escolha: segue reto.
+  if (board.length < 2) return [];
+  return ['left', 'right', 'up', 'down'].filter((orient) => {
     let teste;
     try {
       teste = placeTile(board, tile, side, orient);
@@ -644,7 +637,7 @@ export function orientacoesPossiveis(board, tile, side, largura, altura, semente
     }
     const idx = side === 'left' ? 0 : teste.length - 1;
     const cell = layoutChain(teste, largura, unit, semente, altura).cells[idx];
-    return cell && (orient === 'horizontal' ? !cell.vertical : cell.dir === orient) && !cell.apertada;
+    return cell && cell.dir === orient && !cell.apertada;
   });
 }
 
