@@ -29,8 +29,9 @@ de trabalho e as decisões que não dá para deduzir do código.
   centralizado (`girarRect` no Board; remontar a cadeia na área de lado às vezes
   a partia; símbolos ⟲ ⟳ um pouco maiores que os dos outros botões); as letras ficam de pé e Horizontal/Vertical seguem a
   tela. O giro não fica salvo e volta a zero a cada partida nova, para a peça que abre o jogo (sempre uma carroça) nascer em pé (pedido do Pedro).
-- Botão "Como praticar" no menu, depois de "História do jogo" (sem símbolo, pedido do Pedro) abre os passos de treino (`Praticar.jsx`): jogar sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos; nas dicas, começar pela escala
-  Natural e só depois passar às escalas com sustenidos e bemóis; texto combinado
+- Botão "Como praticar" no menu, depois de "História do jogo" (sem símbolo, pedido do Pedro) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos; nas dicas, começar pela escala
+  Natural e só depois passar às escalas com sustenidos e bemóis; ao fim, "Teclas no
+  computador" explica o Espaço e o R; texto combinado
   com o Pedro.
 - Botão "📜 História do jogo" no menu abre um painel (`Historia.jsx`) com a origem do dominó, a das notas (Guido d'Arezzo) e curiosidades (pedido do Pedro).
 - Menu com o título "Dominó Musical" centralizado, sem o símbolo de colcheias, e o subtítulo "Solfejo Dominó" abaixo (pedido do Pedro).
@@ -86,6 +87,13 @@ de trabalho e as decisões que não dá para deduzir do código.
   veio depois; dá para voltar várias (pedido do Pedro).
 
 ## Decisões de som
+
+- Ao abrir o jogo (cada carregamento da página), a primeira partida começa com
+  Piano digital, Nota repetida, Legato, intervalos 1ª–4ª, 0,9 s entre as notas e
+  escala Natural
+  (`aplicarAjustesDeAbertura` em sound.js, chamado no main.jsx; pedido do
+  Pedro). O que o jogador muda vale até fechar a página. Volume e som
+  ligado/desligado continuam como foram deixados.
 
 - Extensão: Sol 1 a Dó 5 **na numeração do Pedro, em que o Dó central é o Dó 3**
   (98 a 1046 Hz; no código, com Dó 4 central, G2 a C6). Ao falar de oitavas com

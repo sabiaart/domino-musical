@@ -78,8 +78,11 @@ export function setMuted(muted) {
   localStorage.setItem(MUTE_KEY, muted ? '1' : '0');
 }
 
+let modoAtual = null;
+
 // Modo de intervalos entre notas seguidas (pode mudar durante a partida).
 export function getIntervalMode() {
+  if (modoAtual) return modoAtual;
   try {
     const m = localStorage.getItem(INTERVAL_KEY);
     return m && INTERVAL_MODES[m] ? m : DEFAULT_INTERVAL_MODE;
@@ -97,7 +100,6 @@ export function setIntervalMode(mode) {
   modoAtual = mode;
 }
 
-let modoAtual = null;
 
 // Articulação das notas tocadas (a prévia do mouse não muda), conforme o tempo
 // até a nota seguinte. Staccato: nota curta e destacada. Desligado: soa a maior
@@ -687,4 +689,29 @@ export function playHoverNote(value) {
   lastHoverValue = value;
   lastHoverAt = now;
   playNotes([value], { duration: HOVER_DURATION_S, volume: HOVER_VOLUME, preview: true });
+}
+
+// --- Ajustes ao abrir o jogo ------------------------------------------------
+
+// Toda vez que o jogo é aberto, a primeira partida começa assim (pedido do
+// Pedro): Piano digital, Nota repetida, Legato, intervalos de 1ª a 4ª, 0,9 s
+// entre as notas e escala Natural. O que o jogador mudar depois vale até fechar
+// a página. O volume e o som ligado/desligado continuam como foram deixados.
+export const AJUSTES_DE_ABERTURA = {
+  timbre: 'pianoDigital',
+  ligarRepetidas: false,
+  articulacao: 'legato',
+  intervalos: 'pequenos',
+  velocidade: 0.9,
+  armadura: 'natural',
+};
+
+export function aplicarAjustesDeAbertura() {
+  const a = AJUSTES_DE_ABERTURA;
+  setTimbre(a.timbre);
+  setLigarRepetidas(a.ligarRepetidas);
+  setArticulation(a.articulacao);
+  setIntervalMode(a.intervalos);
+  setChainGap(a.velocidade);
+  setArmadura(a.armadura);
 }

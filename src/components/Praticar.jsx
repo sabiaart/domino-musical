@@ -28,15 +28,15 @@ export default function Praticar({ onClose }) {
 
         <ol>
           <li>
-            <strong>Jogue sem som.</strong> Toque no 🔊 para silenciar as notas e faça a
-            partida normalmente.
+            <strong>Jogue com som ou sem som.</strong> Para treinar o ouvido, deixe o som
+            ligado; para treinar a leitura, toque no 🔊 para silenciar as notas.
           </li>
           <li>
             <strong>Solfeje.</strong> Com o jogo jogado, solfeje as notas da mesa, de uma ponta
             à outra.
           </li>
           <li>
-            <strong>Confira.</strong> Ligue o som de novo, escolha um timbre em{' '}
+            <strong>Confira.</strong> Com o som ligado, escolha um timbre em{' '}
             <strong>Som → Timbre</strong> e toque a mesa com o <strong>▶</strong>. Compare o que
             você solfejou com o que o jogo toca.
           </li>
@@ -58,6 +58,18 @@ export default function Praticar({ onClose }) {
           Quando a escala natural estiver segura, experimente as escalas com sustenidos e com
           bemóis em <strong>Som → Escala</strong>, aumentando aos poucos o número de sinais.
         </p>
+
+        <h3>Teclas no computador</h3>
+        <ul>
+          <li>
+            <strong>Espaço:</strong> com nada tocando, toca a mesa inteira, de uma ponta à outra;
+            tocando, pausa; pausado, continua de onde parou.
+          </li>
+          <li>
+            <strong>R:</strong> repete do começo o último trecho tocado, depois de 1 segundo de
+            silêncio (o mesmo que o botão <strong>◀◀</strong>).
+          </li>
+        </ul>
 
         <button type="button" className="btn primary" onClick={onClose}>
           Fechar
