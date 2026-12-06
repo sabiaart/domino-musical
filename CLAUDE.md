@@ -29,7 +29,9 @@ de trabalho e as decisões que não dá para deduzir do código.
   centralizado (`girarRect` no Board; remontar a cadeia na área de lado às vezes
   a partia; símbolos ⟲ ⟳ um pouco maiores que os dos outros botões); as letras ficam de pé e Horizontal/Vertical seguem a
   tela. O giro não fica salvo e volta a zero a cada partida nova, para a peça que abre o jogo (sempre uma carroça) nascer em pé (pedido do Pedro).
-- Botão "Como praticar" no menu, depois de "História do jogo" (sem símbolo, pedido do Pedro) abre os passos de treino (`Praticar.jsx`): jogar sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos; texto combinado com o Pedro.
+- Botão "Como praticar" no menu, depois de "História do jogo" (sem símbolo, pedido do Pedro) abre os passos de treino (`Praticar.jsx`): jogar sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos; nas dicas, começar pela escala
+  Natural e só depois passar às escalas com sustenidos e bemóis; texto combinado
+  com o Pedro.
 - Botão "📜 História do jogo" no menu abre um painel (`Historia.jsx`) com a origem do dominó, a das notas (Guido d'Arezzo) e curiosidades (pedido do Pedro).
 - Menu com o título "Dominó Musical" centralizado, sem o símbolo de colcheias, e o subtítulo "Solfejo Dominó" abaixo (pedido do Pedro).
 - Mão do computador: peças viradas pequenas (13 px de unidade no computador,
@@ -96,7 +98,8 @@ de trabalho e as decisões que não dá para deduzir do código.
 - Peça jogada: 2 s entre o começo de uma nota e o da seguinte (o Pedro já
   testou 1 s, 1,2 s, 1,5 s e 1,8 s); o computador espera 5 s antes da peça seguinte. A articulação decide quanto desse
   tempo a nota soa.
-- Carroça toca a nota duas vezes. Opção "Nota repetida / Nota ligada" no painel de Som (pedido do Pedro, padrão Nota repetida): em Nota ligada, a mesma nota na mesma altura várias vezes seguidas soa uma vez só, segurada por todos os tempos (duas vezes = dois tempos; com carroça no meio, quatro). Vale para a cadeia tocada e para a carroça jogada. No modo 5ª–8ª a nota que liga as peças costuma mudar de oitava, e aí não liga.
+- Carroça toca a nota duas vezes. Opção "Nota repetida / Nota ligada" no painel de Som (pedido do Pedro, padrão Nota repetida): em Nota ligada, a mesma nota na mesma altura várias vezes seguidas soa uma vez só, segurada por todos os tempos (duas vezes = dois tempos; com carroça no meio, quatro). Vale para a cadeia tocada e para a carroça jogada. Vale também no 5ª–8ª e no misto (pedido do Pedro): ligando, a nota repetida e a carroça
+  repetem a mesma altura, mesmo que o uníssono não seja um intervalo daquele modo.
 - Armadura no painel de Som (pedido do Pedro): Natural (padrão), de 1
   a 7 sustenidos (Fá, Dó, Sol, Ré, Lá, Mi, Si) ou de 1 a 7 bemóis (Si, Mi, Lá, Ré,
   Sol, Dó, Fá).

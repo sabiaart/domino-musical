@@ -604,7 +604,14 @@ export function playTileNotes(primeira, segunda) {
 
 // Alturas para as duas notas de uma peça, a partir da última nota tocada.
 export function planTile(primeira, segunda, anterior = ultimaPos) {
-  return choosePairPos(anterior, primeira, segunda, modoAtual ?? getIntervalMode());
+  return choosePairPos(
+    anterior,
+    primeira,
+    segunda,
+    modoAtual ?? getIntervalMode(),
+    Math.random,
+    getLigarRepetidas(),
+  );
 }
 
 // --- Tocar a cadeia ------------------------------------------------------

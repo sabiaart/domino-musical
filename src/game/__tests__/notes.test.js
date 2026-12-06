@@ -131,3 +131,40 @@ describe('notes', () => {
   });
 });
 
+
+describe('choosePairPos com nota ligada', () => {
+  const modos = ['pequenos', 'grandes', 'misto'];
+
+  it('carroça toca duas vezes a mesma altura em qualquer modo', () => {
+    for (const modo of modos) {
+      for (let v = 0; v < 7; v++) {
+        for (let i = 0; i < 20; i++) {
+          const [a, b] = choosePairPos(null, v, v, modo, Math.random, true);
+          expect(a).toBe(b);
+        }
+      }
+    }
+  });
+
+  it('a nota repetida entre peças fica na mesma altura em qualquer modo', () => {
+    for (const modo of modos) {
+      for (let v = 0; v < 7; v++) {
+        for (const prev of notePositions(v)) {
+          for (let i = 0; i < 10; i++) {
+            const w = (v + 2) % 7;
+            expect(choosePairPos(prev, v, w, modo, Math.random, true)[0]).toBe(prev);
+          }
+        }
+      }
+    }
+  });
+
+  it('sem ligar, o modo 5ª–8ª continua trocando de altura', () => {
+    let diferente = false;
+    for (let i = 0; i < 50; i++) {
+      const [a, b] = choosePairPos(null, 0, 0, 'grandes', Math.random, false);
+      if (a !== b) diferente = true;
+    }
+    expect(diferente).toBe(true);
+  });
+});

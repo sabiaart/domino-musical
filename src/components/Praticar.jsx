@@ -49,9 +49,14 @@ export default function Praticar({ onClose }) {
 
         <h3>Dicas</h3>
         <p>
-          Comece no modo <strong>1ª–4ª</strong> e numa velocidade mais lenta; depois passe para{' '}
+          Comece com a escala <strong>Natural</strong>, no modo <strong>1ª–4ª</strong> e numa
+          velocidade mais lenta; depois passe para{' '}
           <strong>5ª–8ª</strong> ou <strong>Misto</strong> e diminua o tempo entre as notas. O
           timbre <strong>Voz</strong> canta o nome das notas, o que ajuda a conferir a pronúncia.
+        </p>
+        <p>
+          Quando a escala natural estiver segura, experimente as escalas com sustenidos e com
+          bemóis em <strong>Som → Escala</strong>, aumentando aos poucos o número de sinais.
         </p>
 
         <button type="button" className="btn primary" onClick={onClose}>

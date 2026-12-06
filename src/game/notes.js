@@ -121,12 +121,32 @@ export function chooseNotePos(prevPos, value, mode = DEFAULT_INTERVAL_MODE, rng 
 // esta, o modo também vale quando dá; se não der — perto das bordas da
 // extensão —, a peça muda de oitava em relação à anterior para manter o
 // próprio intervalo. Retorna [pos1, pos2].
-export function choosePairPos(prevPos, v1, v2, mode = DEFAULT_INTERVAL_MODE, rng = Math.random) {
+//
+// `ligar` (opção "Nota ligada", pedido do Pedro): a nota repetida precisa ter
+// a MESMA altura para poder ficar ligada, em qualquer modo. Então a primeira
+// nota repete a altura da última tocada quando é a mesma nota, e uma carroça
+// toca duas vezes a mesma altura. Isso vale mesmo no 5ª–8ª e no misto, em que
+// o uníssono não faria parte dos intervalos.
+export function choosePairPos(
+  prevPos,
+  v1,
+  v2,
+  mode = DEFAULT_INTERVAL_MODE,
+  rng = Math.random,
+  ligar = false,
+) {
   const allowed = INTERVAL_MODES[mode] ?? INTERVAL_MODES[DEFAULT_INTERVAL_MODE];
   const pick = (list) => list[Math.floor(rng() * list.length)];
-  const pares = [];
+  let pares = [];
   for (const p1 of notePositions(v1)) {
     for (const p2 of notePositions(v2)) pares.push([p1, p2]);
+  }
+  if (ligar) {
+    if (v1 === v2) pares = pares.filter(([a, b]) => a === b);
+    if (prevPos !== null && prevPos !== undefined && prevPos % 7 === v1) {
+      const mesmaAltura = pares.filter(([a]) => a === prevPos);
+      if (mesmaAltura.length > 0) pares = mesmaAltura;
+    }
   }
   const dist = (iv) => Math.min(...allowed.map((a) => Math.abs(iv - a)));
   const melhorDentro = Math.min(...pares.map(([a, b]) => dist(intervalBetween(a, b))));
