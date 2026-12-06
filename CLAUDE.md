@@ -35,6 +35,10 @@ de trabalho e as decisões que não dá para deduzir do código.
 - Mão do computador: peças viradas pequenas (13 px de unidade no computador,
   8 no celular em pé, 7 deitado), quebrando de linha, para não cobrir o Sair
   (pedido do Pedro).
+- Linhas das bordas das peças finas e cinza (borda de 1 px, cor #2e2e2e; a divisória voltou ao original, preto suave de 1 px, moldura
+  marfim e aro dourado das jogáveis mais finos), a pedido do Pedro.
+- As peças da mesa se encostam, sem vão entre elas (`gap` 0 em `layoutChain`;
+  antes ficava 10% da unidade), pedido do Pedro.
 - Nomes das notas nas peças maiores (0,44 da unidade), em branco puro com
   brilho (pedido do Pedro).
 - Cadeia que passa da área da mesa (comum no celular) não rola: a mesa inteira
@@ -58,7 +62,7 @@ de trabalho e as decisões que não dá para deduzir do código.
 - Zoom da mesa nos botões − e + (canto inferior direito), até 2,2x, arrastando
   a mesa ampliada; volta ao normal a cada partida. A mesa não tem barra de
   rolagem (pedido do Pedro).
-- Círculo prateado discreto em volta de cada nome de nota (já foi dourado);
+- Círculo prateado, intenso e brilhante (aro finíssimo, de 0,5 px, com halo; pedido do Pedro), em volta de cada nome de nota (já foi dourado);
   botão Voltar em cor de terra, terracota (já foi rosa); mão do jogador com
   peças um pouco menores e mais afastadas; Comprar e Passar menores; a frase
   "Arraste a peça…" aparece também no celular, com o lugar sempre reservado
@@ -93,6 +97,11 @@ de trabalho e as decisões que não dá para deduzir do código.
   testou 1 s, 1,2 s, 1,5 s e 1,8 s); o computador espera 5 s antes da peça seguinte. A articulação decide quanto desse
   tempo a nota soa.
 - Carroça toca a nota duas vezes. Opção "Nota repetida / Nota ligada" no painel de Som (pedido do Pedro, padrão Nota repetida): em Nota ligada, a mesma nota na mesma altura várias vezes seguidas soa uma vez só, segurada por todos os tempos (duas vezes = dois tempos; com carroça no meio, quatro). Vale para a cadeia tocada e para a carroça jogada. No modo 5ª–8ª a nota que liga as peças costuma mudar de oitava, e aí não liga.
+- Armadura no painel de Som (pedido do Pedro): Natural (padrão), de 1
+  a 7 sustenidos (Fá, Dó, Sol, Ré, Lá, Mi, Si) ou de 1 a 7 bemóis (Si, Mi, Lá, Ré,
+  Sol, Dó, Fá).
+  A altura muda meio tom, e as peças mostram o ♯ ou o ♭ junto do nome (pedido
+  do Pedro; `ArmaduraContext`). A Voz canta só a sílaba. A lista se chama "Escala" na tela (pedido do Pedro). Nela aparecem só "Natural", "1♯"… "7♯" e "1♭"… "7♭", sem o nome da tonalidade (pedido do Pedro). Fica salva (`domino.armadura`); vale na próxima nota.
 - Pausar ou parar deixa a nota em curso terminar, para evitar estalo.
 - Botões ▶/⏸, ⏹ e ◀◀ (antes "R"; trocado pelo símbolo de voltar dos aparelhos de som, a pedido do Pedro) sempre visíveis no canto superior esquerdo da mesa (pedido do
   Pedro; já estiveram duas vezes no inferior esquerdo); parado, o ▶ toca a mesa inteira, como o Espaço. No celular são menores

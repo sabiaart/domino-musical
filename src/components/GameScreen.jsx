@@ -5,6 +5,7 @@ import Tile from './Tile.jsx';
 import PlayersBar from './PlayersBar.jsx';
 import GameInfo from './GameInfo.jsx';
 import Controls from './Controls.jsx';
+import { ArmaduraContext } from './armaduraContext.js';
 import {
   isMuted,
   setMuted,
@@ -20,6 +21,8 @@ import {
   setVolume,
   getLigarRepetidas,
   setLigarRepetidas,
+  getArmadura,
+  setArmadura,
   CHAIN_GAP_MIN_S,
   CHAIN_GAP_MAX_S,
 } from '../ui/sound.js';
@@ -116,6 +119,11 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
     setLigarRepetidas(ligar);
     setLigarState(ligar);
   };
+  const [armadura, setArmaduraState] = useState(getArmadura);
+  const changeArmadura = (a) => {
+    setArmadura(a);
+    setArmaduraState(a);
+  };
   const [timbre, setTimbreState] = useState(getTimbre);
   const changeTimbre = (novo) => {
     setTimbre(novo);
@@ -162,6 +170,7 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
   }
 
   return (
+    <ArmaduraContext.Provider value={armadura}>
     <div className={`game-screen ${phase === 'gameEnd' ? 'ended' : ''}`}>
       <header className="game-header">
         <PlayersBar
@@ -230,6 +239,8 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
           onArticulation={changeArticulation}
           timbre={timbre}
           onTimbre={changeTimbre}
+          armadura={armadura}
+          onArmadura={changeArmadura}
           chainGap={chainGap}
           onChainGap={changeChainGap}
           onUndo={onUndo}
@@ -255,5 +266,6 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
         </div>
       )}
     </div>
+    </ArmaduraContext.Provider>
   );
 }

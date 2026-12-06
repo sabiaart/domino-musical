@@ -2,10 +2,21 @@
 // sobre a cor correspondente (Dó=vermelho … Si=roxo) e toca essa nota
 // quando o mouse passa por cima dela.
 
-import { NOTES, NOTE_COLORS } from '../game/notes.js';
+import { useContext } from 'react';
+import { NOTES, NOTE_COLORS, alteracao } from '../game/notes.js';
+import { ArmaduraContext } from './armaduraContext.js';
 import { playHoverNote } from '../ui/sound.js';
 
+const SINAIS = { 1: '♯', [-1]: '♭' };
+
+// Nome da nota com o sinal da armadura (Fá♯, Si♭…).
+function nomeNaArmadura(value, armadura) {
+  return NOTES[value] + (SINAIS[alteracao(value, armadura)] ?? '');
+}
+
 function Half({ value, audible }) {
+  const armadura = useContext(ArmaduraContext);
+  const sinal = SINAIS[alteracao(value, armadura)];
   return (
     <div
       className="tile-half"
@@ -19,7 +30,10 @@ function Half({ value, audible }) {
           : undefined
       }
     >
-      <span className="note-name">{NOTES[value]}</span>
+      <span className={`note-name ${sinal ? 'com-sinal' : ''}`}>
+        {NOTES[value]}
+        {sinal && <span className="acidente">{sinal}</span>}
+      </span>
     </div>
   );
 }
@@ -53,7 +67,10 @@ export default function Tile({
     .filter(Boolean)
     .join(' ');
 
-  const label = back ? 'Peça virada' : `Peça ${NOTES[a]}-${NOTES[b]}`;
+  const armadura = useContext(ArmaduraContext);
+  const label = back
+    ? 'Peça virada'
+    : `Peça ${nomeNaArmadura(a, armadura)}-${nomeNaArmadura(b, armadura)}`;
   const commonProps = {
     className: classes,
     style: { ...(unit ? { '--unit': `${unit}px` } : {}), ...style },

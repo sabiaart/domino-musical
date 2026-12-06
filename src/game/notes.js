@@ -47,6 +47,43 @@ export function posFreq(pos) {
   return NOTE_FREQS[pos % 7] * 2 ** (Math.floor(pos / 7) - 4);
 }
 
+// Armadura (pedido do Pedro): escala natural, de 1 a 7 sustenidos ou de 1 a
+// 7 bemóis. As notas guardam o nome (o solfejo lê Dó, Ré, Mi…); só a altura
+// sobe ou desce meio tom nas notas da armadura. Índices: 0 = Dó … 6 = Si.
+const ORDEM_SUSTENIDOS = [3, 0, 4, 1, 5, 2, 6]; // Fá, Dó, Sol, Ré, Lá, Mi, Si
+const ORDEM_BEMOIS = [6, 2, 5, 1, 4, 0, 3]; // Si, Mi, Lá, Ré, Sol, Dó, Fá
+export const ARMADURAS = [
+  { id: 'natural', label: 'Natural' },
+  { id: 's1', label: '1♯' },
+  { id: 's2', label: '2♯' },
+  { id: 's3', label: '3♯' },
+  { id: 's4', label: '4♯' },
+  { id: 's5', label: '5♯' },
+  { id: 's6', label: '6♯' },
+  { id: 's7', label: '7♯' },
+  { id: 'b1', label: '1♭' },
+  { id: 'b2', label: '2♭' },
+  { id: 'b3', label: '3♭' },
+  { id: 'b4', label: '4♭' },
+  { id: 'b5', label: '5♭' },
+  { id: 'b6', label: '6♭' },
+  { id: 'b7', label: '7♭' },
+];
+export const DEFAULT_ARMADURA = 'natural';
+
+// Meios tons que a armadura soma à nota: +1 (sustenido), -1 (bemol) ou 0.
+export function alteracao(value, armadura) {
+  const n = Number(armadura?.slice(1)) || 0;
+  if (armadura?.[0] === 's') return ORDEM_SUSTENIDOS.slice(0, n).includes(value) ? 1 : 0;
+  if (armadura?.[0] === 'b') return ORDEM_BEMOIS.slice(0, n).includes(value) ? -1 : 0;
+  return 0;
+}
+
+// Frequência da posição com a armadura aplicada.
+export function posFreqNaArmadura(pos, armadura) {
+  return posFreq(pos) * 2 ** (alteracao(pos % 7, armadura) / 12);
+}
+
 // Posições da nota `value` dentro da extensão.
 export function notePositions(value) {
   const out = [];

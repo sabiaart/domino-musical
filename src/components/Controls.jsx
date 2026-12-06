@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ARMADURAS } from '../game/notes.js';
 
 const MODOS = [
   { id: 'pequenos', label: '1ª–4ª', hint: 'Intervalos de 1ª, 2ª, 3ª e 4ª, subindo ou descendo' },
@@ -44,6 +45,8 @@ export default function Controls({
   onArticulation,
   timbre,
   onTimbre,
+  armadura,
+  onArmadura,
   chainGap,
   onChainGap,
   ligarRepetidas,
@@ -146,6 +149,23 @@ export default function Controls({
               {TIMBRES.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="interval-modes" title="Escala natural ou com sustenidos ou bemóis">
+            <span className="interval-label">Escala</span>
+            <select
+              className="timbre-select"
+              value={armadura}
+              onChange={(e) => {
+                onArmadura(e.target.value);
+                e.target.blur();
+              }}
+            >
+              {ARMADURAS.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.label}
                 </option>
               ))}
             </select>

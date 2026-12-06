@@ -5,6 +5,9 @@ import {
   chooseNotePos,
   choosePairPos,
   posFreq,
+  posFreqNaArmadura,
+  ARMADURAS,
+  DEFAULT_ARMADURA,
   INTERVAL_MODES,
   DEFAULT_INTERVAL_MODE,
   RANGE_MIN_HZ,
@@ -324,12 +327,38 @@ export function setTimbre(timbre) {
   if (ctx) aquecerTimbre(ctx, timbre);
 }
 
-// Todas as alturas que o jogo toca.
+// Armadura escolhida (ver ARMADURAS em notes.js); vale já na próxima nota.
+const ARMADURA_KEY = 'domino.armadura';
+let armaduraAtual = null;
+export function getArmadura() {
+  if (armaduraAtual !== null) return armaduraAtual;
+  let a = DEFAULT_ARMADURA;
+  try {
+    const salva = localStorage.getItem(ARMADURA_KEY);
+    if (ARMADURAS.some((x) => x.id === salva)) a = salva;
+  } catch {
+    // sem armazenamento: usa o padrão
+  }
+  armaduraAtual = a;
+  return a;
+}
+export function setArmadura(armadura) {
+  armaduraAtual = armadura;
+  try {
+    localStorage.setItem(ARMADURA_KEY, armadura);
+  } catch {
+    // vale só nesta sessão da página
+  }
+}
+
+// Todas as alturas que o jogo pode tocar (com qualquer armadura).
 function frequenciasDoJogo() {
   const fs = [];
   for (let pos = 0; pos < 70; pos++) {
     const f = posFreq(pos);
-    if (f >= RANGE_MIN_HZ - 0.5 && f <= RANGE_MAX_HZ + 0.5) fs.push(f);
+    if (f >= RANGE_MIN_HZ - 0.5 && f <= RANGE_MAX_HZ + 0.5) {
+      fs.push(f, f * 2 ** (1 / 12), f * 2 ** (-1 / 12));
+    }
   }
   return fs;
 }
@@ -542,7 +571,7 @@ export function playNotes(
   values.forEach((value, i) => {
     const pos = positions?.[i] ?? chooseNotePos(anterior, value, modo);
     anterior = pos;
-    const freq = posFreq(pos);
+    const freq = posFreqNaArmadura(pos, getArmadura());
     if (!freq) return;
     const t = start + i * gap;
     oscs.push(...tocarVoz(audio, saida, freq, t, { duration, volume, sustain, legato, timbre: timbreDaNota(getTimbre(), value, papeis?.[i]), nota: value }));

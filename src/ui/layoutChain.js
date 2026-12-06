@@ -272,7 +272,7 @@ function ordemDeEntrada(board) {
 // forma: a cadeia só ganha peças novas nas pontas.
 export function layoutChain(board, containerWidth, unit, semente = 0, alturaDisponivel = Infinity) {
   const long = unit * 2;
-  const gap = Math.max(2, Math.round(unit * 0.1));
+  const gap = 0; // as peças se encostam (pedido do Pedro); antes ficava um vão de 10%
   const larguraMax = Math.max(containerWidth, long * 2 + gap);
   const alturaMax = Math.max(alturaDisponivel, long * 2 + gap);
   const m = { unit, long, gap, larguraMax, alturaMax };
