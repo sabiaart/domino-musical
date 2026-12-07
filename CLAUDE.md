@@ -29,7 +29,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   centralizado (`girarRect` no Board; remontar a cadeia na área de lado às vezes
   a partia; símbolos ⟲ ⟳ um pouco maiores que os dos outros botões); as letras ficam de pé e Horizontal/Vertical seguem a
   tela. O giro não fica salvo e volta a zero a cada partida nova, para a peça que abre o jogo (sempre uma carroça) nascer em pé (pedido do Pedro).
-- Botão "🎤 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de microfone pelo solfejo, pedido do Pedro) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos; nas dicas, começar pela escala
+- Botão "🎼 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de pauta musical, pedido do Pedro; já foi microfone) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos; nas dicas, começar pela escala
   Natural e só depois passar às escalas com sustenidos e bemóis; ao fim, "Teclas no
   computador" explica o Espaço e o R; texto combinado
   com o Pedro.
