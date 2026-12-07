@@ -4,11 +4,23 @@ import Lobby from './components/Lobby.jsx';
 import GameScreen from './components/GameScreen.jsx';
 import { useSinglePlayerGame } from './hooks/useSinglePlayerGame.js';
 import { useMultiplayer } from './hooks/useMultiplayer.js';
+import { nomePadrao } from './game/salvos.js';
 
 const NAME_KEY = 'domino.playerName';
 
-function SinglePlayer({ playerName, onExit }) {
-  const { view, actions, canUndo } = useSinglePlayerGame(playerName);
+function SinglePlayer({ playerName, estadoSalvo, onExit }) {
+  const { view, actions, canUndo } = useSinglePlayerGame(playerName, estadoSalvo);
+  // Salvar: pede um nome (sugere data e hora) e guarda a partida no navegador.
+  const salvar = () => {
+    const nome = window.prompt('Nome do jogo salvo:', nomePadrao());
+    if (nome === null) return;
+    try {
+      actions.save(nome);
+      window.alert('Jogo salvo. Para abrir de novo, use "Jogos salvos" no menu.');
+    } catch {
+      window.alert('Não foi possível salvar: o navegador está sem espaço.');
+    }
+  };
   return (
     <GameScreen
       view={view}
@@ -17,6 +29,7 @@ function SinglePlayer({ playerName, onExit }) {
       onPass={actions.pass}
       onUndo={actions.undo}
       canUndo={canUndo}
+      onSave={salvar}
       onNewMatch={actions.newMatch}
       onExit={onExit}
     />
@@ -94,6 +107,7 @@ export default function App() {
       <SinglePlayer
         key={screen.gameId}
         playerName={screen.playerName}
+        estadoSalvo={screen.estadoSalvo}
         onExit={goMenu}
       />
     );
@@ -110,6 +124,14 @@ export default function App() {
         localStorage.setItem(NAME_KEY, playerName);
         setScreen({ name: 'single', playerName, gameId: Date.now() });
       }}
+      onAbrirSalvo={(salvo) =>
+        setScreen({
+          name: 'single',
+          playerName: salvo.estado.playerNames?.[0] || localStorage.getItem(NAME_KEY) || 'Você',
+          estadoSalvo: salvo.estado,
+          gameId: Date.now(),
+        })
+      }
       onGoMultiplayer={(playerName) => {
         localStorage.setItem(NAME_KEY, playerName);
         setScreen({ name: 'multi', playerName });

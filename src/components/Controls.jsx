@@ -34,6 +34,7 @@ export default function Controls({
   onPass,
   onUndo,
   canUndo,
+  onSave,
   onExit,
   soundOn,
   onToggleSound,
@@ -207,6 +208,16 @@ export default function Controls({
         />
         <span className="speed-value">{Math.round(volume * 100)}%</span>
       </div>
+      {onSave && (
+        <button
+          type="button"
+          className="btn ghost salvar-jogo"
+          onClick={onSave}
+          title="Guarda o jogo para continuar depois (lista em Jogos salvos, no menu)"
+        >
+          💾 Salvar
+        </button>
+      )}
       <button type="button" className="btn ghost" onClick={onExit}>
         Sair
       </button>

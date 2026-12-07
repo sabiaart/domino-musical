@@ -85,7 +85,7 @@ function GameResult({ view, onNewMatch, onExit }) {
   );
 }
 
-export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUndo, onNewMatch, onExit }) {
+export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUndo, onSave, onNewMatch, onExit }) {
   const { players, myIndex, currentPlayer, phase, paused } = view;
   const myTurn = phase === 'playing' && currentPlayer === myIndex && !paused;
   const [soundOn, setSoundOn] = useState(() => !isMuted());
@@ -245,6 +245,7 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
           onChainGap={changeChainGap}
           onUndo={onUndo}
           canUndo={canUndo}
+          onSave={onSave}
           ligarRepetidas={ligarRepetidas}
           onLigarRepetidas={changeLigar}
           gapMin={CHAIN_GAP_MIN_S}

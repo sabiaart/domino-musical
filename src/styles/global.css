@@ -1795,3 +1795,53 @@ input[type='text']:focus {
 .note-name.com-sinal .acidente {
   margin-left: 0;
 }
+
+/* Jogos salvos: lista com nome, situação e botões. */
+.salvos-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.salvos-lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.salvos-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.salvos-info span {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.salvos-acoes {
+  display: flex;
+  gap: 6px;
+}
+
+.salvos-acoes .btn {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+/* Salvar: discreto, ao lado do Sair. */
+.controls .btn.ghost.salvar-jogo {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}

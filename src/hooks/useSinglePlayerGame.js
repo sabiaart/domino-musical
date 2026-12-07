@@ -3,6 +3,7 @@ import { createMatch, reduce, PHASES } from '../game/engine.js';
 import { getEnds } from '../game/board.js';
 import { getPlayableTiles, mustDraw, mustPass } from '../game/rules.js';
 import { chooseAiAction } from '../game/ai.js';
+import { salvarJogo } from '../game/salvos.js';
 
 const AI_INDEX = 1;
 // Antes de jogar, o computador espera as notas da peça anterior terminarem,
@@ -11,9 +12,10 @@ const AI_INDEX = 1;
 const AI_PLAY_DELAY_MS = 5000; // era 4000; o Pedro pediu um pouco mais de espera
 const AI_QUIET_DELAY_MS = 900;
 
-export function useSinglePlayerGame(playerName) {
-  const [state, setState] = useState(() =>
-    reduce(createMatch([playerName || 'Você', 'Computador']), { type: 'START_GAME' })
+// `estadoSalvo`: partida aberta da lista de jogos salvos (continua dali).
+export function useSinglePlayerGame(playerName, estadoSalvo = null) {
+  const [state, setState] = useState(
+    () => estadoSalvo ?? reduce(createMatch([playerName || 'Você', 'Computador']), { type: 'START_GAME' })
   );
 
   // Voltar a jogada: guarda a partida como estava antes de cada peça sua.
@@ -99,6 +101,7 @@ export function useSinglePlayerGame(playerName) {
         dispatch({ type: 'PLAY_TILE', player: 0, tileId, side, orient }),
       draw: () => dispatch({ type: 'DRAW_TILE', player: 0 }),
       pass: () => dispatch({ type: 'PASS', player: 0 }),
+      save: (nome) => salvarJogo(atual.current, nome),
       undo: () => {
         const antes = historico.current.pop();
         if (antes) setState(antes);
