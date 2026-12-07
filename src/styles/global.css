@@ -1893,3 +1893,9 @@ input[type='text']:focus {
 .side-chooser .sinal.virado.baixo {
   transform: rotate(90deg) translateX(0.18em);
 }
+
+/* Com o jogo terminado, Comprar, Passar e Sair somem, mas o Salvar fica: dá para
+   guardar a mesa para tocar e solfejar depois (pedido do Pedro). */
+.game-screen.ended .controls > .btn.salvar-jogo {
+  display: inline-block;
+}

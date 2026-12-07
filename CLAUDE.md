@@ -91,7 +91,8 @@ de trabalho e as decisões que não dá para deduzir do código.
 - "💾 Salvar" na partida contra o computador e "💾 Jogos salvos" no menu (pedido do
   Pedro): guarda o estado inteiro da partida no navegador (`salvos.js`, até 50),
   com nome (sugere data e hora). Da lista dá para continuar uma partida em
-  andamento ou abrir uma mesa terminada para tocar e solfejar a cadeia; apagar
+  andamento ou abrir uma mesa terminada para tocar e solfejar a cadeia (o Salvar
+  continua visível com o jogo terminado); apagar
   pede confirmação. Só no navegador em que foi salvo.
 
 ## Decisões de som
