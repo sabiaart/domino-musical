@@ -169,6 +169,8 @@ de trabalho e as decisões que não dá para deduzir do código.
   que a cadeia nunca ocupa (`FAIXA_ESCOLHA_PX`), para não tapar peça nenhuma.
   Pedido do Pedro; já estiveram no meio da mesa, acima da peça da mão, ao lado
   e abaixo do "Sua vez!" e no alto da mesa.
+- No alto da mesa há uma faixa livre da altura dos botões ▶ ⏹ ◀◀ e ⟲ ⟳, medida na
+  tela: as peças não entram nela e os botões nunca cobrem peça (pedido do Pedro).
 - O painel de Som fica preso logo acima dos botões (no tablet cobria a fila de
   cima); no celular deitado continua preso à coluna da direita.
 

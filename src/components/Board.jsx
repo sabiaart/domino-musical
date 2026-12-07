@@ -146,17 +146,37 @@ export default function Board({
   }, [seed]);
   const [area, setArea] = useState({ largura: 0, altura: 0 });
 
+  // Faixa livre no alto da mesa, da altura dos botões ▶ ⏹ ◀◀ e ⟲ ⟳: as peças
+  // não entram nela, então os botões nunca cobrem peça nenhuma (pedido do
+  // Pedro). Medida na tela, porque o tamanho dos botões muda no celular.
+  const [topo, setTopo] = useState(0);
+  const medir = () => {
+    const el = areaRef.current;
+    if (!el) return;
+    const cs = getComputedStyle(el);
+    const largura = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const alturaUtil = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const inicio = el.getBoundingClientRect().top + el.clientTop + parseFloat(cs.paddingTop);
+    const botoes = el.parentElement?.querySelector('.chain-transport');
+    const faixaTopo = botoes ? Math.max(0, botoes.getBoundingClientRect().bottom - inicio + 4) : 0;
+    setTopo(faixaTopo);
+    setArea({ largura, altura: Math.max(0, alturaUtil - FAIXA_ESCOLHA_PX - faixaTopo) });
+  };
+  const medirRef = useRef(medir);
+  medirRef.current = medir;
   useLayoutEffect(() => {
     const el = areaRef.current;
     if (!el) return;
-    const observer = new ResizeObserver(([entrada]) => {
-      const r = entrada.contentRect;
-      setArea({ largura: r.width, altura: Math.max(0, r.height - FAIXA_ESCOLHA_PX) });
-    });
+    const observer = new ResizeObserver(() => medirRef.current());
     observer.observe(el);
-    setArea({ largura: el.clientWidth, altura: Math.max(0, el.clientHeight - FAIXA_ESCOLHA_PX) });
+    medirRef.current();
     return () => observer.disconnect();
   }, []);
+  // Os botões só aparecem com peça na mesa: mede de novo quando surgem.
+  const temPecas = board.length > 0;
+  useLayoutEffect(() => {
+    medirRef.current();
+  }, [temPecas]);
 
   // A cadeia é sempre montada na mesa sem giro; girar só gira o desenho pronto
   // (e centraliza, encolhendo se preciso). Remontar a cadeia na área de lado,
@@ -452,10 +472,11 @@ export default function Board({
           style={
             zoom
               ? {
+                  top: `${topo}px`,
                   height: `${area.altura}px`,
                   transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.escala})`,
                 }
-              : { height: `${Math.max(height, unit * 2.4)}px` }
+              : { top: `${topo}px`, height: `${Math.max(height, unit * 2.4)}px` }
           }
         >
           {board.length === 0 && <p className="board-empty">A mesa está vazia</p>}
