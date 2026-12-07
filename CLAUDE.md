@@ -76,9 +76,10 @@ de trabalho e as decisões que não dá para deduzir do código.
 
 - Escolha de posição a partir da terceira peça da mesa, de qualquer lado (a
   segunda segue reto; encostada na carroça não vira). Horizontal/Vertical e,
-  só quando os dois sentidos servem, "Esquerda / Direita" ou "Cima / Baixo"
-  (com um sentido só, não pergunta). Ícones "<" e ">", virados para cima e para
-  baixo. Botões "Comprar" e "Passar" (curtos). `orient` 'left'/'right'/'up'/
+  só quando os dois sentidos servem, "Esquerda / Direita" ou "Para cima / Para baixo"
+  (com um sentido só, não pergunta). Ícones depois da palavra: em Horizontal/Vertical, um pequeno retângulo deitado
+  ou em pé; nos sentidos, "<" e ">" virados para cima e para
+  baixo (pedido do Pedro). Botões "Comprar" e "Passar" (curtos). `orient` 'left'/'right'/'up'/
   'down' em `board.js` também vale no servidor multiplayer. Pedido do Pedro.
   Cima/Baixo vale a partida toda quando a ponta corre na horizontal (pedido do
   Pedro, aceitando ~4% de cadeias partidas na simulação; antes era só nas

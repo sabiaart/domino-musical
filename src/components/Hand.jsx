@@ -56,7 +56,7 @@ export default function Hand({
   // Cima e Baixo (pedido do Pedro).
   function escolhaDePosicao() {
     const VOLTA = ['up', 'right', 'down', 'left'];
-    const NOMES = { up: 'Cima', down: 'Baixo', left: 'Esquerda', right: 'Direita' };
+    const NOMES = { up: 'Para cima', down: 'Para baixo', left: 'Esquerda', right: 'Direita' };
     const SEGUNDO = { down: true, right: true };
     const itens = pendingOrient.options.map((o) => ({
       o,
@@ -70,9 +70,10 @@ export default function Hand({
       grupos.length === 1 ? grupos[0] : grupos.find((g) => sentidoDe === `${chave}:${g.nome}`);
     const rotulo = (nome, segundo, virado = false) => {
       const sinal = (
-        <span className={`sinal ${virado ? 'virado' : ''}`}>{segundo ? '>' : '<'}</span>
+        <span className={`sinal ${virado ? 'virado' : ''} ${virado && segundo ? 'baixo' : ''}`}>{segundo ? '>' : '<'}</span>
       );
-      return segundo ? <>{nome} {sinal}</> : <>{sinal} {nome}</>;
+      // Ícone sempre depois da palavra (pedido do Pedro).
+      return <>{nome} {sinal}</>;
     };
     return (
       <div className="side-chooser" role="group" aria-label="Escolha a posição">
@@ -94,7 +95,12 @@ export default function Hand({
                     : setSentidoDe(`${chave}:${g.nome}`)
                 }
               >
-                {rotulo(g.nome, k === 1)}
+                {/* Ícone: um pequeno retângulo na própria posição (pedido do Pedro). */}
+                {g.nome}{' '}
+                <span
+                  className={`retangulo ${g.nome === 'Horizontal' ? 'deitado' : 'em-pe'}`}
+                  aria-hidden="true"
+                />
               </button>
             ))}
       </div>
@@ -122,7 +128,7 @@ export default function Hand({
               {choosing === tile.id && noAviso(
                 <div className="side-chooser" role="group" aria-label="Escolha a ponta">
                   <button type="button" onClick={() => chooseSide(tile.id, 'left')}>
-                    <span className="sinal">&lt;</span> Esquerda
+                    Esquerda <span className="sinal">&lt;</span>
                   </button>
                   <button type="button" onClick={() => chooseSide(tile.id, 'right')}>
                     Direita <span className="sinal">&gt;</span>

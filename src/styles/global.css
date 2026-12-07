@@ -1869,3 +1869,27 @@ input[type='text']:focus {
     font-size: 0.72rem;
   }
 }
+
+/* Ícone de Horizontal/Vertical: um pequeno retângulo deitado ou em pé. */
+.side-chooser .retangulo {
+  display: inline-block;
+  vertical-align: middle;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+.side-chooser .retangulo.deitado {
+  width: 1.15em;
+  height: 0.6em;
+}
+
+.side-chooser .retangulo.em-pe {
+  width: 0.6em;
+  height: 0.95em;
+}
+
+/* O ícone de "Para baixo" fica um pouco mais baixo, apontando para o chão. */
+.side-chooser .sinal.virado.baixo {
+  transform: rotate(90deg) translateX(0.18em);
+}
