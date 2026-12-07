@@ -1845,3 +1845,27 @@ input[type='text']:focus {
   padding: 6px 12px;
   font-size: 0.82rem;
 }
+
+/* Botões do menu (História, Como praticar, Jogos salvos): curtos e todos na
+   mesma linha, também no celular (pedido do Pedro). */
+.menu-extras {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.menu-extras .btn {
+  padding: 6px 9px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .menu-extras {
+    gap: 4px;
+  }
+
+  .menu-extras .btn {
+    padding: 5px 7px;
+    font-size: 0.72rem;
+  }
+}

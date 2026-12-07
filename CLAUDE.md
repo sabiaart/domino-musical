@@ -33,6 +33,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   Natural e só depois passar às escalas com sustenidos e bemóis; ao fim, "Teclas no
   computador" explica o Espaço e o R; texto combinado
   com o Pedro.
+- Botões do menu (História, Como praticar, Jogos salvos) curtos e na mesma linha (pedido do Pedro).
 - Botão "📜 História do jogo" no menu abre um painel (`Historia.jsx`) com a origem do dominó, a das notas (Guido d'Arezzo) e curiosidades (pedido do Pedro).
 - Menu com o título "Dominó Musical" centralizado, sem o símbolo de colcheias, e o subtítulo "Solfejo Dominó" abaixo (pedido do Pedro).
 - Mão do computador: peças viradas pequenas (13 px de unidade no computador,
