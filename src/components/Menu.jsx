@@ -62,7 +62,7 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAb
           📜 História do jogo
         </button>
         <button type="button" className="btn ghost" onClick={() => setPraticar(true)}>
-          Como praticar
+          🎤 Como praticar
         </button>
         <button type="button" className="btn ghost" onClick={() => setSalvos(true)}>
           💾 Jogos salvos
