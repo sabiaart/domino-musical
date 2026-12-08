@@ -222,6 +222,13 @@ button {
   color: var(--accent);
 }
 
+.historia .historia-subtitulo {
+  margin: -4px 0 12px;
+  text-align: center;
+  font-style: italic;
+  opacity: 0.8;
+}
+
 .historia h3 {
   margin: 14px 0 4px;
   font-size: 1.05rem;

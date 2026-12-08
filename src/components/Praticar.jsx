@@ -25,15 +25,17 @@ export default function Praticar({ onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id="praticar-titulo">Como praticar o Solfejo Dominó</h2>
+        <p className="historia-subtitulo">
+          Um jogo e uma ferramenta para a prática do Solfejo
+        </p>
 
         <ol>
           <li>
             <strong>Jogue com som ou sem som.</strong> Para treinar o ouvido, deixe o som
-            ligado; para treinar a leitura, toque no 🔊 para silenciar as notas.
+            ligado; para treinar a leitura e jogar o Dominó, toque no 🔊 para silenciar as notas.
           </li>
           <li>
-            <strong>Solfeje.</strong> Com o jogo jogado, solfeje as notas da mesa, de uma ponta
-            à outra.
+            <strong>Solfeje.</strong> Com o jogo jogado, solfeje as notas da mesa.
           </li>
           <li>
             <strong>Confira.</strong> Com o som ligado, escolha um timbre em{' '}
@@ -42,8 +44,15 @@ export default function Praticar({ onClose }) {
           </li>
           <li>
             <strong>Repita os trechos difíceis.</strong> Use o <strong>◀◀</strong> para ouvir de
-            novo o último trecho, ou as setas sobre as peças para tocar a partir de qualquer
+            novo o último trecho selecionado. Use as setas sobre as peças para tocar a partir de qualquer
             ponto.
+          </li>
+          <li>
+            <strong>Ajuste o som.</strong> No botão <strong>Som</strong>, escolha os{' '}
+            <strong>Intervalos</strong>, a <strong>Articulação</strong>, se a nota repetida soa
+            de novo ou fica ligada (<strong>Nota repetida</strong> ou{' '}
+            <strong>Nota ligada</strong>), o <strong>Timbre</strong>, a <strong>Escala</strong> e
+            a <strong>Velocidade</strong>.
           </li>
         </ol>
 

@@ -31,7 +31,8 @@ de trabalho e as decisões que não dá para deduzir do código.
   tela. O giro não fica salvo e volta a zero a cada partida nova, para a peça que abre o jogo (sempre uma carroça) nascer em pé (pedido do Pedro).
 - Botão "🎼 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de pauta musical, pedido do Pedro; já foi microfone) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos; nas dicas, começar pela escala
   Natural e só depois passar às escalas com sustenidos e bemóis; ao fim, "Teclas no
-  computador" explica o Espaço e o R; texto combinado
+  computador" explica o Espaço e o R; abaixo do título, o subtítulo em itálico
+  "Um jogo e uma ferramenta para a prática do Solfejo"; texto combinado
   com o Pedro.
 - Botões do menu (História, Como praticar, Jogos salvos) curtos e na mesma linha (pedido do Pedro).
 - Botão "📜 História do jogo" no menu abre um painel (`Historia.jsx`) com a origem do dominó, a das notas (Guido d'Arezzo) e curiosidades (pedido do Pedro).
