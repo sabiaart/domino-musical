@@ -164,6 +164,15 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
   };
   const { drag, hoveredSide, ghostRef, startDrag } = useTileDrag(tryPlay);
 
+  const avisoEmbaixo = !paused && phase === 'playing' && myTurn;
+  const textoDoAvisoAlto = paused
+    ? `⏸ Jogo pausado — aguardando ${paused.name} reconectar (${paused.secondsLeft}s)`
+    : phase === 'playing'
+      ? myTurn
+        ? ' ' // espaço que guarda a altura da linha
+        : `Vez de ${players[currentPlayer].name}…`
+      : 'Fim de jogo';
+
   function toggleSound() {
     setMuted(soundOn);
     setSoundOn(!soundOn);
@@ -189,6 +198,16 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
       </header>
 
 
+      {/* Vez do computador (ou de outro jogador), pausa e fim de jogo: no alto
+          da tela, como antes (pedido do Pedro). */}
+      <div
+        className="turn-banner aviso-alto"
+        role="status"
+        style={{ visibility: avisoEmbaixo ? 'hidden' : 'visible' }}
+      >
+        {textoDoAvisoAlto}
+      </div>
+
       <Board
         board={view.board}
         seed={view.seed}
@@ -200,15 +219,14 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
       />
 
       <footer className="game-footer">
-        {/* Aviso de vez embaixo da mesa, perto das peças de quem joga (pedido do Pedro). */}
-        <div className={`turn-banner ${myTurn ? 'mine' : ''}`} role="status">
-          {paused
-            ? `⏸ Jogo pausado — aguardando ${paused.name} reconectar (${paused.secondsLeft}s)`
-            : phase === 'playing'
-              ? myTurn
-                ? 'Sua vez!'
-                : `Vez de ${players[currentPlayer].name}…`
-              : 'Fim de jogo'}
+        {/* "Sua vez!" embaixo da mesa, perto das peças de quem joga (pedido do
+            Pedro). O lugar fica sempre reservado, para a mesa não mudar de altura. */}
+        <div
+          className="turn-banner aviso-baixo"
+          role="status"
+          style={{ visibility: avisoEmbaixo ? 'visible' : 'hidden' }}
+        >
+          Sua vez!
         </div>
         {phase === 'gameEnd' && <GameResult view={view} onNewMatch={onNewMatch} onExit={onExit} />}
         <Hand
