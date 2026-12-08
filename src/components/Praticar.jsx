@@ -39,8 +39,8 @@ export default function Praticar({ onClose }) {
           </li>
           <li>
             <strong>Confira.</strong> Com o som ligado, escolha um timbre em{' '}
-            <strong>Som → Timbre</strong> e toque a mesa com o <strong>▶</strong>. Compare o que
-            você solfejou com o que o jogo toca.
+            <strong>Som → Timbre</strong> e toque a mesa com o <strong>▶</strong>. Compare o seu
+            solfejo com o que o jogo toca.
           </li>
           <li>
             <strong>Repita os trechos difíceis.</strong> Use o <strong>◀◀</strong> para ouvir de
@@ -49,9 +49,8 @@ export default function Praticar({ onClose }) {
           </li>
           <li>
             <strong>Ajuste o som.</strong> No botão <strong>Som</strong>, escolha os{' '}
-            <strong>Intervalos</strong>, a <strong>Articulação</strong>, se a nota repetida soa
-            de novo ou fica ligada (<strong>Nota repetida</strong> ou{' '}
-            <strong>Nota ligada</strong>), o <strong>Timbre</strong>, a <strong>Escala</strong> e
+            <strong>Intervalos</strong>, a <strong>Articulação</strong>,{' '}
+            <strong>Nota repetida</strong> ou <strong>Nota ligada</strong>, o <strong>Timbre</strong>, a <strong>Escala</strong> e
             a <strong>Velocidade</strong>.
           </li>
         </ol>
