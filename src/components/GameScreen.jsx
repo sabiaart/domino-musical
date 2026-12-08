@@ -188,15 +188,6 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
         />
       </header>
 
-      <div className={`turn-banner ${myTurn ? 'mine' : ''}`} role="status">
-        {paused
-          ? `⏸ Jogo pausado — aguardando ${paused.name} reconectar (${paused.secondsLeft}s)`
-          : phase === 'playing'
-            ? myTurn
-              ? 'Sua vez!'
-              : `Vez de ${players[currentPlayer].name}…`
-            : 'Fim de jogo'}
-      </div>
 
       <Board
         board={view.board}
@@ -209,6 +200,16 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
       />
 
       <footer className="game-footer">
+        {/* Aviso de vez embaixo da mesa, perto das peças de quem joga (pedido do Pedro). */}
+        <div className={`turn-banner ${myTurn ? 'mine' : ''}`} role="status">
+          {paused
+            ? `⏸ Jogo pausado — aguardando ${paused.name} reconectar (${paused.secondsLeft}s)`
+            : phase === 'playing'
+              ? myTurn
+                ? 'Sua vez!'
+                : `Vez de ${players[currentPlayer].name}…`
+              : 'Fim de jogo'}
+        </div>
         {phase === 'gameEnd' && <GameResult view={view} onNewMatch={onNewMatch} onExit={onExit} />}
         <Hand
           hand={view.myHand}

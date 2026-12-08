@@ -55,6 +55,8 @@ de trabalho e as decisões que não dá para deduzir do código.
 - Sempre perguntar quando houver escolha (pedido do Pedro): peça que encaixa nas
   duas pontas pergunta Esquerda/Direita, mesmo com as duas pontas na mesma nota;
   e pergunta Horizontal/Vertical quando as duas posições servem.
+- O aviso "Sua vez!" / "Vez de…" fica embaixo da mesa, logo acima da mão de quem joga
+  (pedido do Pedro). No celular deitado continua na coluna da direita.
 - O fim de jogo não cobre a mesa: dá para continuar tocando a cadeia. O resultado
   ocupa o lugar da mão, sem tirar altura da mesa. Os ajustes de som ficam atrás
   do botão "Som", num painel por cima, pelo mesmo motivo (pedido do Pedro).
