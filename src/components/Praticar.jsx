@@ -38,8 +38,7 @@ export default function Praticar({ onClose }) {
             <strong>Solfeje.</strong> Com o jogo jogado, solfeje as notas da mesa.
           </li>
           <li>
-            <strong>Confira.</strong> Com o som ligado, escolha um timbre em{' '}
-            <strong>Som → Timbre</strong> e toque a mesa com o <strong>▶</strong>. Compare o seu
+            <strong>Confira.</strong> Com o som ligado, toque a mesa com o <strong>▶</strong>. Compare o seu
             solfejo com o que o jogo toca.
           </li>
           <li>
