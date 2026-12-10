@@ -66,6 +66,11 @@ export default function Praticar({ onClose }) {
           bemóis em <strong>Som → Escala</strong>, aumentando aos poucos o número de sinais.
         </p>
 
+        <p>
+          Com a opção <strong>Nota ligada</strong>, as notas repetidas soam como uma só, e fica
+          mais fácil perceber as unidades do discurso melódico, as frases.
+        </p>
+
         <h3>Teclas no computador</h3>
         <ul>
           <li>

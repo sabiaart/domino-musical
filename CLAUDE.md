@@ -70,7 +70,11 @@ de trabalho e as decisões que não dá para deduzir do código.
   adiante; antes exigia reserva maior e a opção sumia no começo do jogo.
 - Zoom da mesa nos botões − e + (canto inferior direito), até 2,2x, arrastando
   a mesa ampliada; volta ao normal a cada partida. A mesa não tem barra de
-  rolagem (pedido do Pedro).
+  rolagem (pedido do Pedro). Mesa mais comprida: margens laterais de 4 px no
+  computador e 2 px no celular em pé (antes 12 e 8); mais alta também, com
+  menos espaço interno e avisos e rodapé mais justos (pedido do Pedro).
+- Nas dicas do Como praticar: com Nota ligada fica mais fácil perceber as
+  unidades do discurso melódico, as frases (pedido do Pedro).
 - Círculo prateado, intenso e brilhante (aro finíssimo, de 0,5 px, com halo; pedido do Pedro), em volta de cada nome de nota (já foi dourado);
   botão Voltar em cor de terra, terracota (já foi rosa); mão do jogador com
   peças um pouco menores e mais afastadas; Comprar e Passar menores; a frase
@@ -84,7 +88,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   só quando os dois sentidos servem, "Esquerda / Direita" ou "Para cima / Para baixo"
   (com um sentido só, não pergunta). Ícones depois da palavra: em Horizontal/Vertical, um pequeno retângulo deitado
   ou em pé; nos sentidos, "<" e ">" virados para cima e para
-  baixo (pedido do Pedro). Botões "Comprar" e "Passar" (curtos). `orient` 'left'/'right'/'up'/
+  baixo (pedido do Pedro); "Para baixo" fica à esquerda de "Para cima" (pedido do Pedro). Botões "Comprar" e "Passar" (curtos). `orient` 'left'/'right'/'up'/
   'down' em `board.js` também vale no servidor multiplayer. Pedido do Pedro.
   Cima/Baixo vale a partida toda quando a ponta corre na horizontal (pedido do
   Pedro, aceitando ~4% de cadeias partidas na simulação; antes era só nas

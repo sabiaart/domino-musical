@@ -58,6 +58,7 @@ export default function Hand({
     const VOLTA = ['up', 'right', 'down', 'left'];
     const NOMES = { up: 'Para cima', down: 'Para baixo', left: 'Esquerda', right: 'Direita' };
     const SEGUNDO = { down: true, right: true };
+    const ORDEM = ['left', 'right', 'down', 'up'];
     const itens = pendingOrient.options.map((o) => ({
       o,
       tela: VOLTA[(VOLTA.indexOf(o) + giro / 90) % 4],
@@ -79,7 +80,8 @@ export default function Hand({
       <div className="side-chooser" role="group" aria-label="Escolha a posição">
         {aberto
           ? [...aberto.itens]
-              .sort((a, b) => Number(!!SEGUNDO[a.tela]) - Number(!!SEGUNDO[b.tela]))
+              // Esquerda antes de Direita; Para baixo antes de Para cima (pedido do Pedro).
+              .sort((a, b) => ORDEM.indexOf(a.tela) - ORDEM.indexOf(b.tela))
               .map(({ o, tela }) => (
                 <button key={o} type="button" onClick={() => onChooseOrient(o)}>
                   {rotulo(NOMES[tela], !!SEGUNDO[tela], tela === 'up' || tela === 'down')}
