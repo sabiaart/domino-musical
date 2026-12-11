@@ -18,6 +18,10 @@ export default {
   historiaBtn: '📜 Geschichte des Spiels',
   praticarBtn: '🎼 So übst du',
   salvosBtn: '💾 Gespeicherte Spiele',
+  visual: 'Aussehen',
+  visualColorido: 'Bunt',
+  visualEscuro: 'Dunkel',
+  visualTitle: 'Farben von Tisch und Steinen',
   fechar: 'Schließen',
 
   computador: 'Computer',

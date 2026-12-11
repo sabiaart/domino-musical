@@ -16,6 +16,10 @@ export default {
   historiaBtn: '📜 ゲームの歴史',
   praticarBtn: '🎼 練習のしかた',
   salvosBtn: '💾 保存したゲーム',
+  visual: '見た目',
+  visualColorido: 'カラフル',
+  visualEscuro: 'ダーク',
+  visualTitle: 'テーブルと牌の色',
   fechar: '閉じる',
 
   computador: 'コンピューター',

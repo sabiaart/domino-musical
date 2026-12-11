@@ -18,6 +18,10 @@ export default {
   historiaBtn: '📜 Historia del juego',
   praticarBtn: '🎼 Cómo practicar',
   salvosBtn: '💾 Partidas guardadas',
+  visual: 'Aspecto',
+  visualColorido: 'Colorido',
+  visualEscuro: 'Oscuro',
+  visualTitle: 'Colores de la mesa y de las fichas',
   fechar: 'Cerrar',
 
   computador: 'Computadora',

@@ -18,6 +18,10 @@ export default {
   historiaBtn: '📜 History of the game',
   praticarBtn: '🎼 How to practice',
   salvosBtn: '💾 Saved games',
+  visual: 'Look',
+  visualColorido: 'Colorful',
+  visualEscuro: 'Dark',
+  visualTitle: 'Colors of the table and tiles',
   fechar: 'Close',
 
   computador: 'Computer',

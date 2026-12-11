@@ -3,6 +3,7 @@ import Historia from './Historia.jsx';
 import Praticar from './Praticar.jsx';
 import JogosSalvos from './JogosSalvos.jsx';
 import { IDIOMAS, useIdioma } from '../i18n/index.jsx';
+import { getVisual, setVisual, VISUAIS } from '../ui/visual.js';
 
 export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAbrirSalvo }) {
   const { t, idioma, setIdioma } = useIdioma();
@@ -10,30 +11,12 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAb
   const [historia, setHistoria] = useState(false);
   const [praticar, setPraticar] = useState(false);
   const [salvos, setSalvos] = useState(false);
+  const [visual, setVisualState] = useState(getVisual);
 
   const trimmed = name.trim();
 
   return (
     <div className="menu">
-      {/* Idioma dos textos (pedido do Pedro). Fica guardado no navegador. */}
-      <label className="idioma-escolha" title={t('idioma')}>
-        <span aria-hidden="true">🌐</span>
-        <select
-          value={idioma}
-          onChange={(e) => {
-            setIdioma(e.target.value);
-            e.target.blur();
-          }}
-          aria-label={t('idioma')}
-        >
-          {IDIOMAS.map((i) => (
-            <option key={i.id} value={i.id}>
-              {i.nome}
-            </option>
-          ))}
-        </select>
-      </label>
-
       <h1 className="logo">{t('titulo')}</h1>
       <p className="subtitulo">{t('subtitulo')}</p>
       <p className="menu-hint">{t('notasHint')}</p>
@@ -86,6 +69,45 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAb
         <button type="button" className="btn ghost" onClick={() => setSalvos(true)}>
           {t('salvosBtn')}
         </button>
+      </div>
+      {/* Idioma e visual, numa linha abaixo de História, Como praticar e Jogos
+          salvos (pedido do Pedro). Ficam guardados no navegador. */}
+      <div className="menu-cantos">
+      <label className="idioma-escolha" title={t('idioma')}>
+        <span aria-hidden="true">🌐</span>
+        <select
+          value={idioma}
+          onChange={(e) => {
+            setIdioma(e.target.value);
+            e.target.blur();
+          }}
+          aria-label={t('idioma')}
+        >
+          {IDIOMAS.map((i) => (
+            <option key={i.id} value={i.id}>
+              {i.nome}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="idioma-escolha" title={t('visualTitle')}>
+        <span aria-hidden="true">🎨</span>
+        <select
+          value={visual}
+          onChange={(e) => {
+            setVisual(e.target.value);
+            setVisualState(e.target.value);
+            e.target.blur();
+          }}
+          aria-label={t('visual')}
+        >
+          {VISUAIS.map((v) => (
+            <option key={v} value={v}>
+              {v === 'colorido' ? t('visualColorido') : t('visualEscuro')}
+            </option>
+          ))}
+        </select>
+      </label>
       </div>
       {praticar && <Praticar onClose={() => setPraticar(false)} />}
       {salvos && <JogosSalvos onAbrir={onAbrirSalvo} onClose={() => setSalvos(false)} />}

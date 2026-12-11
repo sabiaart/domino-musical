@@ -25,6 +25,10 @@ export default {
   historiaBtn: '📜 История игры',
   praticarBtn: '🎼 Как заниматься',
   salvosBtn: '💾 Сохранённые игры',
+  visual: 'Вид',
+  visualColorido: 'Цветной',
+  visualEscuro: 'Тёмный',
+  visualTitle: 'Цвета стола и костей',
   fechar: 'Закрыть',
 
   computador: 'Компьютер',

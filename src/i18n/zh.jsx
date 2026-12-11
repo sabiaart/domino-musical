@@ -16,6 +16,10 @@ export default {
   historiaBtn: '📜 游戏历史',
   praticarBtn: '🎼 练习方法',
   salvosBtn: '💾 已保存的游戏',
+  visual: '外观',
+  visualColorido: '彩色',
+  visualEscuro: '深色',
+  visualTitle: '桌面和骨牌的颜色',
   fechar: '关闭',
 
   computador: '电脑',

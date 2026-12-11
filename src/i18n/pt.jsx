@@ -20,6 +20,10 @@ export default {
   historiaBtn: '📜 História do jogo',
   praticarBtn: '🎼 Como praticar',
   salvosBtn: '💾 Jogos salvos',
+  visual: 'Visual',
+  visualColorido: 'Colorido',
+  visualEscuro: 'Escuro',
+  visualTitle: 'Cores da mesa e das peças',
   fechar: 'Fechar',
 
   // Jogo

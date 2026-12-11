@@ -18,6 +18,10 @@ export default {
   historiaBtn: '📜 Histoire du jeu',
   praticarBtn: '🎼 Comment pratiquer',
   salvosBtn: '💾 Parties sauvegardées',
+  visual: 'Apparence',
+  visualColorido: 'Coloré',
+  visualEscuro: 'Sombre',
+  visualTitle: 'Couleurs de la table et des dominos',
   fechar: 'Fermer',
 
   computador: 'Ordinateur',
