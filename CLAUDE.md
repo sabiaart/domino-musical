@@ -41,7 +41,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   As peças continuam com Dó, Ré, Mi… em todos os idiomas e a Voz canta as
   sílabas (escolha do Pedro). Mudou um texto em português: mudar também nos
   outros sete. Mensagens que vêm do servidor multiplayer seguem em português.
-- Visual (pedido do Pedro): "Colorido" (padrão) ou "Escuro" (antes "Cinza e preto"): mesa cinza,
+- Visual (pedido do Pedro): "Colorido" (padrão) ou "Escuro" (antes "Cinza e preto"): mesa cinza-escuro (#4a4d50; já foi #6a6d70),
   peças pretas e a cor da nota dentro do círculo; círculo prateado, nome branco,
   bordas e divisória iguais ao colorido. Escolhido só no 🎨 do menu (ao lado do 🌐, numa linha abaixo de História/Como praticar/Jogos salvos;
   saiu do painel de Som a pedido do Pedro); guardado no navegador (`domino.visual`, `src/ui/visual.js`,
