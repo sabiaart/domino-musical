@@ -197,7 +197,14 @@ export default {
           du ab jeder beliebigen Stelle.
         </li>
         <li>
-          <strong>Ohne Ende wiederholen.</strong> Schalte die Taste <strong>∞</strong> ein (sie wird golden): Der Abschnitt, der gerade spielt, der ganze Tisch mit <strong>▶</strong> oder von einem Stein bis zum Ende mit den Pfeilen, beginnt nach 1 Sekunde Stille von selbst wieder, ohne Ende. Zum Anhalten tippe auf <strong>⏹</strong> oder schalte <strong>∞</strong> aus.
+          <strong>Ohne Ende wiederholen mit der Schleife.</strong>
+          <ul>
+            <li>Tippe auf <strong>∞</strong>, um die Schleife einzuschalten (sie wird golden).</li>
+            <li>Für den ganzen Tisch tippe auf <strong>▶</strong>.</li>
+            <li>Um von einem Stein bis zum Ende zu spielen, tippe auf den Pfeil dieses Steins.</li>
+            <li>Um nur zwischen zwei Steinen zu spielen, tippe auf den Pfeil des Steins, an dem der Abschnitt beginnt, und während er spielt auf den Pfeil des Steins, an dem er endet. Beide bekommen einen goldenen Rahmen.</li>
+            <li>Der Abschnitt beginnt nach 1 Sekunde Stille von selbst wieder. Zum Anhalten tippe auf <strong>⏹</strong> oder schalte <strong>∞</strong> aus.</li>
+          </ul>
         </li>
         <li>
           <strong>Stelle den Klang ein.</strong> Wähle unter <strong>Klang</strong> die{' '}

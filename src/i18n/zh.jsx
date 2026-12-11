@@ -191,7 +191,14 @@ export default {
           上的箭头可以从任意位置开始演奏。
         </li>
         <li>
-          <strong>不停地重复。</strong> 打开 <strong>∞</strong> 按钮（它会变成金色）：正在播放的片段——用 <strong>▶</strong> 播放的整张桌面，或用箭头从某张骨牌播放到末端——会在 1 秒静音后自动重新开始，无限循环。要停止，点击 <strong>⏹</strong> 或关闭 <strong>∞</strong>。
+          <strong>用循环不停地重复.</strong>
+          <ul>
+            <li>点击 <strong>∞</strong> 打开循环（按钮变成金色）。</li>
+            <li>要播放整张桌面，点击 <strong>▶</strong>。</li>
+            <li>要从某张骨牌播放到末端，点击这张骨牌上的箭头。</li>
+            <li>只播放两张骨牌之间：先点这段开始那张骨牌的箭头，播放时再点这段结束那张骨牌的箭头。这两张骨牌会出现金色边框。</li>
+            <li>这一段会在 1 秒静音后自动重新开始。要停止，点击 <strong>⏹</strong> 或关闭 <strong>∞</strong>。</li>
+          </ul>
         </li>
         <li>
           <strong>调整声音。</strong>在<strong>声音</strong>按钮里，选择<strong>音程</strong>、

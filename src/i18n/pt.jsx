@@ -205,7 +205,14 @@ export default {
           qualquer ponto.
         </li>
         <li>
-          <strong>Repita sem parar.</strong> Ligue o botão <strong>∞</strong> (ele fica dourado): o trecho que estiver tocando, a mesa inteira pelo <strong>▶</strong> ou de uma peça até a ponta pelas setas, recomeça sozinho depois de 1 segundo de silêncio, sem fim. Para parar, toque no <strong>⏹</strong> ou desligue o <strong>∞</strong>.
+          <strong>Repita sem parar com o loop.</strong>
+          <ul>
+            <li>Toque no <strong>∞</strong> para ligar o loop (ele fica dourado).</li>
+            <li>Para a mesa inteira, toque no <strong>▶</strong>.</li>
+            <li>Para tocar de uma peça até a ponta, toque na seta dessa peça.</li>
+            <li>Para tocar só entre duas peças, toque na seta da peça onde o trecho começa e, enquanto ele toca, na seta da peça onde ele termina. As duas ficam com um contorno dourado.</li>
+            <li>O trecho recomeça sozinho depois de 1 segundo de silêncio. Para parar, toque no <strong>⏹</strong> ou desligue o <strong>∞</strong>.</li>
+          </ul>
         </li>
         <li>
           <strong>Ajuste o som.</strong> No botão <strong>Som</strong>, escolha os{' '}

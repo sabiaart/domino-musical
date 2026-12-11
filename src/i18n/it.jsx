@@ -195,7 +195,14 @@ export default {
           punto.
         </li>
         <li>
-          <strong>Ripeti senza sosta.</strong> Attiva il pulsante <strong>∞</strong> (diventa dorato): il passaggio che sta suonando, tutto il tavolo con <strong>▶</strong> o da una tessera fino all’estremità con le frecce, ricomincia da solo dopo 1 secondo di silenzio, senza fine. Per fermarlo, tocca <strong>⏹</strong> o disattiva il <strong>∞</strong>.
+          <strong>Ripeti senza sosta con il loop.</strong>
+          <ul>
+            <li>Tocca <strong>∞</strong> per attivare il loop (diventa dorato).</li>
+            <li>Per tutto il tavolo, tocca <strong>▶</strong>.</li>
+            <li>Per suonare da una tessera fino all’estremità, tocca la freccia di quella tessera.</li>
+            <li>Per suonare solo tra due tessere, tocca la freccia della tessera dove il passaggio comincia e, mentre suona, quella della tessera dove finisce. Le due ricevono un contorno dorato.</li>
+            <li>Il passaggio ricomincia da solo dopo 1 secondo di silenzio. Per fermarlo, tocca <strong>⏹</strong> o disattiva <strong>∞</strong>.</li>
+          </ul>
         </li>
         <li>
           <strong>Regola il suono.</strong> Nel pulsante <strong>Suono</strong>, scegli gli{' '}

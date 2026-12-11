@@ -196,7 +196,14 @@ export default {
           jouer à partir de n’importe quel point.
         </li>
         <li>
-          <strong>Répétez sans arrêt.</strong> Activez le bouton <strong>∞</strong> (il devient doré) : le passage en cours, toute la table avec <strong>▶</strong> ou d’un domino jusqu’au bout avec les flèches, recommence tout seul après 1 seconde de silence, sans fin. Pour arrêter, touchez <strong>⏹</strong> ou désactivez le <strong>∞</strong>.
+          <strong>Répétez sans arrêt avec la boucle.</strong>
+          <ul>
+            <li>Touchez <strong>∞</strong> pour activer la boucle (il devient doré).</li>
+            <li>Pour toute la table, touchez <strong>▶</strong>.</li>
+            <li>Pour jouer d’un domino jusqu’au bout, touchez la flèche de ce domino.</li>
+            <li>Pour jouer seulement entre deux dominos, touchez la flèche du domino où le passage commence puis, pendant qu’il joue, celle du domino où il finit. Les deux reçoivent un contour doré.</li>
+            <li>Le passage recommence tout seul après 1 seconde de silence. Pour arrêter, touchez <strong>⏹</strong> ou désactivez <strong>∞</strong>.</li>
+          </ul>
         </li>
         <li>
           <strong>Réglez le son.</strong> Dans le bouton <strong>Son</strong>, choisissez les{' '}

@@ -196,7 +196,14 @@ export default {
           para tocar desde cualquier punto.
         </li>
         <li>
-          <strong>Repite sin parar.</strong> Activa el botón <strong>∞</strong> (se vuelve dorado): el fragmento que esté sonando, la mesa entera con <strong>▶</strong> o de una ficha hasta el extremo con las flechas, vuelve a empezar solo tras 1 segundo de silencio, sin fin. Para parar, toca <strong>⏹</strong> o desactiva el <strong>∞</strong>.
+          <strong>Repite sin parar con el loop.</strong>
+          <ul>
+            <li>Toca el <strong>∞</strong> para activar el loop (se vuelve dorado).</li>
+            <li>Para la mesa entera, toca el <strong>▶</strong>.</li>
+            <li>Para tocar de una ficha hasta el extremo, toca la flecha de esa ficha.</li>
+            <li>Para tocar solo entre dos fichas, toca la flecha de la ficha donde empieza el fragmento y, mientras suena, la de la ficha donde termina. Las dos quedan con un contorno dorado.</li>
+            <li>El fragmento vuelve a empezar solo tras 1 segundo de silencio. Para parar, toca el <strong>⏹</strong> o desactiva el <strong>∞</strong>.</li>
+          </ul>
         </li>
         <li>
           <strong>Ajusta el sonido.</strong> En el botón <strong>Sonido</strong>, elige los{' '}

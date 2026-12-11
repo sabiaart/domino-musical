@@ -146,9 +146,11 @@ button {
   user-select: none;
 }
 
+/* Divisória entre as notas: a mesma cor sólida no colorido e no escuro
+   (pedido do Pedro). */
 .tile-divider {
   align-self: stretch;
-  background: rgba(0, 0, 0, 0.3);
+  background: #8f8a80;
   flex: 0 0 1px;
   margin: calc(var(--unit) * 0.1) 0;
 }
@@ -768,6 +770,12 @@ input[type='text']:focus {
 
 .board-cell.playing .tile {
   box-shadow: 0 0 0 3px var(--accent), 0 0 16px var(--accent);
+}
+
+/* Começo e fim do trecho do loop (∞ ligado): contorno dourado tracejado. */
+.board-cell.marca-trecho .tile {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
 }
 
 @keyframes tile-in {
@@ -2078,6 +2086,17 @@ input[type='text']:focus {
 [data-visual='escuro'] .tile-half {
   background: linear-gradient(160deg, #1d1d1d, #000);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* No escuro, círculo e nome um pouco menores (pedido do Pedro). */
+[data-visual='escuro'] .tile .note-name {
+  width: calc(var(--unit) * 0.64);
+  height: calc(var(--unit) * 0.64);
+  font-size: calc(var(--unit) * 0.34);
+}
+
+[data-visual='escuro'] .tile .note-name.com-sinal {
+  font-size: calc(var(--unit) * 0.28);
 }
 
 [data-visual='escuro'] .tile .note-name {

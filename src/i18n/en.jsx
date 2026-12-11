@@ -195,7 +195,14 @@ export default {
           selected passage again. Use the arrows on the tiles to play from any point.
         </li>
         <li>
-          <strong>Repeat nonstop.</strong> Turn on the <strong>∞</strong> button (it turns gold): the passage that is playing, the whole table with <strong>▶</strong> or from a tile to the end with the arrows, starts over by itself after 1 second of silence, endlessly. To stop, tap <strong>⏹</strong> or turn <strong>∞</strong> off.
+          <strong>Repeat nonstop with the loop.</strong>
+          <ul>
+            <li>Tap <strong>∞</strong> to turn the loop on (it turns gold).</li>
+            <li>For the whole table, tap <strong>▶</strong>.</li>
+            <li>To play from a tile to the end, tap that tile’s arrow.</li>
+            <li>To play only between two tiles, tap the arrow of the tile where the passage starts and, while it plays, the arrow of the tile where it ends. Both get a gold outline.</li>
+            <li>The passage starts over by itself after 1 second of silence. To stop, tap <strong>⏹</strong> or turn <strong>∞</strong> off.</li>
+          </ul>
         </li>
         <li>
           <strong>Adjust the sound.</strong> In the <strong>Sound</strong> button, choose the{' '}

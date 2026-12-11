@@ -27,7 +27,7 @@ describe('ajustes ao abrir o jogo', () => {
 
   it('a primeira partida começa com piano digital, nota repetida, legato, 1ª–4ª, 0,9 s e escala natural', () => {
     aplicarAjustesDeAbertura();
-    expect(getTimbre()).toBe('pianoDigital');
+    expect(getTimbre()).toBe('voz');
     expect(getLigarRepetidas()).toBe(false);
     expect(getArticulation()).toBe('legato');
     expect(getIntervalMode()).toBe('pequenos');

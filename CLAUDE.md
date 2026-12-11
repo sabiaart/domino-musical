@@ -44,7 +44,8 @@ de trabalho e as decisões que não dá para deduzir do código.
   outros nove. Mensagens que vêm do servidor multiplayer seguem em português.
 - Visual (pedido do Pedro): "Colorido" (padrão) ou "Escuro" (antes "Cinza e preto"): mesa cinza-escuro (#4a4d50; já foi #6a6d70),
   peças pretas e a cor da nota dentro do círculo; círculo prateado, nome branco,
-  bordas e divisória iguais ao colorido. Escolhido só no 🎨 do menu (na fila dos botões: 🌐, História, Como praticar, 🎨, Jogos salvos;
+  bordas iguais ao colorido; divisória com a mesma cor sólida (#8f8a80) nos dois
+  visuais; círculo e nome um pouco menores que no colorido (0,64 e 0,34 da unidade). Escolhido só no 🎨 do menu (na fila dos botões: 🌐, História, Como praticar, 🎨, Jogos salvos;
   saiu do painel de Som a pedido do Pedro); guardado no navegador (`domino.visual`, `src/ui/visual.js`,
   atributo `data-visual` no `<html>`).
 - Botões do menu (História, Como praticar, Jogos salvos) curtos e na mesma linha (pedido do Pedro).
@@ -53,7 +54,7 @@ de trabalho e as decisões que não dá para deduzir do código.
 - Mão do computador: peças viradas pequenas (13 px de unidade no computador,
   8 no celular em pé, 7 deitado), quebrando de linha, para não cobrir o Sair
   (pedido do Pedro).
-- Linhas das bordas das peças finas e cinza (borda de 1 px, cor #2e2e2e; a divisória voltou ao original, preto suave de 1 px, moldura
+- Linhas das bordas das peças finas e cinza (borda de 1 px, cor #2e2e2e; a divisória é cinza sólido de 1 px, igual nos dois visuais, moldura
   marfim e aro dourado das jogáveis mais finos), a pedido do Pedro.
 - As peças da mesa se encostam, sem vão entre elas (`gap` 0 em `layoutChain`;
   antes ficava 10% da unidade), pedido do Pedro.
@@ -82,7 +83,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   entre em pé e deitada).
 - Horizontal/Vertical: a posição vale se ainda guarda lugar para uma carroça
   adiante; antes exigia reserva maior e a opção sumia no começo do jogo.
-- Zoom da mesa nos botões − e + (no fim da coluna de botões à direita), em 6 níveis (1; 1,25; 1,5; 1,85; 2,2; 2,6x; pedido do Pedro), arrastando
+- Zoom da mesa nos botões − e + (no fim da coluna de botões à direita), em 8 níveis (1; 1,25; 1,5; 1,85; 2,2; 2,6; 3,1; 3,7x; pedido do Pedro), arrastando
   a mesa ampliada; volta ao normal a cada partida. A mesa não tem barra de
   rolagem (pedido do Pedro). Mesa mais comprida: margens laterais de 4 px no
   computador e 2 px no celular em pé (antes 12 e 8); mais alta também, com
@@ -121,7 +122,7 @@ de trabalho e as decisões que não dá para deduzir do código.
 ## Decisões de som
 
 - Ao abrir o jogo (cada carregamento da página), a primeira partida começa com
-  Piano digital, Nota repetida, Legato, intervalos 1ª–4ª, 0,9 s entre as notas e
+  Voz (antes Piano digital), Nota repetida, Legato, intervalos 1ª–4ª, 0,9 s entre as notas e
   escala Natural
   (`aplicarAjustesDeAbertura` em sound.js, chamado no main.jsx; pedido do
   Pedro). O que o jogador muda vale até fechar a página. Volume e som
@@ -152,7 +153,11 @@ de trabalho e as decisões que não dá para deduzir do código.
 - Botão ∞ (loop infinito; antes 🔁, difícil de reconhecer; na coluna logo depois do ◀◀; pedido do Pedro): ligado, fica
   dourado e o trecho que estiver tocando (a mesa inteira pelo ▶ ou de uma peça
   até a ponta pelas setas) recomeça sozinho depois de 1 s de silêncio, sem fim,
-  até o ⏹ ou desligar o loop. Não fica salvo.
+  até o ⏹ ou desligar o loop. Não fica salvo. Trecho entre duas peças (pedido do
+  Pedro): com o ∞ ligado e um trecho tocando, a seta de uma peça mais adiante no
+  mesmo sentido marca o fim; o loop repete do começo até ela, e as duas peças
+  ficam com contorno dourado tracejado (`aoTocarSeta`, `marcas` no Board). O R
+  repete o mesmo trecho.
 - Teclado: Espaço pausa/continua a cadeia e, parada, toca a mesa inteira desde
   a primeira ponta. R repete do começo o último trecho tocado, depois de 1 s de
   silêncio (os dois toques no Espaço foram trocados pelo R a pedido do Pedro).

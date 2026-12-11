@@ -698,7 +698,7 @@ export function playHoverNote(value) {
 // entre as notas e escala Natural. O que o jogador mudar depois vale até fechar
 // a página. O volume e o som ligado/desligado continuam como foram deixados.
 export const AJUSTES_DE_ABERTURA = {
-  timbre: 'pianoDigital',
+  timbre: 'voz',
   ligarRepetidas: false,
   articulacao: 'legato',
   intervalos: 'pequenos',
