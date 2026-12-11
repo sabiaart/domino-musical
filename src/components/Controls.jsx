@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ARMADURAS } from '../game/notes.js';
 import { useT } from '../i18n/index.jsx';
+import { getVisual, setVisual } from '../ui/visual.js';
 
 const MODOS = [
   { id: 'pequenos', label: 'modoPequenos' },
@@ -58,6 +59,7 @@ export default function Controls({
 }) {
   const t = useT();
   const [somAberto, setSomAberto] = useState(false);
+  const [visual, setVisualState] = useState(getVisual);
   return (
     <div className="controls">
       <button type="button" className="btn primary" onClick={onDraw} disabled={!canDraw}>
@@ -173,6 +175,26 @@ export default function Controls({
               ))}
             </select>
           </label>
+          {/* Visual da mesa: Colorido ou Escuro, também aqui além do 🎨 do menu
+              (pedido do Pedro). */}
+          <div className="interval-modes" role="radiogroup" aria-label={t('visual')} title={t('visualTitle')}>
+            <span className="interval-label">{t('visual')}</span>
+            {['colorido', 'escuro'].map((v) => (
+              <button
+                key={v}
+                type="button"
+                role="radio"
+                aria-checked={visual === v}
+                className={visual === v ? 'selected' : ''}
+                onClick={() => {
+                  setVisual(v);
+                  setVisualState(v);
+                }}
+              >
+                {v === 'colorido' ? t('visualColorido') : t('visualEscuro')}
+              </button>
+            ))}
+          </div>
           <label className="speed-control" title={t('velocidadeTitle')}>
             <span className="interval-label">{t('velocidade')}</span>
             <input
