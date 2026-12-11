@@ -3,8 +3,8 @@ import { IDIOMAS, criarT } from '../index.jsx';
 import pt from '../pt.jsx';
 
 describe('idiomas', () => {
-  it('tem os oito idiomas pedidos', () => {
-    expect(IDIOMAS.map((i) => i.id)).toEqual(['pt', 'en', 'es', 'fr', 'de', 'zh', 'ja', 'ru']);
+  it('tem os dez idiomas pedidos', () => {
+    expect(IDIOMAS.map((i) => i.id)).toEqual(['pt', 'en', 'es', 'fr', 'de', 'it', 'zh', 'ja', 'ru', 'ar']);
   });
 
   it('cada idioma tem todas as chaves do português, do mesmo tipo', () => {
@@ -24,6 +24,12 @@ describe('idiomas', () => {
     expect(en('pecas', 1)).toBe('1 tile');
     expect(en('pecas', 3)).toBe('3 tiles');
     expect(en.nome('Computador')).toBe('Computer');
+    const ar = criarT('ar');
+    expect(ar('pecas', 1)).toBe('قطعة واحدة');
+    expect(ar('pecas', 2)).toBe('قطعتان');
+    expect(ar('pecas', 5)).toBe('5 قطع');
+    expect(ar('pecas', 11)).toBe('11 قطعة');
+    expect(criarT('it')('pecas', 2)).toBe('2 tessere');
     const ru = criarT('ru');
     expect(ru('pecas', 1)).toBe('1 кость');
     expect(ru('pecas', 3)).toBe('3 кости');

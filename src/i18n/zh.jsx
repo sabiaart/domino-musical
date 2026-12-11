@@ -191,6 +191,9 @@ export default {
           上的箭头可以从任意位置开始演奏。
         </li>
         <li>
+          <strong>不停地重复。</strong> 打开 <strong>∞</strong> 按钮（它会变成金色）：正在播放的片段——用 <strong>▶</strong> 播放的整张桌面，或用箭头从某张骨牌播放到末端——会在 1 秒静音后自动重新开始，无限循环。要停止，点击 <strong>⏹</strong> 或关闭 <strong>∞</strong>。
+        </li>
+        <li>
           <strong>调整声音。</strong>在<strong>声音</strong>按钮里，选择<strong>音程</strong>、
           <strong>奏法</strong>、<strong>重复音</strong>或<strong>连音</strong>、
           <strong>音色</strong>、<strong>音阶</strong>和<strong>速度</strong>。

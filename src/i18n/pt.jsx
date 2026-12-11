@@ -205,6 +205,9 @@ export default {
           qualquer ponto.
         </li>
         <li>
+          <strong>Repita sem parar.</strong> Ligue o botão <strong>∞</strong> (ele fica dourado): o trecho que estiver tocando, a mesa inteira pelo <strong>▶</strong> ou de uma peça até a ponta pelas setas, recomeça sozinho depois de 1 segundo de silêncio, sem fim. Para parar, toque no <strong>⏹</strong> ou desligue o <strong>∞</strong>.
+        </li>
+        <li>
           <strong>Ajuste o som.</strong> No botão <strong>Som</strong>, escolha os{' '}
           <strong>Intervalos</strong>, a <strong>Articulação</strong>,{' '}
           <strong>Nota repetida</strong> ou <strong>Nota ligada</strong>, o{' '}

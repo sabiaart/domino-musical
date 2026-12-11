@@ -1,5 +1,6 @@
 // Idiomas da tela (pedido do Pedro): português, inglês, espanhol, francês,
-// alemão, mandarim, japonês e russo. Os nomes das notas nas peças continuam Dó, Ré,
+// alemão, italiano, mandarim, japonês, russo e árabe (o árabe da direita para a
+// esquerda, só nos textos: a mesa não vira). Os nomes das notas nas peças continuam Dó, Ré,
 // Mi… em todos os idiomas (é um jogo de solfejo; escolha do Pedro), e a Voz
 // continua cantando as sílabas. Só os textos mudam.
 //
@@ -16,6 +17,8 @@ import de from './de.jsx';
 import zh from './zh.jsx';
 import ja from './ja.jsx';
 import ru from './ru.jsx';
+import it from './it.jsx';
+import ar from './ar.jsx';
 
 export const IDIOMAS = [
   { id: 'pt', nome: 'Português', locale: 'pt-BR', textos: pt },
@@ -23,9 +26,11 @@ export const IDIOMAS = [
   { id: 'es', nome: 'Español', locale: 'es', textos: es },
   { id: 'fr', nome: 'Français', locale: 'fr', textos: fr },
   { id: 'de', nome: 'Deutsch', locale: 'de', textos: de },
+  { id: 'it', nome: 'Italiano', locale: 'it', textos: it },
   { id: 'zh', nome: '中文', locale: 'zh-CN', textos: zh },
   { id: 'ja', nome: '日本語', locale: 'ja', textos: ja },
   { id: 'ru', nome: 'Русский', locale: 'ru', textos: ru },
+  { id: 'ar', nome: 'العربية', locale: 'ar', textos: ar },
 ];
 
 const CHAVE = 'domino.idioma';
@@ -35,7 +40,7 @@ function idiomaValido(id) {
 }
 
 // Idioma guardado; sem escolha guardada, o do navegador (português se não for
-// um dos oito).
+// um dos idiomas da lista).
 export function idiomaInicial() {
   try {
     const salvo = idiomaValido(localStorage.getItem(CHAVE));

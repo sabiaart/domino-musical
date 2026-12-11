@@ -135,7 +135,7 @@ button {
    metálico com faixa cinza foi retirado). */
 .note-name {
   font-weight: 900;
-  font-size: calc(var(--unit) * 0.44);
+  font-size: calc(var(--unit) * 0.38);
   line-height: 1;
   color: #fff;
   text-shadow:
@@ -482,7 +482,7 @@ input[type='text']:focus {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 14px 4px;
+  padding: 6px 14px 2px;
 }
 
 .players-bar {
@@ -702,7 +702,7 @@ input[type='text']:focus {
     var(--felt);
   border: 3px solid var(--felt-darker);
   box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
-  padding: 8px 4px;
+  padding: 3px 4px;
 }
 
 .board {
@@ -1266,7 +1266,7 @@ input[type='text']:focus {
 
   .board-scroll {
     margin: 2px 2px;
-    padding: 6px 2px;
+    padding: 2px 2px;
   }
 
   .game-footer {
@@ -1629,8 +1629,8 @@ input[type='text']:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--unit) * 0.84);
-  height: calc(var(--unit) * 0.84);
+  width: calc(var(--unit) * 0.72);
+  height: calc(var(--unit) * 0.72);
   flex: none;
   border-radius: 50%;
   /* Prata intenso com brilho: aro claro, halo em volta e luz por dentro. */
@@ -1795,7 +1795,7 @@ input[type='text']:focus {
 
 /* Com o sinal, o nome encolhe um pouco para caber no círculo (Sol♯, Sol♭). */
 .tile .note-name.com-sinal {
-  font-size: calc(var(--unit) * 0.36);
+  font-size: calc(var(--unit) * 0.31);
   letter-spacing: -0.02em;
 }
 
@@ -1857,12 +1857,12 @@ input[type='text']:focus {
    mesma linha, também no celular (pedido do Pedro). */
 .menu-extras {
   flex-wrap: nowrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .menu-extras .btn {
-  padding: 6px 9px;
-  font-size: 0.8rem;
+  padding: 5px 6px;
+  font-size: 0.76rem;
   white-space: nowrap;
 }
 
@@ -1872,7 +1872,7 @@ input[type='text']:focus {
   }
 
   .menu-extras .btn {
-    padding: 5px 7px;
+    padding: 4px 4px;
     font-size: 0.72rem;
   }
 }
@@ -2001,21 +2001,40 @@ input[type='text']:focus {
 }
 
 /* Escolhas de idioma e visual: pequenas e discretas (pedido do Pedro). */
+/* Com a mesma cara dos botões do menu (pedido do Pedro): borda fina clara,
+   fundo transparente, letra marfim em negrito do mesmo tamanho. */
 .idioma-escolha {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.75rem;
+  gap: 3px;
+  padding: 5px 5px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--ivory);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 .idioma-escolha select {
-  padding: 2px 4px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(0, 0, 0, 0.3);
+  padding: 0;
+  border: none;
+  background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
+}
+
+.idioma-escolha select:focus-visible {
+  outline: 1px solid var(--accent);
+}
+
+@media (max-width: 420px) {
+  .idioma-escolha {
+    padding: 4px 4px;
+    font-size: 0.72rem;
+  }
 }
 
 .idioma-escolha option {
@@ -2067,16 +2086,28 @@ input[type='text']:focus {
     var(--note-color, #888);
 }
 
-/* Idioma e visual numa linha, centralizados, abaixo de História, Como
-   praticar e Jogos salvos (pedido do Pedro; já estiveram no canto de cima). */
-.menu-cantos {
-  display: flex;
-  justify-content: center;
+/* Idioma e visual ficam na fila dos botões do menu (idioma primeiro, visual antes de Jogos salvos)
+   (pedido do Pedro; já estiveram no alto, nos dois cantos, e numa linha abaixo).
+   A fila quebra em duas linhas quando não cabe. */
+.menu-extras {
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 14px;
+  align-items: center;
+  /* A fila pode passar da largura da coluna do menu para caber numa linha. */
+  align-self: center;
+  width: max-content;
+  max-width: calc(100vw - 8px);
 }
 
 .menu-cantos .idioma-escolha {
   position: static;
+}
+
+/* Árabe: textos da direita para a esquerda no menu, nos painéis e no lobby.
+   A mesa e as peças não viram (Dó, Ré, Mi… continuam iguais). */
+:lang(ar) .menu,
+:lang(ar) .historia,
+:lang(ar) .lobby,
+:lang(ar) .turn-banner,
+:lang(ar) .round-result {
+  direction: rtl;
 }

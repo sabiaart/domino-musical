@@ -60,54 +60,52 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAb
       {!trimmed && <p className="menu-hint">{t('digiteNome')}</p>}
 
       <div className="menu-extras">
+        {/* Ordem da fila (pedido do Pedro): Idioma, História, Como praticar,
+            Visual, Jogos salvos. Idioma e visual ficam guardados no navegador. */}
+        <label className="idioma-escolha" title={t('idioma')}>
+          <span aria-hidden="true">🌐</span>
+          <select
+            value={idioma}
+            onChange={(e) => {
+              setIdioma(e.target.value);
+              e.target.blur();
+            }}
+            aria-label={t('idioma')}
+          >
+            {IDIOMAS.map((i) => (
+              <option key={i.id} value={i.id}>
+                {i.nome}
+              </option>
+            ))}
+          </select>
+        </label>
         <button type="button" className="btn ghost" onClick={() => setHistoria(true)}>
           {t('historiaBtn')}
         </button>
         <button type="button" className="btn ghost" onClick={() => setPraticar(true)}>
           {t('praticarBtn')}
         </button>
+        <label className="idioma-escolha" title={t('visualTitle')}>
+          <span aria-hidden="true">🎨</span>
+          <select
+            value={visual}
+            onChange={(e) => {
+              setVisual(e.target.value);
+              setVisualState(e.target.value);
+              e.target.blur();
+            }}
+            aria-label={t('visual')}
+          >
+            {VISUAIS.map((v) => (
+              <option key={v} value={v}>
+                {v === 'colorido' ? t('visualColorido') : t('visualEscuro')}
+              </option>
+            ))}
+          </select>
+        </label>
         <button type="button" className="btn ghost" onClick={() => setSalvos(true)}>
           {t('salvosBtn')}
         </button>
-      </div>
-      {/* Idioma e visual, numa linha abaixo de História, Como praticar e Jogos
-          salvos (pedido do Pedro). Ficam guardados no navegador. */}
-      <div className="menu-cantos">
-      <label className="idioma-escolha" title={t('idioma')}>
-        <span aria-hidden="true">🌐</span>
-        <select
-          value={idioma}
-          onChange={(e) => {
-            setIdioma(e.target.value);
-            e.target.blur();
-          }}
-          aria-label={t('idioma')}
-        >
-          {IDIOMAS.map((i) => (
-            <option key={i.id} value={i.id}>
-              {i.nome}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="idioma-escolha" title={t('visualTitle')}>
-        <span aria-hidden="true">🎨</span>
-        <select
-          value={visual}
-          onChange={(e) => {
-            setVisual(e.target.value);
-            setVisualState(e.target.value);
-            e.target.blur();
-          }}
-          aria-label={t('visual')}
-        >
-          {VISUAIS.map((v) => (
-            <option key={v} value={v}>
-              {v === 'colorido' ? t('visualColorido') : t('visualEscuro')}
-            </option>
-          ))}
-        </select>
-      </label>
       </div>
       {praticar && <Praticar onClose={() => setPraticar(false)} />}
       {salvos && <JogosSalvos onAbrir={onAbrirSalvo} onClose={() => setSalvos(false)} />}

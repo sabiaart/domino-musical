@@ -196,6 +196,9 @@ export default {
           jouer à partir de n’importe quel point.
         </li>
         <li>
+          <strong>Répétez sans arrêt.</strong> Activez le bouton <strong>∞</strong> (il devient doré) : le passage en cours, toute la table avec <strong>▶</strong> ou d’un domino jusqu’au bout avec les flèches, recommence tout seul après 1 seconde de silence, sans fin. Pour arrêter, touchez <strong>⏹</strong> ou désactivez le <strong>∞</strong>.
+        </li>
+        <li>
           <strong>Réglez le son.</strong> Dans le bouton <strong>Son</strong>, choisissez les{' '}
           <strong>Intervalles</strong>, l’<strong>Articulation</strong>,{' '}
           <strong>Note répétée</strong> ou <strong>Note liée</strong>, le{' '}

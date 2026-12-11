@@ -192,6 +192,9 @@ export default {
           もう一度聞けます。牌の上の矢印を使えば、好きなところから再生できます。
         </li>
         <li>
+          <strong>止めずに繰り返す。</strong> <strong>∞</strong> ボタンをオンにします（金色になります）。再生中の部分（<strong>▶</strong> でテーブル全体、または矢印で牌から端まで）が、1 秒の無音のあと自動的に最初から繰り返され、終わりません。止めるには <strong>⏹</strong> を押すか、<strong>∞</strong> をオフにします。
+        </li>
+        <li>
           <strong>音を調整する。</strong><strong>サウンド</strong>ボタンで、
           <strong>音程</strong>、<strong>アーティキュレーション</strong>、
           <strong>反復音</strong>か<strong>タイ</strong>、<strong>音色</strong>、

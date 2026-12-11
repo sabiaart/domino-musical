@@ -196,6 +196,9 @@ export default {
           para tocar desde cualquier punto.
         </li>
         <li>
+          <strong>Repite sin parar.</strong> Activa el botón <strong>∞</strong> (se vuelve dorado): el fragmento que esté sonando, la mesa entera con <strong>▶</strong> o de una ficha hasta el extremo con las flechas, vuelve a empezar solo tras 1 segundo de silencio, sin fin. Para parar, toca <strong>⏹</strong> o desactiva el <strong>∞</strong>.
+        </li>
+        <li>
           <strong>Ajusta el sonido.</strong> En el botón <strong>Sonido</strong>, elige los{' '}
           <strong>Intervalos</strong>, la <strong>Articulación</strong>,{' '}
           <strong>Nota repetida</strong> o <strong>Nota ligada</strong>, el{' '}

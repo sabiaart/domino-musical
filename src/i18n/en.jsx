@@ -195,6 +195,9 @@ export default {
           selected passage again. Use the arrows on the tiles to play from any point.
         </li>
         <li>
+          <strong>Repeat nonstop.</strong> Turn on the <strong>∞</strong> button (it turns gold): the passage that is playing, the whole table with <strong>▶</strong> or from a tile to the end with the arrows, starts over by itself after 1 second of silence, endlessly. To stop, tap <strong>⏹</strong> or turn <strong>∞</strong> off.
+        </li>
+        <li>
           <strong>Adjust the sound.</strong> In the <strong>Sound</strong> button, choose the{' '}
           <strong>Intervals</strong>, the <strong>Articulation</strong>,{' '}
           <strong>Repeated note</strong> or <strong>Tied note</strong>, the{' '}

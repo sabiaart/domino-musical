@@ -29,21 +29,22 @@ de trabalho e as decisões que não dá para deduzir do código.
   centralizado (`girarRect` no Board; remontar a cadeia na área de lado às vezes
   a partia; símbolos ⟲ ⟳ um pouco maiores que os dos outros botões); as letras ficam de pé e Horizontal/Vertical seguem a
   tela. O giro não fica salvo e volta a zero a cada partida nova, para a peça que abre o jogo (sempre uma carroça) nascer em pé (pedido do Pedro).
-- Botão "🎼 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de pauta musical, pedido do Pedro; já foi microfone) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos; nas dicas, começar pela escala
+- Botão "🎼 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de pauta musical, pedido do Pedro; já foi microfone) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos, repetir sem parar com o ∞ (pedido do Pedro); nas dicas, começar pela escala
   Natural e só depois passar às escalas com sustenidos e bemóis; ao fim, "Teclas no
   computador" explica o Espaço e o R; abaixo do título, o subtítulo em itálico
   "Um jogo e uma ferramenta para a prática do Solfejo"; texto combinado
   com o Pedro.
 - Idiomas (pedido do Pedro): português, inglês, espanhol, francês, alemão,
-  mandarim, japonês e russo, escolhidos no 🌐 do menu (abaixo de História etc.) e guardados no
+  italiano, mandarim, japonês, russo e árabe (o árabe da direita para a esquerda só
+  nos textos; a mesa não vira), escolhidos no 🌐 do menu (primeiro da fila dos botões, antes de História) e guardados no
   navegador (`domino.idioma`); sem escolha, segue o idioma do navegador. Textos em
   `src/i18n/` (um arquivo por idioma, mesmas chaves do `pt.jsx`; teste confere).
   As peças continuam com Dó, Ré, Mi… em todos os idiomas e a Voz canta as
   sílabas (escolha do Pedro). Mudou um texto em português: mudar também nos
-  outros sete. Mensagens que vêm do servidor multiplayer seguem em português.
+  outros nove. Mensagens que vêm do servidor multiplayer seguem em português.
 - Visual (pedido do Pedro): "Colorido" (padrão) ou "Escuro" (antes "Cinza e preto"): mesa cinza-escuro (#4a4d50; já foi #6a6d70),
   peças pretas e a cor da nota dentro do círculo; círculo prateado, nome branco,
-  bordas e divisória iguais ao colorido. Escolhido só no 🎨 do menu (ao lado do 🌐, numa linha abaixo de História/Como praticar/Jogos salvos;
+  bordas e divisória iguais ao colorido. Escolhido só no 🎨 do menu (na fila dos botões: 🌐, História, Como praticar, 🎨, Jogos salvos;
   saiu do painel de Som a pedido do Pedro); guardado no navegador (`domino.visual`, `src/ui/visual.js`,
   atributo `data-visual` no `<html>`).
 - Botões do menu (História, Como praticar, Jogos salvos) curtos e na mesma linha (pedido do Pedro).
@@ -56,7 +57,8 @@ de trabalho e as decisões que não dá para deduzir do código.
   marfim e aro dourado das jogáveis mais finos), a pedido do Pedro.
 - As peças da mesa se encostam, sem vão entre elas (`gap` 0 em `layoutChain`;
   antes ficava 10% da unidade), pedido do Pedro.
-- Nomes das notas nas peças maiores (0,44 da unidade), em branco puro com
+- Nomes das notas nas peças com 0,38 da unidade (já foi 0,44; diminuiu junto
+  com o círculo, que passou de 0,84 para 0,72 da unidade, pedido do Pedro), em branco puro com
   brilho (pedido do Pedro).
 - Cadeia que passa da área da mesa (comum no celular) não rola: a mesa inteira
   encolhe junto até caber (zoom para longe, `zoomParaCaber` no Board). As peças
