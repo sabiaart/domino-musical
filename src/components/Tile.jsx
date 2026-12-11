@@ -6,6 +6,7 @@ import { useContext } from 'react';
 import { NOTES, NOTE_COLORS, alteracao } from '../game/notes.js';
 import { ArmaduraContext } from './armaduraContext.js';
 import { playHoverNote } from '../ui/sound.js';
+import { useT } from '../i18n/index.jsx';
 
 const SINAIS = { 1: '♯', [-1]: '♭' };
 
@@ -68,9 +69,10 @@ export default function Tile({
     .join(' ');
 
   const armadura = useContext(ArmaduraContext);
+  const t = useT();
   const label = back
-    ? 'Peça virada'
-    : `Peça ${nomeNaArmadura(a, armadura)}-${nomeNaArmadura(b, armadura)}`;
+    ? t('pecaVirada')
+    : t('peca', nomeNaArmadura(a, armadura), nomeNaArmadura(b, armadura));
   const commonProps = {
     className: classes,
     style: { ...(unit ? { '--unit': `${unit}px` } : {}), ...style },

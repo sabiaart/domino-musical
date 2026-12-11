@@ -34,6 +34,13 @@ de trabalho e as decisões que não dá para deduzir do código.
   computador" explica o Espaço e o R; abaixo do título, o subtítulo em itálico
   "Um jogo e uma ferramenta para a prática do Solfejo"; texto combinado
   com o Pedro.
+- Idiomas (pedido do Pedro): português, inglês, espanhol, francês, alemão,
+  mandarim, japonês e russo, escolhidos no 🌐 do alto do menu e guardados no
+  navegador (`domino.idioma`); sem escolha, segue o idioma do navegador. Textos em
+  `src/i18n/` (um arquivo por idioma, mesmas chaves do `pt.jsx`; teste confere).
+  As peças continuam com Dó, Ré, Mi… em todos os idiomas e a Voz canta as
+  sílabas (escolha do Pedro). Mudou um texto em português: mudar também nos
+  outros sete. Mensagens que vêm do servidor multiplayer seguem em português.
 - Botões do menu (História, Como praticar, Jogos salvos) curtos e na mesma linha (pedido do Pedro).
 - Botão "📜 História do jogo" no menu abre um painel (`Historia.jsx`) com a origem do dominó, a das notas (Guido d'Arezzo) e curiosidades (pedido do Pedro).
 - Menu com o título "Dominó Musical" centralizado, sem o símbolo de colcheias, e o subtítulo "Solfejo Dominó" abaixo (pedido do Pedro).

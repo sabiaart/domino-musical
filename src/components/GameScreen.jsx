@@ -28,27 +28,23 @@ import {
 } from '../ui/sound.js';
 import { orientacoesPossiveis } from '../ui/layoutChain.js';
 import { useTileDrag } from '../hooks/useTileDrag.js';
+import { useT } from '../i18n/index.jsx';
 
 // Resultado do jogo num painel abaixo da mesa — sem cobrir o tabuleiro,
 // para dar para continuar tocando a cadeia inteira antes de seguir.
 function GameResult({ view, onNewMatch, onExit }) {
+  const t = useT();
   const { result, players, myIndex } = view;
   if (!result) return null;
 
   let title;
   if (result.reason === 'tie') {
-    title = 'Jogo fechado — empate!';
+    title = t('empate');
   } else if (result.winner === myIndex) {
-    title =
-      result.reason === 'domino'
-        ? 'Você bateu! 🎉'
-        : 'Jogo fechado — você venceu com menos peças! 🎉';
+    title = result.reason === 'domino' ? t('voceBateu') : t('voceVenceuMenos');
   } else {
-    const name = players[result.winner].name;
-    title =
-      result.reason === 'domino'
-        ? `${name} bateu.`
-        : `Jogo fechado — ${name} venceu com menos peças.`;
+    const name = t.nome(players[result.winner].name);
+    title = result.reason === 'domino' ? t('bateu', name) : t('venceuMenos', name);
   }
 
   return (
@@ -58,12 +54,10 @@ function GameResult({ view, onNewMatch, onExit }) {
         <ul className="result-list">
           {players.map((p, i) => (
             <li key={i} className={result.winner === i ? 'winner' : ''}>
-              {p.name}
-              {i === myIndex ? ' (você)' : ''}:{' '}
+              {t.nome(p.name)}
+              {i === myIndex ? t('voce') : ''}:{' '}
               <span className="result-hand">
-                {result.tilesLeft[i] === 0
-                  ? 'sem peças'
-                  : `${result.tilesLeft[i]} ${result.tilesLeft[i] === 1 ? 'peça' : 'peças'} na mão`}
+                {result.tilesLeft[i] === 0 ? t('semPecas') : t('pecasNaMao', result.tilesLeft[i])}
               </span>
             </li>
           ))}
@@ -72,13 +66,13 @@ function GameResult({ view, onNewMatch, onExit }) {
       <div className="overlay-actions">
         {onNewMatch ? (
           <button type="button" className="btn primary" onClick={onNewMatch}>
-            Novo jogo
+            {t('novoJogo')}
           </button>
         ) : (
-          <p className="waiting-host">Aguardando o anfitrião iniciar um novo jogo…</p>
+          <p className="waiting-host">{t('aguardandoNovoJogo')}</p>
         )}
         <button type="button" className="btn ghost" onClick={onExit}>
-          Voltar ao menu
+          {t('voltarMenu')}
         </button>
       </div>
     </section>
@@ -86,6 +80,7 @@ function GameResult({ view, onNewMatch, onExit }) {
 }
 
 export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUndo, onSave, onNewMatch, onExit }) {
+  const t = useT();
   const { players, myIndex, currentPlayer, phase, paused } = view;
   const myTurn = phase === 'playing' && currentPlayer === myIndex && !paused;
   const [soundOn, setSoundOn] = useState(() => !isMuted());
@@ -166,12 +161,12 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
 
   const avisoEmbaixo = !paused && phase === 'playing' && myTurn;
   const textoDoAvisoAlto = paused
-    ? `⏸ Jogo pausado — aguardando ${paused.name} reconectar (${paused.secondsLeft}s)`
+    ? t('pausado', paused.name, paused.secondsLeft)
     : phase === 'playing'
       ? myTurn
         ? ' ' // espaço que guarda a altura da linha
-        : `Vez de ${players[currentPlayer].name}…`
-      : 'Fim de jogo';
+        : t('vezDe', t.nome(players[currentPlayer].name))
+      : t('fimDeJogo');
 
   function toggleSound() {
     setMuted(soundOn);
@@ -226,7 +221,7 @@ export default function GameScreen({ view, onPlay, onDraw, onPass, onUndo, canUn
           role="status"
           style={{ visibility: avisoEmbaixo ? 'visible' : 'hidden' }}
         >
-          Sua vez!
+          {t('suaVez')}
         </div>
         {phase === 'gameEnd' && <GameResult view={view} onNewMatch={onNewMatch} onExit={onExit} />}
         <Hand

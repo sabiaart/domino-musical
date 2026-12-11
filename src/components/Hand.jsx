@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Tile from './Tile.jsx';
+import { useT } from '../i18n/index.jsx';
 
 // Mão do jogador. Duas formas de jogar uma peça destacada:
 // - duplo clique: joga sozinha (se encaixar nas duas pontas, sempre pergunta qual);
@@ -20,6 +21,7 @@ export default function Hand({
   onCancelOrient,
   giro = 0,
 }) {
+  const t = useT();
   const [choosing, setChoosing] = useState(null); // tileId aguardando escolha de ponta
   const [sentidoDe, setSentidoDe] = useState(null); // etapa "para que lado" aberta
   const pedidoRef = useRef({ pedido: null, n: 0 });
@@ -56,7 +58,7 @@ export default function Hand({
   // Cima e Baixo (pedido do Pedro).
   function escolhaDePosicao() {
     const VOLTA = ['up', 'right', 'down', 'left'];
-    const NOMES = { up: 'Para cima', down: 'Para baixo', left: 'Esquerda', right: 'Direita' };
+    const NOMES = { up: t('paraCima'), down: t('paraBaixo'), left: t('esquerda'), right: t('direita') };
     const SEGUNDO = { down: true, right: true };
     const ORDEM = ['left', 'right', 'down', 'up'];
     const itens = pendingOrient.options.map((o) => ({
@@ -64,8 +66,8 @@ export default function Hand({
       tela: VOLTA[(VOLTA.indexOf(o) + giro / 90) % 4],
     }));
     const grupos = [
-      { nome: 'Horizontal', itens: itens.filter((x) => x.tela === 'left' || x.tela === 'right') },
-      { nome: 'Vertical', itens: itens.filter((x) => x.tela === 'up' || x.tela === 'down') },
+      { nome: 'Horizontal', rotulo: t('horizontal'), itens: itens.filter((x) => x.tela === 'left' || x.tela === 'right') },
+      { nome: 'Vertical', rotulo: t('vertical'), itens: itens.filter((x) => x.tela === 'up' || x.tela === 'down') },
     ].filter((g) => g.itens.length > 0);
     const aberto =
       grupos.length === 1 ? grupos[0] : grupos.find((g) => sentidoDe === `${chave}:${g.nome}`);
@@ -77,7 +79,7 @@ export default function Hand({
       return <>{nome} {sinal}</>;
     };
     return (
-      <div className="side-chooser" role="group" aria-label="Escolha a posição">
+      <div className="side-chooser" role="group" aria-label={t('escolhaPosicao')}>
         {aberto
           ? [...aberto.itens]
               // Esquerda antes de Direita; Para baixo antes de Para cima (pedido do Pedro).
@@ -98,7 +100,7 @@ export default function Hand({
                 }
               >
                 {/* Ícone: um pequeno retângulo na própria posição (pedido do Pedro). */}
-                {g.nome}{' '}
+                {g.rotulo}{' '}
                 <span
                   className={`retangulo ${g.nome === 'Horizontal' ? 'deitado' : 'em-pe'}`}
                   aria-hidden="true"
@@ -128,12 +130,12 @@ export default function Hand({
             <div key={tile.id} className={`hand-slot ${draggingId === tile.id ? 'dragging' : ''}`}>
               {pendingOrient?.tileId === tile.id && noAviso(escolhaDePosicao())}
               {choosing === tile.id && noAviso(
-                <div className="side-chooser" role="group" aria-label="Escolha a ponta">
+                <div className="side-chooser" role="group" aria-label={t('escolhaPonta')}>
                   <button type="button" onClick={() => chooseSide(tile.id, 'left')}>
-                    Esquerda <span className="sinal">&lt;</span>
+                    {t('esquerda')} <span className="sinal">&lt;</span>
                   </button>
                   <button type="button" onClick={() => chooseSide(tile.id, 'right')}>
-                    Direita <span className="sinal">&gt;</span>
+                    {t('direita')} <span className="sinal">&gt;</span>
                   </button>
                 </div>
               )}
@@ -152,15 +154,15 @@ export default function Hand({
                       }
                     : undefined
                 }
-                title={isPlayable ? 'Arraste até a mesa ou dê dois cliques' : undefined}
+                title={isPlayable ? t('arrasteTitle') : undefined}
               />
             </div>
           );
         })}
-        {hand.length === 0 && <p className="hand-empty">Bati! 🎉</p>}
+        {hand.length === 0 && <p className="hand-empty">{t('bati')}</p>}
       </div>
       <p className="hand-hint" style={{ visibility: hasPlayable ? 'visible' : 'hidden' }}>
-        Arraste a peça até a ponta da mesa ou dê dois cliques para jogar.
+        {t('arrasteHint')}
       </p>
     </div>
   );

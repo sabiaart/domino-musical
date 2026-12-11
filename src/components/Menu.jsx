@@ -2,8 +2,10 @@ import { useState } from 'react';
 import Historia from './Historia.jsx';
 import Praticar from './Praticar.jsx';
 import JogosSalvos from './JogosSalvos.jsx';
+import { IDIOMAS, useIdioma } from '../i18n/index.jsx';
 
 export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAbrirSalvo }) {
+  const { t, idioma, setIdioma } = useIdioma();
   const [name, setName] = useState(initialName || '');
   const [historia, setHistoria] = useState(false);
   const [praticar, setPraticar] = useState(false);
@@ -13,59 +15,76 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAb
 
   return (
     <div className="menu">
-      <h1 className="logo">Dominó Musical</h1>
-      <p className="subtitulo">Solfejo Dominó</p>
-      <p className="menu-hint">
-        As peças usam as 7 notas: Dó, Ré, Mi, Fá, Sol, Lá, Si.
-      </p>
+      {/* Idioma dos textos (pedido do Pedro). Fica guardado no navegador. */}
+      <label className="idioma-escolha" title={t('idioma')}>
+        <span aria-hidden="true">🌐</span>
+        <select
+          value={idioma}
+          onChange={(e) => {
+            setIdioma(e.target.value);
+            e.target.blur();
+          }}
+          aria-label={t('idioma')}
+        >
+          {IDIOMAS.map((i) => (
+            <option key={i.id} value={i.id}>
+              {i.nome}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <h1 className="logo">{t('titulo')}</h1>
+      <p className="subtitulo">{t('subtitulo')}</p>
+      <p className="menu-hint">{t('notasHint')}</p>
 
       <label className="field">
-        Seu nome
+        {t('seuNome')}
         <input
           type="text"
           value={name}
           maxLength={16}
-          placeholder="Como quer ser chamado?"
+          placeholder={t('nomePlaceholder')}
           onChange={(e) => setName(e.target.value)}
         />
       </label>
 
       <section className="menu-card">
-        <h2>Contra o computador</h2>
+        <h2>{t('contraComputador')}</h2>
         <button
           type="button"
           className="btn primary big"
           disabled={!trimmed}
           onClick={() => onStartSingle(trimmed)}
         >
-          Jogar
+          {t('jogar')}
         </button>
       </section>
 
       <section className="menu-card">
-        <h2>Multiplayer online</h2>
-        <p className="menu-hint">2 a 4 jogadores — crie uma sala e compartilhe o código.</p>
+        <h2>{t('multiplayer')}</h2>
+        <p className="menu-hint">{t('multiHint')}</p>
         <button
           type="button"
           className="btn secondary big"
           disabled={!trimmed}
           onClick={() => onGoMultiplayer(trimmed)}
         >
-          Entrar no lobby
+          {t('entrarLobby')}
         </button>
       </section>
 
-      {!trimmed && <p className="menu-hint">Digite seu nome para começar.</p>}
+      {!trimmed && <p className="menu-hint">{t('digiteNome')}</p>}
 
       <div className="menu-extras">
         <button type="button" className="btn ghost" onClick={() => setHistoria(true)}>
-          📜 História do jogo
+          {t('historiaBtn')}
         </button>
         <button type="button" className="btn ghost" onClick={() => setPraticar(true)}>
-          🎼 Como praticar
+          {t('praticarBtn')}
         </button>
         <button type="button" className="btn ghost" onClick={() => setSalvos(true)}>
-          💾 Jogos salvos
+          {t('salvosBtn')}
         </button>
       </div>
       {praticar && <Praticar onClose={() => setPraticar(false)} />}

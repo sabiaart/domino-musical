@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import { IdiomaProvider } from './i18n/index.jsx';
 import { aplicarAjustesDeAbertura } from './ui/sound.js';
 import './styles/global.css';
 
@@ -10,6 +11,8 @@ aplicarAjustesDeAbertura();
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <IdiomaProvider>
+      <App />
+    </IdiomaProvider>
   </React.StrictMode>
 );

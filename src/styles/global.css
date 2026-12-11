@@ -1999,3 +1999,40 @@ input[type='text']:focus {
     font-size: 17px;
   }
 }
+
+/* Escolha do idioma: no canto de cima à direita da tela, pequena e discreta
+   (pedido do Pedro). */
+.idioma-escolha {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+}
+
+.idioma-escolha select {
+  padding: 2px 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.3);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.idioma-escolha option {
+  color: #111;
+}
+
+/* Títulos longos em outros idiomas: quebra equilibrada; em japonês, letra um
+   pouco menor para caber numa linha. */
+.logo {
+  text-wrap: balance;
+}
+
+:lang(ja) .logo {
+  font-size: 2.1rem;
+}

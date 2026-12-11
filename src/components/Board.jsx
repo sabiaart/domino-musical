@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Tile from './Tile.jsx';
+import { useT } from '../i18n/index.jsx';
 import { placedNoteOrder } from '../game/board.js';
 import {
   layoutChain,
@@ -112,6 +113,7 @@ export default function Board({
   giro = 0,
   onGirar,
 }) {
+  const t = useT();
   const areaRef = useRef(null);
   const [nivelZoom, setNivelZoom] = useState(0);
   const [arrasto, setArrasto] = useState({ x: 0, y: 0 });
@@ -406,19 +408,19 @@ export default function Board({
       <div className="chain-transport mesa-botoes">
         <div className="grupo" role="group" aria-label="Reprodução da cadeia">
           {player === 'tocando' ? (
-            <button type="button" onClick={pausar} aria-label="Pausar" title="Pausar (Espaço)">
+            <button type="button" onClick={pausar} aria-label={t('pausar')} title={t('pausarTitle')}>
               ⏸
             </button>
           ) : player === 'pausado' ? (
-            <button type="button" onClick={continuar} aria-label="Continuar" title="Continuar (Espaço)">
+            <button type="button" onClick={continuar} aria-label={t('continuar')} title={t('continuarTitle')}>
               ▶
             </button>
           ) : (
             <button
               type="button"
               onClick={() => tocarDesde(0, 'fim')}
-              aria-label="Tocar a mesa"
-              title="Tocar a mesa inteira (Espaço)"
+              aria-label={t('tocarMesa')}
+              title={t('tocarMesaTitle')}
             >
               ▶
             </button>
@@ -427,8 +429,8 @@ export default function Board({
             type="button"
             onClick={pararCadeia}
             disabled={!player}
-            aria-label="Parar"
-            title="Parar"
+            aria-label={t('parar')}
+            title={t('parar')}
           >
             ⏹
           </button>
@@ -437,8 +439,8 @@ export default function Board({
             type="button"
             className="repetir"
             onClick={() => tecladoRef.current('KeyR')}
-            aria-label="Repetir o último trecho"
-            title="Repetir o último trecho (tecla R)"
+            aria-label={t('repetir')}
+            title={t('repetirTitle')}
           >
             ◀◀
           </button>
@@ -448,12 +450,8 @@ export default function Board({
             className={`loop ${emLoop ? 'ligado' : ''}`}
             onClick={() => setEmLoop((v) => !v)}
             aria-pressed={emLoop}
-            aria-label={emLoop ? 'Desligar o loop' : 'Ligar o loop'}
-            title={
-              emLoop
-                ? 'Loop ligado: o trecho recomeça sozinho (clique para desligar)'
-                : 'Loop: repetir sem parar a mesa inteira ou o trecho tocado'
-            }
+            aria-label={emLoop ? t('loopDesligar') : t('loopLigar')}
+            title={emLoop ? t('loopLigadoTitle') : t('loopTitle')}
           >
             ∞
           </button>
@@ -463,26 +461,26 @@ export default function Board({
           <button
             type="button"
             onClick={() => onGirar(-90)}
-            aria-label="Girar a mesa para a esquerda"
-            title="Girar a mesa 90° para a esquerda"
+            aria-label={t('girarEsq')}
+            title={t('girarEsqTitle')}
           >
             ⟲
           </button>
           <button
             type="button"
             onClick={() => onGirar(90)}
-            aria-label="Girar a mesa para a direita"
-            title="Girar a mesa 90° para a direita"
+            aria-label={t('girarDir')}
+            title={t('girarDirTitle')}
           >
             ⟳
           </button>
         </div>
       )}
         <div className="grupo zoom-mesa" role="group" aria-label="Zoom da mesa">
-          <button type="button" onClick={() => mudarZoom(-1)} disabled={nivelZoom === 0} aria-label="Diminuir o zoom" title="Diminuir o zoom">
+          <button type="button" onClick={() => mudarZoom(-1)} disabled={nivelZoom === 0} aria-label={t('zoomMenos')} title={t('zoomMenos')}>
             −
           </button>
-          <button type="button" onClick={() => mudarZoom(1)} disabled={nivelZoom === ZOOMS.length - 1} aria-label="Aumentar o zoom" title="Aumentar o zoom">
+          <button type="button" onClick={() => mudarZoom(1)} disabled={nivelZoom === ZOOMS.length - 1} aria-label={t('zoomMais')} title={t('zoomMais')}>
             +
           </button>
         </div>
@@ -516,7 +514,7 @@ export default function Board({
               : { top: `${topo}px`, height: `${Math.max(height, unit * 2.4)}px` }
           }
         >
-          {board.length === 0 && <p className="board-empty">A mesa está vazia</p>}
+          {board.length === 0 && <p className="board-empty">{t('mesaVazia')}</p>}
           {layout.cells.map((cell, i) => {
             const r = rectsTela[i];
             const troca = cell.flipped !== inverteMetades(giro, cell.vertical);
@@ -546,8 +544,8 @@ export default function Board({
                     <button
                       key={sentido}
                       type="button"
-                      aria-label={`Tocar daqui até a ponta ${sentido === 'fim' ? 'final' : 'inicial'}`}
-                      title={`Tocar daqui até a ponta ${sentido === 'fim' ? 'final' : 'inicial'}`}
+                      aria-label={sentido === 'fim' ? t('tocarAteFinal') : t('tocarAteInicial')}
+                      title={sentido === 'fim' ? t('tocarAteFinal') : t('tocarAteInicial')}
                       onClick={() => tocarDesde(i, sentido)}
                     >
                       {icone}

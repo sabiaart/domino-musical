@@ -5,20 +5,32 @@ import GameScreen from './components/GameScreen.jsx';
 import { useSinglePlayerGame } from './hooks/useSinglePlayerGame.js';
 import { useMultiplayer } from './hooks/useMultiplayer.js';
 import { nomePadrao } from './game/salvos.js';
+import { useT } from './i18n/index.jsx';
 
 const NAME_KEY = 'domino.playerName';
 
 function SinglePlayer({ playerName, estadoSalvo, onExit }) {
+  const t = useT();
   const { view, actions, canUndo } = useSinglePlayerGame(playerName, estadoSalvo);
+  // Nome sugerido: data e hora (em português, o formato combinado com o Pedro).
+  const sugestao = () => {
+    if (t.idioma === 'pt') return nomePadrao();
+    const agora = new Date();
+    return t(
+      'nomeSalvo',
+      agora.toLocaleDateString(t.locale, { day: '2-digit', month: '2-digit' }),
+      agora.toLocaleTimeString(t.locale, { hour: '2-digit', minute: '2-digit' }),
+    );
+  };
   // Salvar: pede um nome (sugere data e hora) e guarda a partida no navegador.
   const salvar = () => {
-    const nome = window.prompt('Nome do jogo salvo:', nomePadrao());
+    const nome = window.prompt(t('salvarPrompt'), sugestao());
     if (nome === null) return;
     try {
       actions.save(nome);
-      window.alert('Jogo salvo. Para abrir de novo, use "Jogos salvos" no menu.');
+      window.alert(t('salvoOk'));
     } catch {
-      window.alert('Não foi possível salvar: o navegador está sem espaço.');
+      window.alert(t('salvarErro'));
     }
   };
   return (

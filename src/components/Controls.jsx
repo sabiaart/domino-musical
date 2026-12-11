@@ -1,26 +1,27 @@
 import { useState } from 'react';
 import { ARMADURAS } from '../game/notes.js';
+import { useT } from '../i18n/index.jsx';
 
 const MODOS = [
-  { id: 'pequenos', label: '1ª–4ª', hint: 'Intervalos de 1ª, 2ª, 3ª e 4ª, subindo ou descendo' },
-  { id: 'grandes', label: '5ª–8ª', hint: 'Intervalos de 5ª, 6ª, 7ª e 8ª, subindo ou descendo' },
-  { id: 'misto', label: 'Misto', hint: 'Mistura os dois grupos de intervalos' },
+  { id: 'pequenos', label: 'modoPequenos' },
+  { id: 'grandes', label: 'modoGrandes' },
+  { id: 'misto', label: 'modoMisto' },
 ];
 
 const ARTICULACOES = [
-  { id: 'staccato', label: 'Staccato', hint: 'Notas curtas e destacadas' },
-  { id: 'desligado', label: 'Desligado', hint: 'Notas pouco ligadas, com uma pequena separação' },
-  { id: 'legato', label: 'Legato', hint: 'Notas totalmente ligadas, emendando na seguinte' },
+  { id: 'staccato', label: 'staccato' },
+  { id: 'desligado', label: 'desligado' },
+  { id: 'legato', label: 'legato' },
 ];
 
 const TIMBRES = [
-  { id: 'madeiras', label: 'Clarinete' },
-  { id: 'violoncelo', label: 'Violoncelo' },
-  { id: 'harpa', label: 'Harpa celta' },
-  { id: 'orgao', label: 'Órgão de tubos' },
-  { id: 'pianoDigital', label: 'Piano digital' },
-  { id: 'voz', label: 'Voz (solfejo)' },
-  { id: 'multi', label: 'Multitimbre' },
+  { id: 'madeiras', label: 'timbreClarinete' },
+  { id: 'violoncelo', label: 'timbreVioloncelo' },
+  { id: 'harpa', label: 'timbreHarpa' },
+  { id: 'orgao', label: 'timbreOrgao' },
+  { id: 'pianoDigital', label: 'timbrePiano' },
+  { id: 'voz', label: 'timbreVoz' },
+  { id: 'multi', label: 'timbreMulti' },
 ];
 
 // Botões de ação: comprar (só sem jogada e com monte), passar (só sem jogada
@@ -55,14 +56,15 @@ export default function Controls({
   gapMin,
   gapMax,
 }) {
+  const t = useT();
   const [somAberto, setSomAberto] = useState(false);
   return (
     <div className="controls">
       <button type="button" className="btn primary" onClick={onDraw} disabled={!canDraw}>
-        Comprar
+        {t('comprar')}
       </button>
       <button type="button" className="btn warning" onClick={onPass} disabled={!canPass}>
-        Passar
+        {t('passar')}
       </button>
       {onUndo && (
         <button
@@ -70,9 +72,9 @@ export default function Controls({
           className="btn warning voltar-jogada"
           onClick={onUndo}
           disabled={!canUndo}
-          title="Desfaz a sua última jogada (e a resposta do computador)"
+          title={t('voltarJogadaTitle')}
         >
-          ↶ Voltar
+          {t('voltarJogada')}
         </button>
       )}
       <button
@@ -80,14 +82,14 @@ export default function Controls({
         className={`sound-toggle ${somAberto ? 'selected' : ''}`}
         aria-expanded={somAberto}
         onClick={() => setSomAberto(!somAberto)}
-        title="Intervalos, articulação, timbre e velocidade"
+        title={t('somTitle')}
       >
-        🎚 Som
+        {t('som')}
       </button>
       {somAberto && (
-        <div className="sound-panel" role="group" aria-label="Ajustes de som">
-          <div className="interval-modes" role="radiogroup" aria-label="Intervalos entre as notas">
-            <span className="interval-label">Intervalos</span>
+        <div className="sound-panel" role="group" aria-label={t('ajustesSom')}>
+          <div className="interval-modes" role="radiogroup" aria-label={t('intervalosAria')}>
+            <span className="interval-label">{t('intervalos')}</span>
             {MODOS.map((m) => (
               <button
                 key={m.id}
@@ -96,14 +98,14 @@ export default function Controls({
                 aria-checked={intervalMode === m.id}
                 className={intervalMode === m.id ? 'selected' : ''}
                 onClick={() => onIntervalMode(m.id)}
-                title={m.hint}
+                title={t(m.label + 'Hint')}
               >
-                {m.label}
+                {t(m.label)}
               </button>
             ))}
           </div>
-          <div className="interval-modes" role="radiogroup" aria-label="Articulação das notas">
-            <span className="interval-label">Articulação</span>
+          <div className="interval-modes" role="radiogroup" aria-label={t('articulacaoAria')}>
+            <span className="interval-label">{t('articulacao')}</span>
             {ARTICULACOES.map((a) => (
               <button
                 key={a.id}
@@ -112,16 +114,16 @@ export default function Controls({
                 aria-checked={articulation === a.id}
                 className={articulation === a.id ? 'selected' : ''}
                 onClick={() => onArticulation(a.id)}
-                title={a.hint}
+                title={t(a.label + 'Hint')}
               >
-                {a.label}
+                {t(a.label)}
               </button>
             ))}
           </div>
-          <div className="interval-modes" role="radiogroup" aria-label="Notas repetidas">
+          <div className="interval-modes" role="radiogroup" aria-label={t('repetidasAria')}>
             {[
-              { id: false, label: 'Nota repetida', hint: 'A nota repetida soa de novo a cada vez' },
-              { id: true, label: 'Nota ligada', hint: 'A nota repetida fica soando, ligada, por todos os tempos' },
+              { id: false, label: 'notaRepetida' },
+              { id: true, label: 'notaLigada' },
             ].map((o) => (
               <button
                 key={o.label}
@@ -130,14 +132,14 @@ export default function Controls({
                 aria-checked={ligarRepetidas === o.id}
                 className={ligarRepetidas === o.id ? 'selected' : ''}
                 onClick={() => onLigarRepetidas(o.id)}
-                title={o.hint}
+                title={t(o.label + 'Hint')}
               >
-                {o.label}
+                {t(o.label)}
               </button>
             ))}
           </div>
-          <label className="interval-modes" title="Família de instrumentos das notas">
-            <span className="interval-label">Timbre</span>
+          <label className="interval-modes" title={t('timbreTitle')}>
+            <span className="interval-label">{t('timbre')}</span>
             <select
               className="timbre-select"
               value={timbre}
@@ -147,15 +149,15 @@ export default function Controls({
                 e.target.blur();
               }}
             >
-              {TIMBRES.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.label}
+              {TIMBRES.map((tb) => (
+                <option key={tb.id} value={tb.id}>
+                  {t(tb.label)}
                 </option>
               ))}
             </select>
           </label>
-          <label className="interval-modes" title="Escala natural ou com sustenidos ou bemóis">
-            <span className="interval-label">Escala</span>
+          <label className="interval-modes" title={t('escalaTitle')}>
+            <span className="interval-label">{t('escala')}</span>
             <select
               className="timbre-select"
               value={armadura}
@@ -166,13 +168,13 @@ export default function Controls({
             >
               {ARMADURAS.map((a) => (
                 <option key={a.id} value={a.id}>
-                  {a.label}
+                  {a.id === 'natural' ? t('natural') : a.label}
                 </option>
               ))}
             </select>
           </label>
-          <label className="speed-control" title="Tempo entre as notas ao tocar a cadeia">
-            <span className="interval-label">Velocidade</span>
+          <label className="speed-control" title={t('velocidadeTitle')}>
+            <span className="interval-label">{t('velocidade')}</span>
             <input
               type="range"
               min={gapMin}
@@ -180,9 +182,9 @@ export default function Controls({
               step={0.05}
               value={chainGap}
               onChange={(e) => onChainGap(parseFloat(e.target.value))}
-              aria-label="Tempo entre as notas, em segundos"
+              aria-label={t('velocidadeAria')}
             />
-            <span className="speed-value">{String(Number(chainGap.toFixed(2))).replace('.', ',')} s</span>
+            <span className="speed-value">{t.numero(chainGap)} s</span>
           </label>
         </div>
       )}
@@ -191,8 +193,8 @@ export default function Controls({
           type="button"
           className="mute-toggle"
           onClick={onToggleSound}
-          title={soundOn ? 'Silenciar notas' : 'Ativar notas'}
-          aria-label={soundOn ? 'Silenciar notas' : 'Ativar notas'}
+          title={soundOn ? t('silenciar') : t('ativar')}
+          aria-label={soundOn ? t('silenciar') : t('ativar')}
         >
           {soundOn ? '🔊' : '🔇'}
         </button>
@@ -203,8 +205,8 @@ export default function Controls({
           step={1}
           value={Math.round(volume * 100)}
           onChange={(e) => onVolume(parseInt(e.target.value, 10) / 100)}
-          aria-label="Volume"
-          title="Volume"
+          aria-label={t('volume')}
+          title={t('volume')}
         />
         <span className="speed-value">{Math.round(volume * 100)}%</span>
       </div>
@@ -213,13 +215,13 @@ export default function Controls({
           type="button"
           className="btn ghost salvar-jogo"
           onClick={onSave}
-          title="Guarda o jogo para continuar depois (lista em Jogos salvos, no menu)"
+          title={t('salvarTitle')}
         >
-          💾 Salvar
+          {t('salvar')}
         </button>
       )}
       <button type="button" className="btn ghost" onClick={onExit}>
-        Sair
+        {t('sair')}
       </button>
     </div>
   );

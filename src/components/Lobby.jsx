@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { isMultiplayerConfigured } from '../net/socket.js';
+import { useT } from '../i18n/index.jsx';
 
 // Lobby multiplayer: criar sala, entrar por código e sala de espera.
 export default function Lobby({ connected, room, isHost, error, closedReason, actions, onBack }) {
+  const t = useT();
   const [code, setCode] = useState('');
   const [copied, setCopied] = useState(false);
   const serverAvailable = isMultiplayerConfigured();
@@ -22,31 +24,28 @@ export default function Lobby({ connected, room, isHost, error, closedReason, ac
       <div className="lobby">
         <h1>Multiplayer</h1>
         {!serverAvailable && (
-          <p className="error">
-            O servidor multiplayer ainda não está publicado neste site. Jogue contra o
-            computador, ou rode o jogo localmente com <code>npm run server</code>.
-          </p>
+          <p className="error">{t('servidorAusente')}</p>
         )}
-        {serverAvailable && !connected && <p className="lobby-status">Conectando ao servidor…</p>}
+        {serverAvailable && !connected && <p className="lobby-status">{t('conectando')}</p>}
         {closedReason && <p className="error">{closedReason}</p>}
         {error && <p className="error">{error}</p>}
 
         <section className="menu-card">
-          <h2>Criar sala</h2>
-          <p className="menu-hint">Você recebe um código para compartilhar com os amigos.</p>
+          <h2>{t('criarSala')}</h2>
+          <p className="menu-hint">{t('criarSalaHint')}</p>
           <button type="button" className="btn primary big" disabled={!connected} onClick={actions.createRoom}>
-            Criar sala
+            {t('criarSala')}
           </button>
         </section>
 
         <section className="menu-card">
-          <h2>Entrar em uma sala</h2>
+          <h2>{t('entrarSala')}</h2>
           <div className="join-row">
             <input
               type="text"
               value={code}
               maxLength={6}
-              placeholder="CÓDIGO"
+              placeholder={t('codigo')}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               onKeyDown={(e) => e.key === 'Enter' && code.trim() && actions.joinRoom(code.trim())}
             />
@@ -56,13 +55,13 @@ export default function Lobby({ connected, room, isHost, error, closedReason, ac
               disabled={!connected || code.trim().length < 4}
               onClick={() => actions.joinRoom(code.trim())}
             >
-              Entrar
+              {t('entrar')}
             </button>
           </div>
         </section>
 
         <button type="button" className="btn ghost" onClick={onBack}>
-          ← Voltar ao menu
+          {t('voltarMenuSeta')}
         </button>
       </div>
     );
@@ -70,10 +69,10 @@ export default function Lobby({ connected, room, isHost, error, closedReason, ac
 
   return (
     <div className="lobby">
-      <h1>Sala de espera</h1>
-      <div className="room-code" onClick={copyCode} role="button" tabIndex={0} title="Clique para copiar">
+      <h1>{t('salaEspera')}</h1>
+      <div className="room-code" onClick={copyCode} role="button" tabIndex={0} title={t('cliqueCopiar')}>
         <span className="room-code-value">{room.code}</span>
-        <span className="room-code-hint">{copied ? 'Copiado! ✓' : 'Clique para copiar'}</span>
+        <span className="room-code-hint">{copied ? t('copiado') : t('cliqueCopiar')}</span>
       </div>
 
       {error && <p className="error">{error}</p>}
@@ -83,11 +82,11 @@ export default function Lobby({ connected, room, isHost, error, closedReason, ac
           <li key={p.id} className={p.connected ? '' : 'offline'}>
             {p.name}
             {p.id === room.hostId && ' 👑'}
-            {!p.connected && ' (desconectado)'}
+            {!p.connected && t('desconectado')}
           </li>
         ))}
         {room.players.length < 4 && (
-          <li className="player-slot">aguardando jogadores… ({room.players.length}/4)</li>
+          <li className="player-slot">{t('aguardandoJogadores', room.players.length)}</li>
         )}
       </ul>
 
@@ -98,10 +97,10 @@ export default function Lobby({ connected, room, isHost, error, closedReason, ac
           disabled={room.players.length < 2}
           onClick={actions.startGame}
         >
-          {room.players.length < 2 ? 'Aguardando mais jogadores…' : 'Iniciar partida'}
+          {room.players.length < 2 ? t('aguardandoMais') : t('iniciarPartida')}
         </button>
       ) : (
-        <p className="lobby-status">Aguardando o anfitrião iniciar a partida…</p>
+        <p className="lobby-status">{t('aguardandoAnfitriao')}</p>
       )}
 
       <button
@@ -112,7 +111,7 @@ export default function Lobby({ connected, room, isHost, error, closedReason, ac
           onBack();
         }}
       >
-        Sair da sala
+        {t('sairSala')}
       </button>
     </div>
   );
