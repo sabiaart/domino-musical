@@ -77,7 +77,7 @@ const FAIXA_ESCOLHA_PX = 46;
 
 // Zoom da mesa pelos botões − e + (pedido do Pedro). Ampliada, a mesa pode
 // ser arrastada com o dedo ou o mouse.
-const ZOOMS = [1, 1.3, 1.7, 2.2];
+const ZOOMS = [1, 1.25, 1.5, 1.85, 2.2, 2.6];
 
 // Silêncio antes da repetição pela tecla R.
 const SILENCIO_ANTES_DA_REPETICAO_MS = 1000;
@@ -146,9 +146,10 @@ export default function Board({
   }, [seed]);
   const [area, setArea] = useState({ largura: 0, altura: 0 });
 
-  // Faixa livre no alto da mesa, da altura dos botões ▶ ⏹ ◀◀ e ⟲ ⟳: as peças
-  // não entram nela, então os botões nunca cobrem peça nenhuma (pedido do
-  // Pedro). Medida na tela, porque o tamanho dos botões muda no celular.
+  // Faixa livre no lado direito da mesa, da largura da coluna de botões: as
+  // peças não entram nela, então os botões nunca cobrem peça nenhuma (pedido
+  // do Pedro). Medida na tela, porque o tamanho dos botões muda no celular.
+  // (topo fica 0; já foi uma faixa no alto, quando os botões ficavam em fila.)
   const [topo, setTopo] = useState(0);
   const medir = () => {
     const el = areaRef.current;
@@ -156,11 +157,17 @@ export default function Board({
     const cs = getComputedStyle(el);
     const largura = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const alturaUtil = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const inicio = el.getBoundingClientRect().top + el.clientTop + parseFloat(cs.paddingTop);
-    const botoes = el.parentElement?.querySelector('.chain-transport');
-    const faixaTopo = botoes ? Math.max(0, botoes.getBoundingClientRect().bottom - inicio + 4) : 0;
-    setTopo(faixaTopo);
-    setArea({ largura, altura: Math.max(0, alturaUtil - FAIXA_ESCOLHA_PX - faixaTopo) });
+    const fimDireito =
+      el.getBoundingClientRect().right - el.clientLeft - parseFloat(cs.paddingRight);
+    const botoes = el.parentElement?.querySelector('.mesa-botoes');
+    const faixaDireita = botoes
+      ? clamp(fimDireito - botoes.getBoundingClientRect().left + 4, 0, 80)
+      : 0;
+    setTopo(0);
+    setArea({
+      largura: Math.max(0, largura - faixaDireita),
+      altura: Math.max(0, alturaUtil - FAIXA_ESCOLHA_PX),
+    });
   };
   const medirRef = useRef(medir);
   medirRef.current = medir;
@@ -221,6 +228,12 @@ export default function Board({
   const [tocando, setTocando] = useState(null); // id da peça soando
   const [player, setPlayer] = useState(null); // null | 'tocando' | 'pausado'
   const seqRef = useRef(null); // { notas, donos, idx, timer }
+  // Loop (pedido do Pedro): ligado, o trecho que estiver tocando (a mesa
+  // inteira ou de uma peça até a ponta) recomeça sozinho ao terminar, depois
+  // de 1 s de silêncio, até apertar o ⏹ ou desligar o loop.
+  const [emLoop, setEmLoop] = useState(false);
+  const emLoopRef = useRef(false);
+  emLoopRef.current = emLoop;
 
   const pararCadeia = () => {
     if (seqRef.current) clearTimeout(seqRef.current.timer);
@@ -234,6 +247,14 @@ export default function Board({
     const seq = seqRef.current;
     if (!seq) return;
     if (seq.idx >= seq.notas.length) {
+      if (emLoopRef.current && seq.notas.length > 0) {
+        seq.idx = 0;
+        seq.planos = [];
+        resetMelody();
+        setTocando(null);
+        seq.timer = setTimeout(passo, SILENCIO_ANTES_DA_REPETICAO_MS);
+        return;
+      }
       pararCadeia();
       return;
     }
@@ -377,10 +398,13 @@ export default function Board({
 
   return (
     <div className="board-area">
-      {/* Play, pause e stop, sempre à mão no canto superior esquerdo da mesa.
-          Parado, o play toca a mesa inteira desde a primeira ponta (como o Espaço). */}
+      {/* Botões da mesa numa coluna só, no lado direito, à mesma distância uns
+          dos outros (pedido do Pedro): tocar/pausar, parar, repetir, girar e
+          zoom. Parado, o play toca a mesa inteira desde a primeira ponta (como
+          o Espaço). */}
       {board.length > 0 && (
-        <div className="chain-transport" role="group" aria-label="Reprodução da cadeia">
+      <div className="chain-transport mesa-botoes">
+        <div className="grupo" role="group" aria-label="Reprodução da cadeia">
           {player === 'tocando' ? (
             <button type="button" onClick={pausar} aria-label="Pausar" title="Pausar (Espaço)">
               ⏸
@@ -418,14 +442,24 @@ export default function Board({
           >
             ◀◀
           </button>
+          {/* Loop infinito (símbolo ∞, fácil de achar): repete sem parar o trecho que estiver tocando. */}
+          <button
+            type="button"
+            className={`loop ${emLoop ? 'ligado' : ''}`}
+            onClick={() => setEmLoop((v) => !v)}
+            aria-pressed={emLoop}
+            aria-label={emLoop ? 'Desligar o loop' : 'Ligar o loop'}
+            title={
+              emLoop
+                ? 'Loop ligado: o trecho recomeça sozinho (clique para desligar)'
+                : 'Loop: repetir sem parar a mesa inteira ou o trecho tocado'
+            }
+          >
+            ∞
+          </button>
         </div>
-      )}
-      {/* Escolhas da jogada (ponta, posição): embaixo da mesa, no meio, numa
-          faixa onde as peças não entram (a mão as coloca aqui). */}
-      <div id="escolha-jogada" className="escolha-jogada" />
-      {/* Girar a mesa: no canto superior direito (pedido do Pedro). */}
-      {board.length > 0 && onGirar && (
-        <div className="chain-transport giro" role="group" aria-label="Girar a mesa">
+      {onGirar && (
+        <div className="grupo giro" role="group" aria-label="Girar a mesa">
           <button
             type="button"
             onClick={() => onGirar(-90)}
@@ -444,8 +478,7 @@ export default function Board({
           </button>
         </div>
       )}
-      {board.length > 0 && (
-        <div className="chain-transport zoom-mesa" role="group" aria-label="Zoom da mesa">
+        <div className="grupo zoom-mesa" role="group" aria-label="Zoom da mesa">
           <button type="button" onClick={() => mudarZoom(-1)} disabled={nivelZoom === 0} aria-label="Diminuir o zoom" title="Diminuir o zoom">
             −
           </button>
@@ -453,7 +486,11 @@ export default function Board({
             +
           </button>
         </div>
+      </div>
       )}
+      {/* Escolhas da jogada (ponta, posição): embaixo da mesa, no meio, numa
+          faixa onde as peças não entram (a mão as coloca aqui). */}
+      <div id="escolha-jogada" className="escolha-jogada" />
       <div
         className={`board-scroll ${ampliacao > 1 ? 'ampliada' : ''}`}
         ref={areaRef}

@@ -24,7 +24,7 @@ de trabalho e as decisões que não dá para deduzir do código.
 - O computador joga uma peça válida por sorteio (sem níveis de dificuldade),
   esperando 5 s antes de jogar.
 - Carroça liga sempre pelo meio e a cadeia nunca vira nela.
-- Botões ⟲ ⟳ (canto superior direito da mesa, pedido do Pedro; já estiveram no inferior) giram o desenho da mesa 90°, só na tela: a
+- Botões ⟲ ⟳ (na coluna de botões à direita da mesa, pedido do Pedro; já estiveram no canto superior direito e no inferior) giram o desenho da mesa 90°, só na tela: a
   cadeia é montada sempre na mesa sem giro e o desenho pronto é girado e
   centralizado (`girarRect` no Board; remontar a cadeia na área de lado às vezes
   a partia; símbolos ⟲ ⟳ um pouco maiores que os dos outros botões); as letras ficam de pé e Horizontal/Vertical seguem a
@@ -68,7 +68,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   entre em pé e deitada).
 - Horizontal/Vertical: a posição vale se ainda guarda lugar para uma carroça
   adiante; antes exigia reserva maior e a opção sumia no começo do jogo.
-- Zoom da mesa nos botões − e + (canto inferior direito), até 2,2x, arrastando
+- Zoom da mesa nos botões − e + (no fim da coluna de botões à direita), em 6 níveis (1; 1,25; 1,5; 1,85; 2,2; 2,6x; pedido do Pedro), arrastando
   a mesa ampliada; volta ao normal a cada partida. A mesa não tem barra de
   rolagem (pedido do Pedro). Mesa mais comprida: margens laterais de 4 px no
   computador e 2 px no celular em pé (antes 12 e 8); mais alta também, com
@@ -132,10 +132,13 @@ de trabalho e as decisões que não dá para deduzir do código.
   A altura muda meio tom, e as peças mostram o ♯ ou o ♭ junto do nome (pedido
   do Pedro; `ArmaduraContext`). A Voz canta só a sílaba. A lista se chama "Escala" na tela (pedido do Pedro). Nela aparecem só "Natural", "1♯"… "7♯" e "1♭"… "7♭", sem o nome da tonalidade (pedido do Pedro). Fica salva (`domino.armadura`); vale na próxima nota.
 - Pausar ou parar deixa a nota em curso terminar, para evitar estalo.
-- Botões ▶/⏸, ⏹ e ◀◀ (antes "R"; trocado pelo símbolo de voltar dos aparelhos de som, a pedido do Pedro) sempre visíveis no canto superior esquerdo da mesa (pedido do
-  Pedro; já estiveram duas vezes no inferior esquerdo); parado, o ▶ toca a mesa inteira, como o Espaço. No celular são menores
-  e mais discretos (24 px em vez de 34). O botão R repete o último trecho como a
+- Botões ▶/⏸, ⏹ e ◀◀ (antes "R"; trocado pelo símbolo de voltar dos aparelhos de som, a pedido do Pedro) sempre visíveis numa coluna só no lado direito da mesa, com ⟲ ⟳ e − + abaixo, todos à mesma distância (`.mesa-botoes`; pedido do
+  Pedro; já estiveram em fila no alto à direita, no canto superior esquerdo e duas vezes no inferior esquerdo); parado, o ▶ toca a mesa inteira, como o Espaço. Botões de 28 px no computador e 22 px no celular (pedido do Pedro: um pouco menores). O botão R repete o último trecho como a
   tecla R; antes só aparecia em telas de toque, hoje aparece também no computador.
+- Botão ∞ (loop infinito; antes 🔁, difícil de reconhecer; na coluna logo depois do ◀◀; pedido do Pedro): ligado, fica
+  dourado e o trecho que estiver tocando (a mesa inteira pelo ▶ ou de uma peça
+  até a ponta pelas setas) recomeça sozinho depois de 1 s de silêncio, sem fim,
+  até o ⏹ ou desligar o loop. Não fica salvo.
 - Teclado: Espaço pausa/continua a cadeia e, parada, toca a mesa inteira desde
   a primeira ponta. R repete do começo o último trecho tocado, depois de 1 s de
   silêncio (os dois toques no Espaço foram trocados pelo R a pedido do Pedro).
@@ -178,8 +181,9 @@ de trabalho e as decisões que não dá para deduzir do código.
   que a cadeia nunca ocupa (`FAIXA_ESCOLHA_PX`), para não tapar peça nenhuma.
   Pedido do Pedro; já estiveram no meio da mesa, acima da peça da mão, ao lado
   e abaixo do "Sua vez!" e no alto da mesa.
-- No alto da mesa há uma faixa livre da altura dos botões ▶ ⏹ ◀◀ e ⟲ ⟳, medida na
-  tela: as peças não entram nela e os botões nunca cobrem peça (pedido do Pedro).
+- No lado direito da mesa há uma faixa livre da largura da coluna de botões, medida na
+  tela: as peças não entram nela e os botões nunca cobrem peça (pedido do Pedro;
+  antes era uma faixa no alto, quando os botões ficavam em fila).
 - O painel de Som fica preso logo acima dos botões (no tablet cobria a fila de
   cima); no celular deitado continua preso à coluna da direita.
 

@@ -1906,3 +1906,96 @@ input[type='text']:focus {
 .game-screen.ended .controls > .btn.salvar-jogo {
   display: inline-block;
 }
+
+/* Botões da mesa numa coluna só, no lado direito, à mesma distância uns dos
+   outros e um pouco menores (pedido do Pedro). A mesa guarda uma faixa à
+   direita para as peças não ficarem por baixo (medida no Board). */
+.chain-transport.mesa-botoes {
+  top: 14px;
+  left: auto;
+  right: 26px;
+  flex-direction: column;
+  gap: 7px;
+  padding: 5px;
+}
+
+.mesa-botoes .grupo {
+  display: contents;
+}
+
+.mesa-botoes button {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+}
+
+.mesa-botoes .giro button {
+  font-size: 17px;
+}
+
+.mesa-botoes .zoom-mesa button {
+  font-size: 17px;
+}
+
+@media (max-width: 640px) {
+  .chain-transport.mesa-botoes {
+    top: 10px;
+    right: 8px;
+    gap: 5px;
+    padding: 3px;
+  }
+
+  .mesa-botoes button {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  .mesa-botoes .giro button,
+  .mesa-botoes .zoom-mesa button {
+    font-size: 14px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .chain-transport.mesa-botoes {
+    top: 6px;
+    right: 6px;
+    gap: 4px;
+    padding: 3px;
+  }
+
+  .mesa-botoes button {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  .mesa-botoes .giro button,
+  .mesa-botoes .zoom-mesa button {
+    font-size: 14px;
+  }
+}
+
+/* Botão de loop: símbolo ∞ (loop infinito), aceso em dourado quando ligado
+   (pedido do Pedro). */
+.mesa-botoes .loop {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.mesa-botoes .loop.ligado {
+  background: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 0 8px rgba(240, 180, 41, 0.7);
+}
+
+@media (max-width: 640px) {
+  .mesa-botoes .loop {
+    font-size: 17px;
+  }
+}
