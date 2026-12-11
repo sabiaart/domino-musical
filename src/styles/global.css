@@ -2088,17 +2088,6 @@ input[type='text']:focus {
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
 }
 
-/* No escuro, círculo e nome um pouco menores (pedido do Pedro). */
-[data-visual='escuro'] .tile .note-name {
-  width: calc(var(--unit) * 0.64);
-  height: calc(var(--unit) * 0.64);
-  font-size: calc(var(--unit) * 0.34);
-}
-
-[data-visual='escuro'] .tile .note-name.com-sinal {
-  font-size: calc(var(--unit) * 0.28);
-}
-
 [data-visual='escuro'] .tile .note-name {
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.12)),

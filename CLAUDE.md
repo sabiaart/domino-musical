@@ -45,7 +45,8 @@ de trabalho e as decisões que não dá para deduzir do código.
 - Visual (pedido do Pedro): "Colorido" (padrão) ou "Escuro" (antes "Cinza e preto"): mesa cinza-escuro (#4a4d50; já foi #6a6d70),
   peças pretas e a cor da nota dentro do círculo; círculo prateado, nome branco,
   bordas iguais ao colorido; divisória com a mesma cor sólida (#8f8a80) nos dois
-  visuais; círculo e nome um pouco menores que no colorido (0,64 e 0,34 da unidade). Escolhido no 🎨 do menu (na fila dos botões: 🌐, História, Como praticar, 🎨, Jogos salvos)
+  visuais; círculo e nome exatamente do mesmo tamanho do colorido (já foram menores no
+  escuro; pedido do Pedro). Escolhido no 🎨 do menu (na fila dos botões: 🌐, História, Como praticar, 🎨, Jogos salvos)
   e também em Som → Visual (saiu e voltou ao painel de Som, pedidos do Pedro); guardado no navegador (`domino.visual`, `src/ui/visual.js`,
   atributo `data-visual` no `<html>`).
 - Botões do menu (História, Como praticar, Jogos salvos) curtos e na mesma linha (pedido do Pedro).
