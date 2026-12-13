@@ -119,10 +119,6 @@ export default {
   parar: 'Parar',
   repetir: 'Repetir o último trecho',
   repetirTitle: 'Repetir o último trecho (tecla R)',
-  loopLigar: 'Ligar o loop',
-  loopDesligar: 'Desligar o loop',
-  loopTitle: 'Loop: repetir sem parar a mesa inteira ou o trecho tocado',
-  loopLigadoTitle: 'Loop ligado: o trecho recomeça sozinho (clique para desligar)',
   girarEsq: 'Girar a mesa para a esquerda',
   girarEsqTitle: 'Girar a mesa 90° para a esquerda',
   girarDir: 'Girar a mesa para a direita',
@@ -192,16 +188,6 @@ export default {
           Use o <strong>▶</strong> para tocar. Use o <strong>◀◀</strong> para ouvir de novo o
           último trecho selecionado. Use as setas sobre as peças para tocar a partir de
           qualquer ponto.
-        </li>
-        <li>
-          <strong>Repita sem parar com o loop.</strong>
-          <ul>
-            <li>Toque no <strong>∞</strong> para ligar o loop (ele fica dourado).</li>
-            <li>Para a mesa inteira, toque no <strong>▶</strong>.</li>
-            <li>Para tocar de uma peça até uma ponta, toque na seta dessa peça.</li>
-            <li>Para tocar o loop de um trecho, toque na seta da peça onde o trecho começa e, enquanto ele toca, na seta da peça onde ele termina. As duas ficam com um contorno dourado.</li>
-            <li>O trecho recomeça sozinho depois de 3 segundos de silêncio. Para parar, toque no <strong>⏹</strong> ou desligue o <strong>∞</strong>.</li>
-          </ul>
         </li>
         <li>
           <strong>Ajuste o som.</strong> No botão <strong>Som</strong>, escolha os{' '}

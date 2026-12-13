@@ -82,8 +82,6 @@ const ZOOMS = [1, 1.25, 1.5, 1.85, 2.2, 2.6, 3.1, 3.7];
 
 // Silêncio antes da repetição pela tecla R.
 const SILENCIO_ANTES_DA_REPETICAO_MS = 1000;
-// Silêncio antes de o loop (∞) recomeçar o trecho (pedido do Pedro; já foi 1 s e 2 s).
-const SILENCIO_ANTES_DO_LOOP_MS = 3000;
 
 // Zonas de encaixe nas duas pontas, encostadas no sentido em que cada uma
 // cresce — inclusive quando a ponta está subindo ou descendo.
@@ -232,24 +230,11 @@ export default function Board({
   const [tocando, setTocando] = useState(null); // id da peça soando
   const [player, setPlayer] = useState(null); // null | 'tocando' | 'pausado'
   const seqRef = useRef(null); // { notas, donos, idx, timer }
-  // Loop (pedido do Pedro): ligado, o trecho que estiver tocando (a mesa
-  // inteira ou de uma peça até a ponta) recomeça sozinho ao terminar, depois
-  // de 1 s de silêncio, até apertar o ⏹ ou desligar o loop.
-  const [emLoop, setEmLoop] = useState(false);
-  const emLoopRef = useRef(false);
-  emLoopRef.current = emLoop;
-
-  // Trecho entre duas peças (pedido do Pedro): com o ∞ ligado, a seta de uma
-  // peça marca o começo e a seta de outra peça, mais adiante no mesmo sentido,
-  // marca o fim; o loop repete só esse trecho. As duas peças ficam marcadas.
-  const [marcas, setMarcas] = useState(null); // { inicio, fim } ids das peças
-
   const pararCadeia = () => {
     if (seqRef.current) clearTimeout(seqRef.current.timer);
     seqRef.current = null;
     setTocando(null);
     setPlayer(null);
-    setMarcas(null);
   };
   useEffect(() => pararCadeia, []);
 
@@ -257,14 +242,6 @@ export default function Board({
     const seq = seqRef.current;
     if (!seq) return;
     if (seq.idx >= seq.notas.length) {
-      if (emLoopRef.current && seq.notas.length > 0) {
-        seq.idx = 0;
-        seq.planos = [];
-        resetMelody();
-        setTocando(null);
-        seq.timer = setTimeout(passo, SILENCIO_ANTES_DO_LOOP_MS);
-        return;
-      }
       pararCadeia();
       return;
     }
@@ -320,21 +297,15 @@ export default function Board({
   };
 
   // Guarda a peça (não a posição): jogadas na ponta inicial deslocam as posições.
-  const ultimoTrechoRef = useRef(null); // { id, sentido, fimId } do último tocado
+  const ultimoTrechoRef = useRef(null); // { id, sentido } do último tocado
   // `espera`: silêncio antes da primeira nota, em ms. Ele vale como parte da
   // sequência, então pausar ou parar durante ele funciona como numa nota.
-  // `fim`: posição da última peça do trecho (sem ela, vai até a ponta).
-  const tocarDesde = (inicio, sentido, espera = 0, fim = null) => {
-    const fimId = fim === null ? null : board[fim]?.tile.id ?? null;
-    ultimoTrechoRef.current = { id: board[inicio]?.tile.id, sentido, fimId };
+  const tocarDesde = (inicio, sentido, espera = 0) => {
+    ultimoTrechoRef.current = { id: board[inicio]?.tile.id, sentido };
     pararCadeia();
-    setMarcas({ inicio: board[inicio]?.tile.id, fim: fimId });
     const notas = [];
     const donos = [];
-    const pecas =
-      sentido === 'fim'
-        ? board.slice(inicio, fim === null ? undefined : fim + 1)
-        : board.slice(fim === null ? 0 : fim, inicio + 1).reverse();
+    const pecas = sentido === 'fim' ? board.slice(inicio) : board.slice(0, inicio + 1).reverse();
     pecas.forEach((p) => {
       const nsPeca = sentido === 'fim' ? [p.left, p.right] : [p.right, p.left];
       nsPeca.forEach((n) => {
@@ -362,26 +333,7 @@ export default function Board({
     }
     const trecho = ultimoTrechoRef.current;
     const inicio = trecho ? board.findIndex((p) => p.tile.id === trecho.id) : -1;
-    const fim = trecho?.fimId ? board.findIndex((p) => p.tile.id === trecho.fimId) : -1;
-    if (inicio >= 0) {
-      tocarDesde(inicio, trecho.sentido, SILENCIO_ANTES_DA_REPETICAO_MS, fim >= 0 ? fim : null);
-    }
-  };
-
-  // Seta de uma peça. Com o ∞ ligado e um trecho tocando ou pausado sem fim
-  // marcado, a seta de uma peça mais adiante no sentido do trecho marca o fim:
-  // o loop passa a repetir só do começo até ela. Fora disso, toca dela até a ponta.
-  const aoTocarSeta = (i, sentido) => {
-    const trecho = ultimoTrechoRef.current;
-    if (emLoop && player && trecho && !trecho.fimId) {
-      const inicio = board.findIndex((p) => p.tile.id === trecho.id);
-      const adiante = trecho.sentido === 'fim' ? i > inicio : i < inicio;
-      if (inicio >= 0 && adiante) {
-        tocarDesde(inicio, trecho.sentido, 0, i);
-        return;
-      }
-    }
-    tocarDesde(i, sentido);
+    if (inicio >= 0) tocarDesde(inicio, trecho.sentido, SILENCIO_ANTES_DA_REPETICAO_MS);
   };
   useEffect(() => {
     const aoTeclar = (e) => {
@@ -477,17 +429,6 @@ export default function Board({
           >
             ◀◀
           </button>
-          {/* Loop infinito (símbolo ∞, fácil de achar): repete sem parar o trecho que estiver tocando. */}
-          <button
-            type="button"
-            className={`loop ${emLoop ? 'ligado' : ''}`}
-            onClick={() => setEmLoop((v) => !v)}
-            aria-pressed={emLoop}
-            aria-label={emLoop ? t('loopDesligar') : t('loopLigar')}
-            title={emLoop ? t('loopLigadoTitle') : t('loopTitle')}
-          >
-            ∞
-          </button>
         </div>
       {onGirar && (
         <div className="grupo giro" role="group" aria-label="Girar a mesa">
@@ -554,9 +495,7 @@ export default function Board({
             return (
             <div
               key={cell.id}
-              className={`board-cell ${tocando === cell.id ? 'playing' : ''} ${
-                emLoop && marcas && (marcas.inicio === cell.id || marcas.fim === cell.id) ? 'marca-trecho' : ''
-              }`}
+              className={`board-cell ${tocando === cell.id ? 'playing' : ''}`}
               style={{ transform: `translate(${r.x}px, ${r.y}px)` }}
             >
               <Tile
@@ -581,7 +520,7 @@ export default function Board({
                       type="button"
                       aria-label={sentido === 'fim' ? t('tocarAteFinal') : t('tocarAteInicial')}
                       title={sentido === 'fim' ? t('tocarAteFinal') : t('tocarAteInicial')}
-                      onClick={() => aoTocarSeta(i, sentido)}
+                      onClick={() => tocarDesde(i, sentido)}
                     >
                       {icone}
                     </button>

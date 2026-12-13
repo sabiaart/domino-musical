@@ -29,7 +29,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   centralizado (`girarRect` no Board; remontar a cadeia na área de lado às vezes
   a partia; símbolos ⟲ ⟳ um pouco maiores que os dos outros botões); as letras ficam de pé e Horizontal/Vertical seguem a
   tela. O giro não fica salvo e volta a zero a cada partida nova, para a peça que abre o jogo (sempre uma carroça) nascer em pé (pedido do Pedro).
-- Botão "🎼 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de pauta musical, pedido do Pedro; já foi microfone) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, ouvir de novo com o ◀◀ e as setas (os passos Solfeje e Confira saíram a pedido do Pedro), repetir sem parar com o ∞ (pedido do Pedro); nas dicas, começar pela escala
+- Botão "🎼 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de pauta musical, pedido do Pedro; já foi microfone) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, ouvir de novo com o ◀◀ e as setas (os passos Solfeje e Confira saíram a pedido do Pedro); nas dicas, começar pela escala
   Natural e só depois passar às escalas com sustenidos e bemóis; ao fim, "Teclas no
   computador" explica o Espaço e o R; abaixo do título, o subtítulo em itálico
   "Um jogo e uma ferramenta para a prática do Solfejo"; texto combinado
@@ -148,14 +148,8 @@ de trabalho e as decisões que não dá para deduzir do código.
 - Botões ▶/⏸, ⏹ e ◀◀ (antes "R"; trocado pelo símbolo de voltar dos aparelhos de som, a pedido do Pedro) sempre visíveis numa coluna só no lado direito da mesa, com ⟲ ⟳ e − + abaixo, todos à mesma distância (`.mesa-botoes`; pedido do
   Pedro; já estiveram em fila no alto à direita, no canto superior esquerdo e duas vezes no inferior esquerdo); parado, o ▶ toca a mesa inteira, como o Espaço. Botões de 28 px no computador e 22 px no celular (pedido do Pedro: um pouco menores). O botão R repete o último trecho como a
   tecla R; antes só aparecia em telas de toque, hoje aparece também no computador.
-- Botão ∞ (loop infinito; antes 🔁, difícil de reconhecer; na coluna logo depois do ◀◀; pedido do Pedro): ligado, fica
-  dourado e o trecho que estiver tocando (a mesa inteira pelo ▶ ou de uma peça
-  até a ponta pelas setas) recomeça sozinho depois de 3 s de silêncio (já foi 1 s e 2 s), sem fim,
-  até o ⏹ ou desligar o loop. Não fica salvo. Trecho entre duas peças (pedido do
-  Pedro): com o ∞ ligado e um trecho tocando, a seta de uma peça mais adiante no
-  mesmo sentido marca o fim; o loop repete do começo até ela, e as duas peças
-  ficam com contorno dourado tracejado (`aoTocarSeta`, `marcas` no Board). O R
-  repete o mesmo trecho.
+- Loop (botão ∞, com trecho entre duas peças) existiu e foi retirado a pedido do
+  Pedro ("por ora não vou precisar"); está na versão 57 (tag `versao-57`) se voltar.
 - Teclado: Espaço pausa/continua a cadeia e, parada, toca a mesa inteira desde
   a primeira ponta. R repete do começo o último trecho tocado, depois de 1 s de
   silêncio (os dois toques no Espaço foram trocados pelo R a pedido do Pedro).

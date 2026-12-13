@@ -112,10 +112,6 @@ export default {
   parar: 'Stop',
   repetir: 'Repeat the last passage',
   repetirTitle: 'Repeat the last passage (R key)',
-  loopLigar: 'Turn loop on',
-  loopDesligar: 'Turn loop off',
-  loopTitle: 'Loop: repeat the whole table or the played passage endlessly',
-  loopLigadoTitle: 'Loop on: the passage starts over by itself (click to turn off)',
   girarEsq: 'Rotate the table left',
   girarEsqTitle: 'Rotate the table 90° to the left',
   girarDir: 'Rotate the table right',
@@ -181,16 +177,6 @@ export default {
         <li>
           Use <strong>▶</strong> to play. Use <strong>◀◀</strong> to hear the last selected
           passage again. Use the arrows on the tiles to play from any point.
-        </li>
-        <li>
-          <strong>Repeat nonstop with the loop.</strong>
-          <ul>
-            <li>Tap <strong>∞</strong> to turn the loop on (it turns gold).</li>
-            <li>For the whole table, tap <strong>▶</strong>.</li>
-            <li>To play from a tile to one end, tap that tile’s arrow.</li>
-            <li>To loop a passage, tap the arrow of the tile where the passage starts and, while it plays, the arrow of the tile where it ends. Both get a gold outline.</li>
-            <li>The passage starts over by itself after 3 seconds of silence. To stop, tap <strong>⏹</strong> or turn <strong>∞</strong> off.</li>
-          </ul>
         </li>
         <li>
           <strong>Adjust the sound.</strong> In the <strong>Sound</strong> button, choose the{' '}
