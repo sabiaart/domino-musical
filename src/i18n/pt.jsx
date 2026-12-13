@@ -20,10 +20,6 @@ export default {
   historiaBtn: '📜 História do jogo',
   praticarBtn: '🎼 Como praticar',
   salvosBtn: '💾 Jogos salvos',
-  visual: 'Visual',
-  visualColorido: 'Colorido',
-  visualEscuro: 'Escuro',
-  visualTitle: 'Cores da mesa e das peças',
   fechar: 'Fechar',
 
   // Jogo
@@ -193,15 +189,8 @@ export default {
           para treinar a leitura e jogar o Dominó, toque no 🔊 para silenciar as notas.
         </li>
         <li>
-          <strong>Solfeje.</strong> Com o jogo jogado, solfeje as notas da mesa.
-        </li>
-        <li>
-          <strong>Confira.</strong> Com o som ligado, toque a mesa com o <strong>▶</strong>.
-          Compare o seu solfejo com o que o jogo toca.
-        </li>
-        <li>
-          <strong>Repita os trechos difíceis.</strong> Use o <strong>◀◀</strong> para ouvir de
-          novo o último trecho selecionado. Use as setas sobre as peças para tocar a partir de
+          Use o <strong>▶</strong> para tocar. Use o <strong>◀◀</strong> para ouvir de novo o
+          último trecho selecionado. Use as setas sobre as peças para tocar a partir de
           qualquer ponto.
         </li>
         <li>
@@ -209,9 +198,9 @@ export default {
           <ul>
             <li>Toque no <strong>∞</strong> para ligar o loop (ele fica dourado).</li>
             <li>Para a mesa inteira, toque no <strong>▶</strong>.</li>
-            <li>Para tocar de uma peça até a ponta, toque na seta dessa peça.</li>
-            <li>Para tocar só entre duas peças, toque na seta da peça onde o trecho começa e, enquanto ele toca, na seta da peça onde ele termina. As duas ficam com um contorno dourado.</li>
-            <li>O trecho recomeça sozinho depois de 1 segundo de silêncio. Para parar, toque no <strong>⏹</strong> ou desligue o <strong>∞</strong>.</li>
+            <li>Para tocar de uma peça até uma ponta, toque na seta dessa peça.</li>
+            <li>Para tocar o loop de um trecho, toque na seta da peça onde o trecho começa e, enquanto ele toca, na seta da peça onde ele termina. As duas ficam com um contorno dourado.</li>
+            <li>O trecho recomeça sozinho depois de 3 segundos de silêncio. Para parar, toque no <strong>⏹</strong> ou desligue o <strong>∞</strong>.</li>
           </ul>
         </li>
         <li>
@@ -235,7 +224,7 @@ export default {
       </p>
       <p>
         Com a opção <strong>Nota ligada</strong>, as notas repetidas soam como uma só, e fica
-        mais fácil perceber as unidades do discurso melódico, as frases.
+        mais fácil perceber unidades, frases, no discurso melódico.
       </p>
 
       <h3>Teclas no computador</h3>
@@ -245,8 +234,8 @@ export default {
           tocando, pausa; pausado, continua de onde parou.
         </li>
         <li>
-          <strong>R:</strong> repete do começo o último trecho tocado, depois de 1 segundo de
-          silêncio (o mesmo que o botão <strong>◀◀</strong>).
+          <strong>R:</strong> repete do começo o último trecho tocado (o mesmo que o botão{' '}
+          <strong>◀◀</strong>).
         </li>
       </ul>
     </>

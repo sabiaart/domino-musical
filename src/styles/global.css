@@ -50,7 +50,7 @@ button {
   height: var(--unit);
   padding: calc(var(--unit) * 0.05);
   background: linear-gradient(160deg, var(--ivory), var(--ivory-shade));
-  border: 1px solid #2e2e2e;
+  border: 2px solid #fff; /* branca no Colorido (pedido do Pedro; já foi preta, vermelha, vinho e cinza) */
   border-radius: calc(var(--unit) * 0.18);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
@@ -146,8 +146,7 @@ button {
   user-select: none;
 }
 
-/* Divisória entre as notas: a mesma cor sólida no colorido e no escuro
-   (pedido do Pedro). */
+/* Divisória entre as notas: cor sólida (pedido do Pedro). */
 .tile-divider {
   align-self: stretch;
   background: #8f8a80;
@@ -1210,7 +1209,6 @@ input[type='text']:focus {
     display: none;
   }
 
-
   .turn-banner {
     padding: 1px 8px;
     font-size: 0.82rem;
@@ -1229,7 +1227,6 @@ input[type='text']:focus {
     font-size: 0.78rem;
     z-index: 20;
   }
-
 
   .scoreboard {
     min-width: 0;
@@ -1315,7 +1312,6 @@ input[type='text']:focus {
     height: 24px;
     font-size: 11px;
   }
-
 
   .controls .btn {
     padding: 9px 12px;
@@ -1568,8 +1564,6 @@ input[type='text']:focus {
     padding-right: 54px;
   }
 
-
-
   /* Celular: play/pause/stop menores e mais discretos (pedido do Pedro). */
   .chain-transport {
     top: 8px;
@@ -1632,15 +1626,30 @@ input[type='text']:focus {
   line-height: 1;
 }
 
-/* Círculo prateado discreto em volta de cada nota. */
+/* Em volta de cada nota, o desenho de uma cabeça de nota da pauta: oval
+   inclinada (pedido do Pedro; antes era um círculo). O oval é um ::before
+   girado atrás do nome, para o nome ficar de pé. Aro prateado com brilho. */
 .tile .note-name {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
   width: calc(var(--unit) * 0.72);
   height: calc(var(--unit) * 0.72);
   flex: none;
+}
+
+.tile .note-name::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: calc(var(--unit) * 0.84);
+  height: calc(var(--unit) * 0.58);
   border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-20deg);
   /* Prata intenso com brilho: aro claro, halo em volta e luz por dentro. */
   border: 0.5px solid #f1f4f8;
   box-shadow:
@@ -2008,7 +2017,7 @@ input[type='text']:focus {
   }
 }
 
-/* Escolhas de idioma e visual: pequenas e discretas (pedido do Pedro). */
+/* Escolha de idioma: com a cara dos outros botões do menu (pedido do Pedro). */
 /* Com a mesma cara dos botões do menu (pedido do Pedro): borda fina clara,
    fundo transparente, letra marfim em negrito do mesmo tamanho. */
 .idioma-escolha {
@@ -2049,53 +2058,12 @@ input[type='text']:focus {
   color: #111;
 }
 
-/* Títulos longos em outros idiomas: quebra equilibrada; em japonês, letra um
-   pouco menor para caber numa linha. */
+/* Título longo: quebra equilibrada. */
 .logo {
   text-wrap: balance;
 }
 
-:lang(ja) .logo {
-  font-size: 2.1rem;
-}
-
-/* ---------- Visual "Cinza e preto" (pedido do Pedro) ----------
-   Mesa cinza e peças pretas; a cor de cada nota vai para dentro do círculo.
-   Círculo prateado, nome branco, bordas e divisória ficam como no colorido. */
-[data-visual='escuro'] .board-scroll {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%),
-    #4a4d50;
-  border-color: #303235;
-}
-
-[data-visual='escuro'] .tile:not(.back) {
-  background: linear-gradient(160deg, #2a2a2a, #050505);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 2px 5px rgba(0, 0, 0, 0.4);
-}
-
-[data-visual='escuro'] .tile.playable {
-  box-shadow:
-    0 0 0 1px var(--accent),
-    0 0 14px rgba(240, 180, 41, 0.65),
-    0 4px 8px rgba(0, 0, 0, 0.4);
-}
-
-[data-visual='escuro'] .tile-half {
-  background: linear-gradient(160deg, #1d1d1d, #000);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
-}
-
-[data-visual='escuro'] .tile .note-name {
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.12)),
-    var(--note-color, #888);
-}
-
-/* Idioma e visual ficam na fila dos botões do menu (idioma primeiro, visual antes de Jogos salvos)
-   (pedido do Pedro; já estiveram no alto, nos dois cantos, e numa linha abaixo).
+/* Idioma fica na fila dos botões do menu, em primeiro (pedido do Pedro).
    A fila quebra em duas linhas quando não cabe. */
 .menu-extras {
   flex-wrap: wrap;
@@ -2104,18 +2072,4 @@ input[type='text']:focus {
   align-self: center;
   width: max-content;
   max-width: calc(100vw - 8px);
-}
-
-.menu-cantos .idioma-escolha {
-  position: static;
-}
-
-/* Árabe: textos da direita para a esquerda no menu, nos painéis e no lobby.
-   A mesa e as peças não viram (Dó, Ré, Mi… continuam iguais). */
-:lang(ar) .menu,
-:lang(ar) .historia,
-:lang(ar) .lobby,
-:lang(ar) .turn-banner,
-:lang(ar) .round-result {
-  direction: rtl;
 }

@@ -82,6 +82,8 @@ const ZOOMS = [1, 1.25, 1.5, 1.85, 2.2, 2.6, 3.1, 3.7];
 
 // Silêncio antes da repetição pela tecla R.
 const SILENCIO_ANTES_DA_REPETICAO_MS = 1000;
+// Silêncio antes de o loop (∞) recomeçar o trecho (pedido do Pedro; já foi 1 s e 2 s).
+const SILENCIO_ANTES_DO_LOOP_MS = 3000;
 
 // Zonas de encaixe nas duas pontas, encostadas no sentido em que cada uma
 // cresce — inclusive quando a ponta está subindo ou descendo.
@@ -260,7 +262,7 @@ export default function Board({
         seq.planos = [];
         resetMelody();
         setTocando(null);
-        seq.timer = setTimeout(passo, SILENCIO_ANTES_DA_REPETICAO_MS);
+        seq.timer = setTimeout(passo, SILENCIO_ANTES_DO_LOOP_MS);
         return;
       }
       pararCadeia();

@@ -3,7 +3,6 @@ import Historia from './Historia.jsx';
 import Praticar from './Praticar.jsx';
 import JogosSalvos from './JogosSalvos.jsx';
 import { IDIOMAS, useIdioma } from '../i18n/index.jsx';
-import { getVisual, setVisual, VISUAIS } from '../ui/visual.js';
 
 export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAbrirSalvo }) {
   const { t, idioma, setIdioma } = useIdioma();
@@ -11,7 +10,6 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAb
   const [historia, setHistoria] = useState(false);
   const [praticar, setPraticar] = useState(false);
   const [salvos, setSalvos] = useState(false);
-  const [visual, setVisualState] = useState(getVisual);
 
   const trimmed = name.trim();
 
@@ -61,7 +59,7 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAb
 
       <div className="menu-extras">
         {/* Ordem da fila (pedido do Pedro): Idioma, História, Como praticar,
-            Visual, Jogos salvos. Idioma e visual ficam guardados no navegador. */}
+            Jogos salvos. O idioma fica guardado no navegador. */}
         <label className="idioma-escolha" title={t('idioma')}>
           <span aria-hidden="true">🌐</span>
           <select
@@ -85,24 +83,6 @@ export default function Menu({ initialName, onStartSingle, onGoMultiplayer, onAb
         <button type="button" className="btn ghost" onClick={() => setPraticar(true)}>
           {t('praticarBtn')}
         </button>
-        <label className="idioma-escolha" title={t('visualTitle')}>
-          <span aria-hidden="true">🎨</span>
-          <select
-            value={visual}
-            onChange={(e) => {
-              setVisual(e.target.value);
-              setVisualState(e.target.value);
-              e.target.blur();
-            }}
-            aria-label={t('visual')}
-          >
-            {VISUAIS.map((v) => (
-              <option key={v} value={v}>
-                {v === 'colorido' ? t('visualColorido') : t('visualEscuro')}
-              </option>
-            ))}
-          </select>
-        </label>
         <button type="button" className="btn ghost" onClick={() => setSalvos(true)}>
           {t('salvosBtn')}
         </button>

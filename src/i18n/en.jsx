@@ -18,10 +18,6 @@ export default {
   historiaBtn: '📜 History of the game',
   praticarBtn: '🎼 How to practice',
   salvosBtn: '💾 Saved games',
-  visual: 'Look',
-  visualColorido: 'Colorful',
-  visualEscuro: 'Dark',
-  visualTitle: 'Colors of the table and tiles',
   fechar: 'Close',
 
   computador: 'Computer',
@@ -183,25 +179,17 @@ export default {
           train your reading and just play dominoes, tap 🔊 to mute the notes.
         </li>
         <li>
-          <strong>Sing.</strong> Once the game is played, sing the notes on the table in
-          solfège.
-        </li>
-        <li>
-          <strong>Check.</strong> With the sound on, play the table with <strong>▶</strong>.
-          Compare your singing with what the game plays.
-        </li>
-        <li>
-          <strong>Repeat the hard passages.</strong> Use <strong>◀◀</strong> to hear the last
-          selected passage again. Use the arrows on the tiles to play from any point.
+          Use <strong>▶</strong> to play. Use <strong>◀◀</strong> to hear the last selected
+          passage again. Use the arrows on the tiles to play from any point.
         </li>
         <li>
           <strong>Repeat nonstop with the loop.</strong>
           <ul>
             <li>Tap <strong>∞</strong> to turn the loop on (it turns gold).</li>
             <li>For the whole table, tap <strong>▶</strong>.</li>
-            <li>To play from a tile to the end, tap that tile’s arrow.</li>
-            <li>To play only between two tiles, tap the arrow of the tile where the passage starts and, while it plays, the arrow of the tile where it ends. Both get a gold outline.</li>
-            <li>The passage starts over by itself after 1 second of silence. To stop, tap <strong>⏹</strong> or turn <strong>∞</strong> off.</li>
+            <li>To play from a tile to one end, tap that tile’s arrow.</li>
+            <li>To loop a passage, tap the arrow of the tile where the passage starts and, while it plays, the arrow of the tile where it ends. Both get a gold outline.</li>
+            <li>The passage starts over by itself after 3 seconds of silence. To stop, tap <strong>⏹</strong> or turn <strong>∞</strong> off.</li>
           </ul>
         </li>
         <li>
@@ -225,7 +213,7 @@ export default {
       </p>
       <p>
         With the <strong>Tied note</strong> option, repeated notes sound as one, and it becomes
-        easier to hear the units of the melodic discourse: the phrases.
+        easier to hear units, phrases, in the melodic discourse.
       </p>
 
       <h3>Computer keys</h3>
@@ -235,8 +223,8 @@ export default {
           the other; while playing, pauses; when paused, resumes where it stopped.
         </li>
         <li>
-          <strong>R:</strong> repeats the last played passage from the start, after 1 second of
-          silence (same as the <strong>◀◀</strong> button).
+          <strong>R:</strong> repeats the last played passage from the start (same as the{' '}
+          <strong>◀◀</strong> button).
         </li>
       </ul>
     </>

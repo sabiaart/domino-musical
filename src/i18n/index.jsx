@@ -1,8 +1,6 @@
-// Idiomas da tela (pedido do Pedro): português, inglês, espanhol, francês,
-// alemão, italiano, mandarim, japonês, russo e árabe (o árabe da direita para a
-// esquerda, só nos textos: a mesa não vira). Os nomes das notas nas peças continuam Dó, Ré,
-// Mi… em todos os idiomas (é um jogo de solfejo; escolha do Pedro), e a Voz
-// continua cantando as sílabas. Só os textos mudam.
+// Idiomas da tela (pedido do Pedro): português e inglês (já foram dez). Os nomes
+// das notas nas peças continuam Dó, Ré, Mi… nos dois (é um jogo de solfejo;
+// escolha do Pedro), e a Voz continua cantando as sílabas. Só os textos mudam.
 //
 // Cada idioma é um arquivo com as mesmas chaves do português (pt.jsx). Uma
 // chave pode ser texto ou função (para plurais e nomes no meio da frase).
@@ -11,26 +9,10 @@
 import { createContext, useContext, useMemo, useState } from 'react';
 import pt from './pt.jsx';
 import en from './en.jsx';
-import es from './es.jsx';
-import fr from './fr.jsx';
-import de from './de.jsx';
-import zh from './zh.jsx';
-import ja from './ja.jsx';
-import ru from './ru.jsx';
-import it from './it.jsx';
-import ar from './ar.jsx';
 
 export const IDIOMAS = [
   { id: 'pt', nome: 'Português', locale: 'pt-BR', textos: pt },
   { id: 'en', nome: 'English', locale: 'en', textos: en },
-  { id: 'es', nome: 'Español', locale: 'es', textos: es },
-  { id: 'fr', nome: 'Français', locale: 'fr', textos: fr },
-  { id: 'de', nome: 'Deutsch', locale: 'de', textos: de },
-  { id: 'it', nome: 'Italiano', locale: 'it', textos: it },
-  { id: 'zh', nome: '中文', locale: 'zh-CN', textos: zh },
-  { id: 'ja', nome: '日本語', locale: 'ja', textos: ja },
-  { id: 'ru', nome: 'Русский', locale: 'ru', textos: ru },
-  { id: 'ar', nome: 'العربية', locale: 'ar', textos: ar },
 ];
 
 const CHAVE = 'domino.idioma';

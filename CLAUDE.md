@@ -29,33 +29,28 @@ de trabalho e as decisões que não dá para deduzir do código.
   centralizado (`girarRect` no Board; remontar a cadeia na área de lado às vezes
   a partia; símbolos ⟲ ⟳ um pouco maiores que os dos outros botões); as letras ficam de pé e Horizontal/Vertical seguem a
   tela. O giro não fica salvo e volta a zero a cada partida nova, para a peça que abre o jogo (sempre uma carroça) nascer em pé (pedido do Pedro).
-- Botão "🎼 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de pauta musical, pedido do Pedro; já foi microfone) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, solfejar as notas da mesa com o jogo jogado, comparar com o que o jogo toca, repetir trechos, repetir sem parar com o ∞ (pedido do Pedro); nas dicas, começar pela escala
+- Botão "🎼 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de pauta musical, pedido do Pedro; já foi microfone) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, ouvir de novo com o ◀◀ e as setas (os passos Solfeje e Confira saíram a pedido do Pedro), repetir sem parar com o ∞ (pedido do Pedro); nas dicas, começar pela escala
   Natural e só depois passar às escalas com sustenidos e bemóis; ao fim, "Teclas no
   computador" explica o Espaço e o R; abaixo do título, o subtítulo em itálico
   "Um jogo e uma ferramenta para a prática do Solfejo"; texto combinado
   com o Pedro.
-- Idiomas (pedido do Pedro): português, inglês, espanhol, francês, alemão,
-  italiano, mandarim, japonês, russo e árabe (o árabe da direita para a esquerda só
-  nos textos; a mesa não vira), escolhidos no 🌐 do menu (primeiro da fila dos botões, antes de História) e guardados no
-  navegador (`domino.idioma`); sem escolha, segue o idioma do navegador. Textos em
-  `src/i18n/` (um arquivo por idioma, mesmas chaves do `pt.jsx`; teste confere).
-  As peças continuam com Dó, Ré, Mi… em todos os idiomas e a Voz canta as
-  sílabas (escolha do Pedro). Mudou um texto em português: mudar também nos
-  outros nove. Mensagens que vêm do servidor multiplayer seguem em português.
-- Visual (pedido do Pedro): "Colorido" (padrão) ou "Escuro" (antes "Cinza e preto"): mesa cinza-escuro (#4a4d50; já foi #6a6d70),
-  peças pretas e a cor da nota dentro do círculo; círculo prateado, nome branco,
-  bordas iguais ao colorido; divisória com a mesma cor sólida (#8f8a80) nos dois
-  visuais; círculo e nome exatamente do mesmo tamanho do colorido (já foram menores no
-  escuro; pedido do Pedro). Escolhido no 🎨 do menu (na fila dos botões: 🌐, História, Como praticar, 🎨, Jogos salvos)
-  e também em Som → Visual (saiu e voltou ao painel de Som, pedidos do Pedro); guardado no navegador (`domino.visual`, `src/ui/visual.js`,
-  atributo `data-visual` no `<html>`).
+- Idiomas (pedido do Pedro): só português e inglês (já foram dez: espanhol, francês,
+  alemão, italiano, mandarim, japonês, russo e árabe, retirados a pedido do Pedro),
+  escolhidos no 🌐 do menu (primeiro da fila dos botões, antes de História) e
+  guardados no navegador (`domino.idioma`); sem escolha, segue o idioma do
+  navegador (português se não for inglês). Textos em `src/i18n/pt.jsx` e `en.jsx`
+  (mesmas chaves; teste confere). As peças continuam com Dó, Ré, Mi… nos dois e a
+  Voz canta as sílabas. Mudou um texto em português: mudar também no inglês.
+  Mensagens que vêm do servidor multiplayer seguem em português.
+- Visual: só o colorido. O modo "Escuro" (peças pretas) existiu e foi retirado a
+  pedido do Pedro.
 - Botões do menu (História, Como praticar, Jogos salvos) curtos e na mesma linha (pedido do Pedro).
 - Botão "📜 História do jogo" no menu abre um painel (`Historia.jsx`) com a origem do dominó, a das notas (Guido d'Arezzo) e curiosidades (pedido do Pedro).
 - Menu com o título "Dominó Musical" centralizado, sem o símbolo de colcheias, e o subtítulo "Solfejo Dominó" abaixo (pedido do Pedro).
 - Mão do computador: peças viradas pequenas (13 px de unidade no computador,
   8 no celular em pé, 7 deitado), quebrando de linha, para não cobrir o Sair
   (pedido do Pedro).
-- Linhas das bordas das peças finas e cinza (borda de 1 px, cor #2e2e2e; a divisória é cinza sólido de 1 px, igual nos dois visuais, moldura
+- Linhas das bordas das peças finas: brancas (#fff, pedido do Pedro; já foram pretas, vermelhas e vinho), 2 px (já foi 1 px; 1,5 px o navegador arredonda para 1); a divisória é cinza sólido de 1 px; moldura
   marfim e aro dourado das jogáveis mais finos), a pedido do Pedro.
 - As peças da mesa se encostam, sem vão entre elas (`gap` 0 em `layoutChain`;
   antes ficava 10% da unidade), pedido do Pedro.
@@ -89,9 +84,11 @@ de trabalho e as decisões que não dá para deduzir do código.
   rolagem (pedido do Pedro). Mesa mais comprida: margens laterais de 4 px no
   computador e 2 px no celular em pé (antes 12 e 8); mais alta também, com
   menos espaço interno e avisos e rodapé mais justos (pedido do Pedro).
-- Nas dicas do Como praticar: com Nota ligada fica mais fácil perceber as
-  unidades do discurso melódico, as frases (pedido do Pedro).
-- Círculo prateado, intenso e brilhante (aro finíssimo, de 0,5 px, com halo; pedido do Pedro), em volta de cada nome de nota (já foi dourado);
+- Nas dicas do Como praticar: com Nota ligada fica mais fácil perceber
+  unidades, frases, no discurso melódico (pedido do Pedro).
+- Em volta do nome, uma cabeça de nota oval inclinada como na pauta (::before
+  girado -20°, 0,84 × 0,58 da unidade; pedido do Pedro; antes era círculo).
+- Aro prateado, intenso e brilhante (aro finíssimo, de 0,5 px, com halo; pedido do Pedro), em volta de cada nome de nota (já foi dourado);
   botão Voltar em cor de terra, terracota (já foi rosa); mão do jogador com
   peças um pouco menores e mais afastadas; Comprar e Passar menores; a frase
   "Arraste a peça…" aparece também no celular, com o lugar sempre reservado
@@ -153,7 +150,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   tecla R; antes só aparecia em telas de toque, hoje aparece também no computador.
 - Botão ∞ (loop infinito; antes 🔁, difícil de reconhecer; na coluna logo depois do ◀◀; pedido do Pedro): ligado, fica
   dourado e o trecho que estiver tocando (a mesa inteira pelo ▶ ou de uma peça
-  até a ponta pelas setas) recomeça sozinho depois de 1 s de silêncio, sem fim,
+  até a ponta pelas setas) recomeça sozinho depois de 3 s de silêncio (já foi 1 s e 2 s), sem fim,
   até o ⏹ ou desligar o loop. Não fica salvo. Trecho entre duas peças (pedido do
   Pedro): com o ∞ ligado e um trecho tocando, a seta de uma peça mais adiante no
   mesmo sentido marca o fim; o loop repete do começo até ela, e as duas peças
