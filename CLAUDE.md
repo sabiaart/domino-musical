@@ -31,7 +31,8 @@ de trabalho e as decisões que não dá para deduzir do código.
   tela. O giro não fica salvo e volta a zero a cada partida nova, para a peça que abre o jogo (sempre uma carroça) nascer em pé (pedido do Pedro).
 - Botão "🎼 Como praticar" no menu, depois de "História do jogo" (sem colcheias; ícone de pauta musical, pedido do Pedro; já foi microfone) abre os passos de treino (`Praticar.jsx`): jogar com som ou sem som, ouvir de novo com o ◀◀ e as setas (os passos Solfeje e Confira saíram a pedido do Pedro); nas dicas, começar pela escala
   Natural e só depois passar às escalas com sustenidos e bemóis; ao fim, "Teclas no
-  computador" explica o Espaço e o R; abaixo do título, o subtítulo em itálico
+  computador" explica o Espaço e o R; depois, "Onde jogar" (computador, tablet e
+  smartphone) e "Contato" com o e-mail do Pedro (link em dourado), pedido do Pedro; abaixo do título, o subtítulo em itálico
   "Um jogo e uma ferramenta para a prática do Solfejo"; texto combinado
   com o Pedro.
 - Idiomas (pedido do Pedro): só português e inglês (já foram dez: espanhol, francês,
@@ -46,7 +47,7 @@ de trabalho e as decisões que não dá para deduzir do código.
   pedido do Pedro.
 - Botões do menu (História, Como praticar, Jogos salvos) curtos e na mesma linha (pedido do Pedro).
 - Botão "📜 História do jogo" no menu abre um painel (`Historia.jsx`) com a origem do dominó, a das notas (Guido d'Arezzo) e curiosidades (pedido do Pedro).
-- Menu com o título "Dominó Musical" centralizado, sem o símbolo de colcheias, e o subtítulo "Solfejo Dominó" abaixo (pedido do Pedro).
+- Menu com o título "Dominó Musical" centralizado, sem o símbolo de colcheias, e o subtítulo "Solfejo Dominó" abaixo (pedido do Pedro). Há um logotipo pronto em `public/logo.svg` (a peça Dó–Sol sobre a pauta dourada, com "SOLFEJO DOMINÓ" embaixo); foi testado no menu e o Pedro preferiu não usar por enquanto.
 - Mão do computador: peças viradas pequenas (13 px de unidade no computador,
   8 no celular em pé, 7 deitado), quebrando de linha, para não cobrir o Sair
   (pedido do Pedro).

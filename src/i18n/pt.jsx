@@ -224,6 +224,14 @@ export default {
           <strong>◀◀</strong>).
         </li>
       </ul>
+
+      <h3>Onde jogar</h3>
+      <p>O jogo funciona no computador, no tablet e no smartphone.</p>
+
+      <h3>Contato</h3>
+      <p>
+        E-mail: <a href="mailto:ivancmf@hotmail.com">ivancmf@hotmail.com</a>
+      </p>
     </>
   ),
 

@@ -213,6 +213,14 @@ export default {
           <strong>◀◀</strong> button).
         </li>
       </ul>
+
+      <h3>Where to play</h3>
+      <p>The game works on computers, tablets and smartphones.</p>
+
+      <h3>Contact</h3>
+      <p>
+        E-mail: <a href="mailto:ivancmf@hotmail.com">ivancmf@hotmail.com</a>
+      </p>
     </>
   ),
 

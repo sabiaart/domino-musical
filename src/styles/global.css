@@ -234,6 +234,9 @@ button {
   margin: 14px 0 4px;
   font-size: 1.05rem;
 }
+.historia a {
+  color: #ffd56b;
+}
 
 .historia p,
 .historia li {
